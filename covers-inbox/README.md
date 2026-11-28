@@ -29,12 +29,12 @@ This folder is not under `public/`, so nothing in it is served on the site. Imag
 
 ## Post slugs
 
-- `10-brand-moments-people-showed-up-for-2026`
 - `behind-the-strategy-ghia`
 - `behind-the-strategy-graza`
 - `bloom-nutrition-marketing-strategy`
 - `duolingo-social-media-strategy`
 - `first-gen-and-figuring-it-out`
+- `how-i-use-claude-for-marketing`
 - `fishwife-marketing-strategy`
 
 ## Photo credits

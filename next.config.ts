@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/blog/why-experiential-marketing", destination: "/blog", permanent: true },
       // Crumbl spec email replaced by the Ghia spec email, 2026-10-06.
       { source: "/case/crumbl-email", destination: "/work", permanent: true },
+      // Best Brand Activations post replaced by the Claude for marketing post at Angel's request, 2026-11-28.
+      { source: "/blog/10-brand-moments-people-showed-up-for-2026", destination: "/blog/experiential-marketing-examples", permanent: true },
       // Three posts removed at Angel's request, 2026-10-05.
       { source: "/blog/moments-people-show-up-for", destination: "/blog", permanent: true },
       { source: "/blog/the-small-town-that-taught-me-marketing", destination: "/blog", permanent: true },

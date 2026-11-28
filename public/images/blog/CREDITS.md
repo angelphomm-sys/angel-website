@@ -31,7 +31,7 @@ Each cover is the brand's own photo, cropped to 16:9 at 1600x900, saved as `<slu
 
 ## Body images by post (2026-10-24)
 
-### Image credits: 10-brand-moments-people-showed-up-for-2026
+### Image credits: 10-brand-moments-people-showed-up-for-2026 (post removed 2026-11-28; files moved to the Trash)
 
 All files in public/images/blog/10-brand-moments-people-showed-up-for-2026/. Downloaded 2026-10-24.
 
@@ -182,3 +182,10 @@ All files in public/images/blog/liquid-death-vs-poppi-marketing/. Downloaded 202
 | stanley-vitalize-backpack-tumbler-pocket.jpg | Vitalize backpack with labeled tumbler-securing belt and pocket | https://www.stanley1913.com/collections/vitalize-collection | https://www.stanley1913.com/cdn/shop/files/021726_Vitalize_CLP_Lifestyle_1_d9e8e2a8-1d45-430a-be05-ad766d6f705e.jpg | Stanley 1913 |
 | owala-fall-color-drop-freesip.jpg | FreeSip with a fall landscape Color Drop print. Resized to 2000 wide. | https://owalalife.com/color-drop | https://cdn.shopify.com/s/files/1/0439/2537/3087/files/Color_Drop_Logo_Option_3_V2.webp | Owala (Trove Brands) |
 | owala-halloween-color-drop-freesip.jpg | Black FreeSip with a glowing haunted house Color Drop print | https://owalalife.com/color-drop | https://cdn.shopify.com/s/files/1/0439/2537/3087/files/Haunted_House_Non_Glow_Final.webp | Owala (Trove Brands) |
+
+### Image credits: how-i-use-claude-for-marketing (2026-11-28)
+
+| File | What it shows | Owner |
+|---|---|---|
+| claude-for-marketing-cover.jpg | Site-made graphic in brand colors and Instrument Sans | Angel Phommachan |
+| (reused) how-to-write-an-seo-content-brief/seo-content-brief-template-page-1.jpg | Page one of Angel's SEO content brief template | Angel Phommachan |
