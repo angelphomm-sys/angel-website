@@ -13,7 +13,7 @@ faq:
   - q: "Is Claude good for marketing?"
     a: "It's good at work you can describe clearly and check yourself, like pulling keyword data, building templates, and writing the code for a website. Anthropic's January 2026 report found that Claude generally succeeds at the tasks it's given but struggles on more complex ones. You still need to fact-check what it produces."
   - q: "Can Claude do keyword research?"
-    a: "Not by itself. Claude can pull search volume and keyword difficulty from a tool like Ahrefs through a connection, but the numbers come from the tool. You still decide which keywords fit the post."
+    a: "Not by itself. Claude can help with keyword ideas, but it makes assumptions. For real search volume and keyword difficulty, it needs a connector to a tool like Ahrefs or data you give it. Social media, Google, and Google Keyword Planner are still the best places to check."
   - q: "Will AI replace marketers?"
     a: "Some companies have cut marketing jobs and pointed to AI, including Mondee in 2024 and Intel in 2025. A Stanford study revised in August 2026 found no widespread job loss overall, but fewer jobs for workers ages 22 to 25 in AI-exposed roles."
 ---
@@ -23,7 +23,7 @@ If AI can pull the keywords, build the template, and write the code for a websit
 I use Claude, the AI assistant made by Anthropic, for four kinds of marketing work, including the site you're reading. In every one, the work came out well because of what I brought to it before I typed a prompt. Here's what I give Claude, what it does, and what I still decide, plus what the research says about where AI helps and where it doesn't.
 
 <Table caption="My four Claude workflows at a glance" head={["Workflow", "What I bring", "What Claude does", "What I decide"]} rows={[
-  ["Keyword research", "Google searches and my own research", "Pulls search volume and difficulty from Ahrefs", "The final keywords"],
+  ["Keyword research", "What I find on social media, Google, and Keyword Planner", "Helps with ideas; pulls numbers through the Ahrefs connector", "The final keywords"],
   ["Skills and apps", "The instructions", "Catches redundancy in blog drafts; makes presentations and dashboards", "What goes into the instructions"],
   ["Templates and files", "The fields and the page limit", "Builds the Word and PDF files", "The terms and the length"],
   ["This website", "My brand and my class rubric", "Writes the code", "What the site covers and how it looks"],
@@ -39,9 +39,9 @@ A [National Bureau of Economic Research study](https://www.nber.org/papers/w3116
 
 ## 1. Keyword research
 
-I start keyword research outside of Claude. I search Google, do my own research on the topic, and then put what I find into my tools.
+Claude makes assumptions about keywords, so I use it for the idea stage. The best way to find keywords is still looking at social media and Google, then checking them in Google Keyword Planner and tools like Ahrefs.
 
-Claude pulls the numbers, like monthly search volume and keyword difficulty, from Ahrefs. Ahrefs offers an [official connection](https://docs.ahrefs.com/mcp/docs/introduction) that lets AI tools like Claude use its data on paid plans. That matters, because Google's own [guidance on AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) explains that "generative models don't retrieve facts, but predict a likely sequence of words." The numbers have to come from a real data source.
+Google's own [guidance on AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) explains why: "generative models don't retrieve facts, but predict a likely sequence of words." For real numbers, like monthly search volume and keyword difficulty, Claude needs a connector to the data or data I give it. Ahrefs offers an [official connector](https://docs.ahrefs.com/mcp/docs/introduction) that lets AI tools like Claude use its data on paid plans.
 
 For this post, Ahrefs showed "claude for marketing" at about 250 searches a month in the U.S. The top results were tutorials, courses, and Reddit threads. None of them looked at the research. I still picked the final keywords myself, because I'm the one who knows what the post is for.
 
