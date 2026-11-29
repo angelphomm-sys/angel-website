@@ -189,3 +189,7 @@ All files in public/images/blog/liquid-death-vs-poppi-marketing/. Downloaded 202
 |---|---|---|
 | claude-for-marketing-cover.jpg | Site-made graphic in brand colors and Instrument Sans | Angel Phommachan |
 | (reused) how-to-write-an-seo-content-brief/seo-content-brief-template-page-1.jpg | Page one of Angel's SEO content brief template | Angel Phommachan |
+
+## what-photography-taught-me-about-marketing (2026-11-29)
+- photography-marketing-cover.jpg: cropped from public/images/me/photographer.jpg (photo of Angel, used site-wide)
+- In-post Gallery reuses Angel's own portraits from public/images/photography (senior-gracie-lake.jpg, lake-senior.jpg)
