@@ -561,6 +561,38 @@ const allWork: WorkItem[] = [
       tools: ["Canva"],
     },
   },
+  {
+    slug: "hope-scholars",
+    // All Hope Scholars pieces on one page (components/HopeScholarsCase.tsx): brochure, alumni cards, LinkedIn workshop.
+    // The caseStudy fields below feed the card and SEO; the page itself is short on purpose.
+    discipline: "program",
+    provenance: "client",
+    brand: "Hope Scholars at UVU",
+    proof: "donor brochure · alumni cards · workshop",
+    type: "case-study",
+    title: "Marketing for Hope Scholars",
+    seoTitle: "Hope Scholars Marketing: Brochure, Alumni Cards, Workshop",
+    seoDescription: "Marketing I made for Hope Scholars at UVU, a scholarship program for first-gen business students: a donor brochure, alumni testimonial cards, and a workshop.",
+    blurb:
+      "A donor brochure, alumni testimonial cards, and a LinkedIn workshop for Hope Scholars, a scholarship program for first-generation business students at UVU.",
+    metric: "3 pieces · one program",
+    channel: "Scholarship program · print, stories, workshop",
+    lane: "nonprofit",
+    preview: { poster: "/images/work/hope-scholars-brochure.jpg", focus: "50% 50%" },
+    caseStudy: {
+      disclosure: "Made as the marketing and operations intern for the Hope Scholars program at UVU’s Woodbury School of Business.",
+      opener: "Pieces that help the program raise money, tell its students’ stories, and support its scholars.",
+      brief: {
+        ask: "Help the program raise money, tell its students’ stories, and support current scholars.",
+        constraint: "Built to UVU and Woodbury School of Business brand standards.",
+        audience: "Donors and foundations, future students, and current scholars.",
+      },
+      work: { text: [], visuals: [] },
+      differently: [],
+      role: "Messaging, copy, design, and story collection.",
+      tools: ["Adobe Express", "Canva", "Claude"],
+    },
+  },
 ];
 // The Ghia spec emails (Dry-ish January) wait on Angel's photos (the slots are listed in .harness/reports/ghia-dryish-images.md).
 // Until this is true, the ghia-email card, its case page, and its sitemap entry exist in development only;
@@ -570,7 +602,8 @@ const showUnfinished = process.env.NODE_ENV !== "production";
 
 // Taken off the site at Angel's request: jj-coffee-email (2026-10-13), ghia-email (2026-11-30). The entries and
 // components stay in the code; both /case URLs redirect to /work (next.config.ts). The Ghia email HTML files were deleted.
-const removed = new Set(["jj-coffee-email", "ghia-email"]);
+// The three Hope Scholars pages merged into one (hope-scholars) on 2026-11-30; their old URLs redirect there.
+const removed = new Set(["jj-coffee-email", "ghia-email", "hope-scholars-brochure", "hope-scholars-cards", "linkedin-banner-workshop"]);
 
 export const work: WorkItem[] = allWork.filter(
   (w) => !removed.has(w.slug) && (w.slug !== "social-reels" || hasLiveSocial) && (w.slug !== "ghia-email" || ghiaImagesReady || showUnfinished),

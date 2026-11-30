@@ -18,7 +18,7 @@ export const site = {
     { title: "Say it plainly.", line: "Short sentences, real nouns, no jargon. The blog is written the same way.", proof: { label: "read the blog →", href: "/blog" } },
     { title: "One idea, every channel.", line: "Nine pieces, print and social, all pointing at one ask.", proof: { label: "See the campaign →", href: "/case/embracing-our-story" } },
     { title: "Check the number.", line: "The menu sitelink on my Thai restaurant campaign drew a 24% click rate, the best of any ad piece.", proof: { label: "see the receipt →", href: "/case/thai-google-ads" } },
-    { title: "Build for the people in the room.", line: "I pitched the Hope Scholars marketing role, then built the Instagram, content pillars, and donor materials on my own.", proof: { label: "see Hope Scholars →", href: "/work#for-good" } },
+    { title: "Build for the people in the room.", line: "I pitched the Hope Scholars marketing role, then built the Instagram, content pillars, and donor materials on my own.", proof: { label: "see Hope Scholars →", href: "/case/hope-scholars" } },
   ],
   // How a campaign runs, start to finish. Four steps, one line each.
   steps: [
@@ -117,6 +117,7 @@ export const disciplines = {
   photography: "Photography",
   content: "Content",
   events: "Events",
+  program: "Program marketing",
 } as const;
 export type Discipline = keyof typeof disciplines;
 
@@ -131,6 +132,7 @@ export const workLinks: Record<Discipline, string> = {
   events: "See the event →",
   photography: "See the photos →",
   content: "See the posts →",
+  program: "See the work →",
 };
 
 // Where a piece came from, shown on every card: paid client work, spec work, a self-initiated concept, or a class assignment.

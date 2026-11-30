@@ -38,7 +38,7 @@ export default function Home() {
   const posts = getAllPosts().filter((p) => !p.draft).slice(0, 3);
   // One card per discipline, in discipline order: paid search, email, events, landing page.
   // Print and Presentations (the Hope Scholars pieces) live on /work only, so home keeps its current cards.
-  const cards = byDiscipline(work).filter((w, i, all) => w.caseStudy && w.discipline !== "print" && w.discipline !== "presentations" && all.findIndex((x) => x.discipline === w.discipline) === i).slice(0, 4);
+  const cards = byDiscipline(work).filter((w, i, all) => w.caseStudy && w.discipline !== "print" && w.discipline !== "presentations" && w.discipline !== "program" && all.findIndex((x) => x.discipline === w.discipline) === i).slice(0, 4);
   return (
     <>
     <JsonLd data={{ "@context": "https://schema.org", ...person }} />
