@@ -367,9 +367,9 @@ const allWork: WorkItem[] = [
 export const ghiaImagesReady = false;
 const showUnfinished = process.env.NODE_ENV !== "production";
 
-// Taken off the site 2026-10-13 at Angel's request. The entry and its components stay in the code;
-// /case/jj-coffee-email redirects to /work (next.config.ts).
-const removed = new Set(["jj-coffee-email"]);
+// Taken off the site at Angel's request: jj-coffee-email (2026-10-13), ghia-email (2026-11-30). The entries and
+// components stay in the code; both /case URLs redirect to /work (next.config.ts). The Ghia email HTML files were deleted.
+const removed = new Set(["jj-coffee-email", "ghia-email"]);
 
 export const work: WorkItem[] = allWork.filter(
   (w) => !removed.has(w.slug) && (w.slug !== "social-reels" || hasLiveSocial) && (w.slug !== "ghia-email" || ghiaImagesReady || showUnfinished),
