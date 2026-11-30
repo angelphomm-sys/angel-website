@@ -4,6 +4,8 @@ import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import { YouTube } from "@/components/Media";
 import { TrackLink } from "@/components/Track";
+import { Shelf } from "@/components/Shelf";
+import { shelf } from "@/lib/shelf";
 import { BrandMark } from "@/components/Logo";
 
 export const metadata: Metadata = pageMeta({ title: "About Angel Phommachan · Digital Marketing Specialist in Utah", absolute: true, description: "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content.", path: "/about" });
@@ -22,7 +24,7 @@ function Section({ title, aside, children, id }: { title: string; aside?: React.
 }
 
 // Kept short on purpose (2026-11-29, Angel's call): the intro with two calls to action, then what I bring to a team.
-// The résumé is the download button; contact lives on /contact. Experience, certifications, stack, shelf, and the
+// The résumé is the download button; contact lives on /contact. Experience, certifications, stack, and the
 // résumé preview came off this page.
 
 // Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
@@ -84,6 +86,11 @@ export default function About() {
         </ol>
       </Section>
 
+
+      {/* What shapes how I think: the books on my shelf, each opening to a favorite quote and what it taught me. */}
+      <Section title="What shapes how I think" id="shelf">
+        <Shelf books={shelf.filter((b) => b.kind === "book")} />
+      </Section>
     </div>
   );
 }
