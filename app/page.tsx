@@ -37,8 +37,8 @@ const arrow = "hit text-[15px] font-semibold border-b-2 border-accent hover:text
 export default function Home() {
   const posts = getAllPosts().filter((p) => !p.draft).slice(0, 3);
   // One card per discipline, in discipline order: paid search, email, events, landing page.
-  // Print (the Hope Scholars brochure) lives on /work only, so home keeps its current cards.
-  const cards = byDiscipline(work).filter((w, i, all) => w.caseStudy && w.discipline !== "print" && all.findIndex((x) => x.discipline === w.discipline) === i).slice(0, 4);
+  // Print and Presentations (the Hope Scholars pieces) live on /work only, so home keeps its current cards.
+  const cards = byDiscipline(work).filter((w, i, all) => w.caseStudy && w.discipline !== "print" && w.discipline !== "presentations" && all.findIndex((x) => x.discipline === w.discipline) === i).slice(0, 4);
   return (
     <>
     <JsonLd data={{ "@context": "https://schema.org", ...person }} />
