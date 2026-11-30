@@ -13,9 +13,9 @@ export function ShippedPostsRow({ posts = shippedPosts, intro = shippedIntro }: 
   return (
     <div className="flex flex-col gap-6">
       {intro && <p className="text-[18px] leading-relaxed max-w-[620px]">{intro}</p>}
-      <ul className="flex gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 md:gap-y-14 md:items-start md:overflow-visible [scrollbar-width:none]">
+      <ul style={{ "--n": posts.length } as React.CSSProperties} className="flex gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 pb-2 lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] lg:gap-x-5 lg:items-start lg:overflow-visible [scrollbar-width:none]">
         {posts.map((p) => (
-          <li key={p.slug} className="shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none snap-center flex flex-col items-center gap-4">
+          <li key={p.slug} className="shrink-0 w-[72vw] max-w-[300px] md:w-[40vw] lg:w-auto lg:max-w-none snap-center flex flex-col items-center gap-4">
             <LivePhone post={p} />
             <div className="flex flex-col gap-1 text-center max-w-[300px]">
               <span className="text-[12px] font-mono font-medium uppercase tracking-[0.08em] text-mid">{p.account} · {p.format}</span>
