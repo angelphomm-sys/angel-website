@@ -6,7 +6,8 @@
 import type { SpecBrand } from "./social-spec";
 
 // A slide is an image, or a platform's official player (iframe) for video posts. `src` stays the poster/key either way.
-export type ShippedSlide = { src: string; alt: string; iframe?: string };
+// `crop` trims an embed's own header/footer (px) so only the media shows inside the phone.
+export type ShippedSlide = { src: string; alt: string; iframe?: string; crop?: { top: number; bottom: number } };
 export type ShippedPost = {
   slug: string;
   account: SpecBrand; // label above the title and the phone's avatar, e.g. "Shyft" or "Rock Born Studio"
@@ -17,6 +18,7 @@ export type ShippedPost = {
   why: string;        // what the post was for, in Angel's voice
   href: string;       // the live post
   ratio?: string;     // slide aspect, default "4 / 5"
+  hideHead?: boolean; // hide the phone's own profile row when the embed shows its own (TikTok's player)
   slides: ShippedSlide[]; // a post with no slides yet (files pending) stays off the page
   platform: "Instagram" | "TikTok" | "LinkedIn"; // for the "See it on" link
 };
@@ -73,7 +75,7 @@ const allShippedPosts: ShippedPost[] = [
     href: "https://www.linkedin.com/posts/angelphomm_activity-7306452361034485760-8fmL",
     platform: "LinkedIn",
     ratio: "9 / 16",
-    slides: [{ src: "linkedin-7306353817606926338", alt: "LinkedIn post: Shyft's Friday Market Roundup video", iframe: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7306353817606926338" }],
+    slides: [{ src: "linkedin-7306353817606926338", alt: "LinkedIn post: Shyft's Friday Market Roundup video", iframe: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7306353817606926338?compact=1" }],
   },
   {
     slug: "rockborn-girlfriend-day",
@@ -99,8 +101,8 @@ const allShippedPosts: ShippedPost[] = [
     why: "My photography business's top post: a beach proposal session. 3,642 views and 199 likes.",
     href: "https://www.instagram.com/p/DbGp2V8iRSy/",
     platform: "Instagram",
-    ratio: "9 / 16",
-    slides: [{ src: "instagram-DbGp2V8iRSy", alt: "Instagram carousel: a beach proposal session in San Diego", iframe: "https://www.instagram.com/p/DbGp2V8iRSy/embed/" }],
+    ratio: "4 / 5",
+    slides: [{ src: "instagram-DbGp2V8iRSy", alt: "Instagram carousel: a beach proposal session in San Diego", iframe: "https://www.instagram.com/p/DbGp2V8iRSy/embed/", crop: { top: 60, bottom: 260 } }],
   },
   {
     slug: "tiktok-crochet-hooded-scarf",
@@ -111,6 +113,7 @@ const allShippedPosts: ShippedPost[] = [
     date: "Dec 9, 2024",
     why: "A short tutorial for a crochet hooded scarf on my own account. 237.8K views, 2.2K likes, and 1.3K saves.",
     href: "https://www.tiktok.com/@angelphommachan/video/7446317444211281194",
+    hideHead: true,
     ratio: "9 / 16",
     platform: "TikTok",
     slides: [{ src: "tiktok-7446317444211281194", alt: "TikTok video: a crochet hooded scarf tutorial", iframe: "https://www.tiktok.com/player/v1/7446317444211281194?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=0&timestamp=0&loop=1&music_info=0&description=0&rel=0&native_context_menu=1&closed_caption=1" }],

@@ -114,7 +114,7 @@ export function SocialSpecRow({ posts = socialSpecPosts, intro = socialSpecIntro
 
 // The phone: Instagram's single-post view at the screen's scale, with the post image in the 4:5 slot.
 // `media` and `dots` replace the still image and the static dots (the live carousel in ShippedPostsRow uses them).
-export function Phone({ post, media, dots }: { post: SocialSpecPost; media?: React.ReactNode; dots?: React.ReactNode }) {
+export function Phone({ post, media, dots, hideHead }: { post: SocialSpecPost; media?: React.ReactNode; dots?: React.ReactNode; hideHead?: boolean }) {
   const c = specBrandColor[post.brand];
   const first = post.caption[0];
   return (
@@ -134,11 +134,11 @@ export function Phone({ post, media, dots }: { post: SocialSpecPost; media?: Rea
           <span className={s.navTitle}><span className={s.navHandle}>{post.handle}</span><span className={s.navPosts}>Posts</span></span>
           <span />
         </div>
-        <div className={s.head} aria-hidden="true">
+        {!hideHead && <div className={s.head} aria-hidden="true">
           <span className={s.avatar} style={{ background: c.bg, color: c.fg }}>{post.brand[0]}</span>
           <span className={s.handle}>{post.handle}</span>
           <svg className={s.more} viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
-        </div>
+        </div>}
         <div className={s.media} style={post.ratio ? { aspectRatio: post.ratio } : undefined}>
           {media ?? (
             <>

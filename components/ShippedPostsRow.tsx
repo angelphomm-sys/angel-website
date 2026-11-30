@@ -58,7 +58,7 @@ function LivePhone({ post }: { post: ShippedPost }) {
         {post.slides.map((sl, k) => (
           <div key={sl.src} className="relative shrink-0 w-full h-full" aria-hidden={k !== i}>
             {sl.iframe ? (
-              <iframe src={sl.iframe} title={sl.alt} loading="lazy" className="absolute inset-0 w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+              <iframe src={sl.iframe} title={sl.alt} loading="lazy" scrolling="no" className="absolute left-0 w-full border-0" style={{ top: -(sl.crop?.top ?? 0), height: `calc(100% + ${(sl.crop?.top ?? 0) + (sl.crop?.bottom ?? 0)}px)` }} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
             ) : (
               <Image src={sl.src} alt={sl.alt} fill sizes="(min-width: 1280px) 230px, (min-width: 768px) 30vw, 68vw" className="object-cover" draggable={false} />
             )}
@@ -80,5 +80,5 @@ function LivePhone({ post }: { post: ShippedPost }) {
     </span>
   ) : <span />;
 
-  return <div className="w-full max-w-[300px] mx-auto"><Phone post={chrome} media={media} dots={dots} /></div>;
+  return <div className="w-full max-w-[300px] mx-auto"><Phone post={chrome} media={media} dots={dots} hideHead={post.hideHead} /></div>;
 }
