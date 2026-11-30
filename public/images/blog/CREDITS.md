@@ -187,7 +187,7 @@ All files in public/images/blog/liquid-death-vs-poppi-marketing/. Downloaded 202
 
 | File | What it shows | Owner |
 |---|---|---|
-| claude-for-marketing-cover.jpg | Site-made graphic in brand colors and Instrument Sans: title plus a generic chat-window drawing (no Claude or Anthropic logo, per Anthropic trademark guidelines). Redrawn 2026-11-29. | Angel Phommachan |
+| claude-for-marketing-cover.jpg | Site-made graphic in brand colors and Instrument Sans: red ground with Angel's wordmark and asterisk marks (public/brand), title, and a generic chat-window drawing (no Claude or Anthropic logo, per Anthropic trademark guidelines). Redrawn 2026-11-29. | Angel Phommachan |
 | (reused) how-to-write-an-seo-content-brief/seo-content-brief-template-page-1.jpg | Page one of Angel's SEO content brief template | Angel Phommachan |
 
 ## what-photography-taught-me-about-marketing (2026-11-29)
