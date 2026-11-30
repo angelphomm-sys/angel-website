@@ -360,6 +360,71 @@ const allWork: WorkItem[] = [
       tools: ["Canva", "Google Analytics 4"],
     },
   },
+  {
+    slug: "hope-scholars-brochure",
+    discipline: "print",
+    provenance: "client",
+    brand: "Hope Scholars",
+    // From the brochure itself: four pages, built in three formats from one system.
+    // The case page is components/HopeScholarsBrochureCase.tsx (short on purpose); the caseStudy fields below feed the card and SEO.
+    proof: "4 pages · bi-fold, tri-fold, and booklet",
+    type: "case-study",
+    title: "First in Their Family. Not the Last.",
+    seoTitle: "Hope Scholars Donor Brochure",
+    seoDescription: "A four-page donor brochure I wrote and designed for Hope Scholars at UVU. It makes the case for first-gen business students and ends with one ask.",
+    blurb:
+      "A four-page donor brochure for Hope Scholars that makes the case for first-generation business students and ends with one ask: sponsor a scholar.",
+    metric: "4 pages · print",
+    channel: "Print · donor brochure",
+    lane: "nonprofit",
+    preview: { poster: "/images/work/hope-scholars-brochure.jpg", focus: "50% 50%" },
+    caseStudy: {
+      disclosure:
+        "Made for the Hope Scholars program at UVU’s Woodbury School of Business, for its Legacy Council donor outreach.",
+      opener: "A donor brochure that tells the story, shows the proof, and makes one clear ask in four pages.",
+      brief: {
+        ask: "Give the Legacy Council one piece to hand foundations and donors: why first-gen students leave, what the program does about it, and how to help.",
+        constraint: "A four-page bi-fold, 8.5 x 11 folded, built to UVU and Woodbury School of Business brand standards.",
+        audience: "Foundations, local businesses, and Legacy Council members deciding whether to sponsor a scholar.",
+      },
+      work: {
+        text: [
+          "Gave each page one job: the hook, the need, the proof, and the ask.",
+          "Led with the gap. Nationally, 1 in 3 first-gen students finish a bachelor’s degree. Hope Scholars kept 50 of 51 scholars enrolled in 2025-26.",
+          "Wrote short first-person quotes from student stories and split them into current scholars and alumni, so donors see where students are and where they go.",
+          "Made giving simple: three tiers tied to one clear unit, $3,000 for one student for a year, plus a QR code and check instructions.",
+        ],
+        visuals: [],
+      },
+      decision: {
+        call: "One message, three formats.",
+        why: "A board meeting, an event table, and a foundation proposal are different moments. I built one system as this bi-fold for Legacy Council meetings, a tri-fold to hand out at events, and an 8-page booklet for foundations.",
+        tradeoff: "Three formats meant three layouts to keep in sync every time a number changed.",
+      },
+      analysis: {
+        title: "The brochure",
+        sections: [
+          {
+            heading: "Outside",
+            body: [
+              "The cover makes the promise in six words. The back page closes the ask: the goal of 150 students by 2028, three giving tiers, and two ways to give.",
+            ],
+            image: { src: "/images/case/hope-scholars-brochure/outside.jpg", alt: "The brochure's outside spread: the back page with giving tiers and a QR code beside the cover photo of Hope Scholars on a snowy hike", width: 2000, height: 1294 },
+          },
+          {
+            heading: "Inside",
+            body: [
+              "The left page names the problem and the program. The right page proves it works: 98% retention, growth from 24 to 51 scholars, and 19 graduates in grad school or salaried careers.",
+            ],
+            image: { src: "/images/case/hope-scholars-brochure/inside.jpg", alt: "The brochure's inside spread: the program and student stories on the left, retention and growth charts on the right", width: 2000, height: 1294 },
+          },
+        ],
+      },
+      differently: [],
+      role: "Messaging, copy, layout, and print files, made at the request of the program’s assistant dean.",
+      tools: ["Claude", "HTML and CSS"],
+    },
+  },
 ];
 // The Ghia spec emails (Dry-ish January) wait on Angel's photos (the slots are listed in .harness/reports/ghia-dryish-images.md).
 // Until this is true, the ghia-email card, its case page, and its sitemap entry exist in development only;

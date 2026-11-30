@@ -5,7 +5,7 @@ import { PostCard } from "@/components/PostCard";
 import { JsonLd } from "@/components/JsonLd";
 
 const title = "Marketing Blog: Brand Strategy Breakdowns";
-const description = "I break down the marketing behind Graza, Ghia, Fishwife, and Duolingo, rank the brand activations that drew crowds, and share the email tips I use.";
+const description = "I break down the marketing behind Graza, Fishwife, and Duolingo, rank the brand activations that drew crowds, and share the email tips I use.";
 // With the layout's " · Angel Phommachan" this runs 60 characters, so the title stands alone. Open Graph keeps the name.
 export const metadata: Metadata = { ...pageMeta({ title, description, path: "/blog" }), title: { absolute: title } };
 

@@ -43,7 +43,7 @@ export const specBrandColor: Record<SpecBrand, { bg: string; fg: string }> = {
   "Angel Phommachan": { bg: "#bb2426", fg: "#f1e7d4" },
 };
 
-const ghiaPost = { href: "/blog/behind-the-strategy-ghia", label: "read the Ghia breakdown →" };
+const ghiaPost = { href: "/blog", label: "read the blog →" }; // the Ghia breakdown came off 2026-11-30
 const grazaPost = { href: "/blog/behind-the-strategy-graza", label: "read the Graza breakdown →" };
 const fishwifePost = { href: "/blog/fishwife-marketing-strategy", label: "read the Fishwife breakdown →" };
 

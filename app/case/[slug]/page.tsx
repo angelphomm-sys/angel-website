@@ -11,6 +11,7 @@ import { ThaiGoogleAdsCase } from "@/components/ThaiGoogleAdsCase";
 import { EmbracingOurStoryCase } from "@/components/EmbracingOurStoryCase";
 import { JJCoffeeEmailCase } from "@/components/JJCoffeeEmailCase";
 import { GhiaEmailCase } from "@/components/GhiaEmailCase";
+import { HopeScholarsBrochureCase } from "@/components/HopeScholarsBrochureCase";
 
 export function generateStaticParams() { return caseStudies.map((w) => ({ slug: w.slug })); }
 // A written seoDescription wins. A bracketed blurb is a pending placeholder; search results get the case study's opener instead.
@@ -50,5 +51,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
   if (slug === "embracing-our-story") return <>{ld}<EmbracingOurStoryCase /></>;
   if (slug === "jj-coffee-email") return <>{ld}<JJCoffeeEmailCase /></>;
   if (slug === "ghia-email") return <>{ld}<GhiaEmailCase /></>;
+  if (slug === "hope-scholars-brochure") return <>{ld}<HopeScholarsBrochureCase /></>;
   return <>{ld}<CaseStudyTemplate item={{ ...w, caseStudy: w.caseStudy }} /></>;
 }

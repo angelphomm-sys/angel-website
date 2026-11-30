@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
       { source: "/blog/pace-over-pressure", destination: "/about", permanent: true },
       { source: "/blog/production-line-to-marketing", destination: "/about", permanent: true },
       { source: "/blog/prime-collectives", destination: "/photography", permanent: true },
+      { source: "/blog/behind-the-strategy-ghia", destination: "/blog", permanent: true },
       // Rare Beauty spec email removed at Angel's request, 2026-10-06.
       { source: "/case/rare-beauty-email", destination: "/work", permanent: true },
       { source: "/blog/rare-beauty-marketing-strategy", destination: "/blog", permanent: true },
