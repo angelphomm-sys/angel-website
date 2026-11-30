@@ -18,7 +18,7 @@ const pieces: Piece[] = [
     id: "brochure",
     label: "Raise money",
     title: "Donor brochure",
-    made: "A four-page brochure the Legacy Council hands to foundations, local businesses, and donors, in three formats: a bi-fold for council meetings, a tri-fold for events, and an 8-page booklet for foundation proposals. I wrote the copy and designed every page to UVU brand standards.",
+    made: "A four-page donor brochure I wrote and designed for the Legacy Council, in three formats for meetings, events, and foundations.",
     cols: 1,
     shots: [
       { src: "/images/case/hope-scholars-brochure/outside.jpg", alt: "The brochure's outside spread: the back page with giving tiers and a QR code beside the cover photo of Hope Scholars on a snowy hike", ratio: brochureRatio },
@@ -29,7 +29,7 @@ const pieces: Piece[] = [
     id: "cards",
     label: "Tell their stories",
     title: "Alumni testimonial cards",
-    made: "A card for each alum with a photo, their major and current role, a pull quote, and their story in their own words. I collected every story with the same four prompts and built the cards in Adobe Express, so the web team can place one student at a time.",
+    made: "Alumni stories I collected and designed into cards for the program's website and printed book.",
     cols: 2,
     shots: [
       { src: "/images/case/hope-scholars-cards/tahj.jpg", alt: "Testimonial card for Tahj Daly, Business and Analysis, Class of 2025, with a family photo and his story", ratio: cardRatio },
@@ -40,7 +40,7 @@ const pieces: Piece[] = [
     id: "workshop",
     label: "Support scholars",
     title: "LinkedIn banner workshop",
-    made: "A 9-slide deck for a 10-minute workshop at a monthly Hope Scholars meeting, presented by a fellow student. It covers why a banner matters, where things go, what to try and avoid, and examples by major.",
+    made: "A 9-slide deck for a 10-minute LinkedIn banner workshop, presented by a fellow student at a monthly Hope Scholars meeting.",
     cols: 2,
     shots: [
       { src: "/images/case/linkedin-banner-workshop/02-why.jpg", alt: "Slide: Your Story Starts At The Top, comparing a default LinkedIn banner with a designed one", ratio: slideRatio },
@@ -83,10 +83,6 @@ export function HopeScholarsCase() {
         </section>
       ))}
 
-      <section className="border-t border-line pt-10 max-w-[820px] flex flex-col gap-3">
-        <h2 className="text-h3 font-display font-semibold tracking-[-0.015em] leading-none">Together</h2>
-        <p className="text-[18px] leading-relaxed">Each piece does a different job with one voice. Donors see the need and the proof, future students see where alumni go, and current scholars get help building their careers.</p>
-      </section>
 
       <Link href="/work" className="hit self-start text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">← Back to all work</Link>
     </article>
