@@ -29,24 +29,6 @@ export const shippedIntro = "Posts from accounts I've worked on: Shyft, a B2B su
 
 const allShippedPosts: ShippedPost[] = [
   {
-    slug: "shyft-audit",
-    account: "Shyft",
-    handle: "shyft._",
-    title: "Is your supply chain working for you?",
-    format: "carousel, 5 slides",
-    date: "Mar 7, 2025",
-    why: "A service explainer: Shyft's supply chain audit in four steps.",
-    href: "https://www.instagram.com/p/DG6SeYPSYG5/",
-    platform: "Instagram",
-    slides: [
-      { src: img("supply-1"), alt: "Cover slide: How we find the profit, the supply chain audit process" },
-      { src: img("supply-2"), alt: "Diagnose: we create a supply chain strategy that aligns with your goals and optimizes your operations" },
-      { src: img("supply-3"), alt: "Prescribe: we assess your current practices and create a customized plan to meet your brand's needs" },
-      { src: img("supply-4"), alt: "Treat: our real time dashboards keep you informed, ensuring data driven decisions and supply chain improvements" },
-      { src: img("supply-5"), alt: "Maintain and optimize: we monitor your supply chain for efficiency and cost savings" },
-    ],
-  },
-  {
     slug: "shyft-severance",
     account: "Shyft",
     handle: "shyft._",
