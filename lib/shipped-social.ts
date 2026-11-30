@@ -1,6 +1,6 @@
 // Real social posts from accounts Angel has worked on. Shyft posts (Marketing Intern, March to August 2025) sit in the
 // same phone as the spec posts and swipe slide by slide; images were saved from the published posts (public/images/shyft/).
-// The others use the same phone, with images Angel supplied from her own accounts (public/images/social/).
+// Video and other-account posts sit in the same phone through each platform's official embed player (iframe).
 // Numbers in `why` were read from public data on 2026-11-29 (vidIQ public reel stats; Angel's own insights for Prime Collectives).
 
 import type { SpecBrand } from "./social-spec";
@@ -23,8 +23,7 @@ export type ShippedPost = {
 
 const img = (name: string) => `/images/shyft/${name}.jpg`;
 
-// Update when the pending posts (Rock Born Studio, Prime Collectives, the LinkedIn video) get their images.
-export const shippedIntro = "Posts from accounts I've worked on: Shyft, a B2B supply chain company where I was the marketing intern, and my own TikTok.";
+export const shippedIntro = "Posts from accounts I've worked on: Shyft, a B2B supply chain company where I was the marketing intern; my photography business; and my own TikTok.";
 
 const allShippedPosts: ShippedPost[] = [
   {
@@ -70,10 +69,11 @@ const allShippedPosts: ShippedPost[] = [
     title: "Friday Market Roundup",
     format: "LinkedIn video",
     date: "Mar 14, 2025",
-    why: "A weekly video where Shyft's VP of Revenue breaks down supply chain and tariff news. 21 reactions and 7 comments.",
+    why: "A recurring video series I produced, where Shyft's VP of Revenue breaks down supply chain and tariff news. 21 reactions and 7 comments.",
     href: "https://www.linkedin.com/posts/angelphomm_activity-7306452361034485760-8fmL",
     platform: "LinkedIn",
-    slides: [],
+    ratio: "9 / 16",
+    slides: [{ src: "linkedin-7306353817606926338", alt: "LinkedIn post: Shyft's Friday Market Roundup video", iframe: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7306353817606926338" }],
   },
   {
     slug: "rockborn-girlfriend-day",
@@ -82,9 +82,11 @@ const allShippedPosts: ShippedPost[] = [
     title: "No fine china is safe from international GF day",
     format: "Instagram reel",
     date: "Aug 1, 2024",
-    why: "A National Girlfriend Day reel for a handmade jewelry brand. The account's most-viewed reel, at 31.1K plays.",
+    why: "I ran social media and content editing for this handmade jewelry brand. This National Girlfriend Day reel is the account's most-viewed, at 31.1K plays.",
     href: "https://www.instagram.com/reel/C-JEkYzuqqm/",
     platform: "Instagram",
+    ratio: "9 / 16",
+    // Hidden: Instagram refuses to embed this reel (the account has embedding off). Needs a video file or embedding turned on.
     slides: [],
   },
   {
@@ -97,7 +99,8 @@ const allShippedPosts: ShippedPost[] = [
     why: "My photography business's top post: a beach proposal session. 3,642 views and 199 likes.",
     href: "https://www.instagram.com/p/DbGp2V8iRSy/",
     platform: "Instagram",
-    slides: [],
+    ratio: "9 / 16",
+    slides: [{ src: "instagram-DbGp2V8iRSy", alt: "Instagram carousel: a beach proposal session in San Diego", iframe: "https://www.instagram.com/p/DbGp2V8iRSy/embed/" }],
   },
   {
     slug: "tiktok-crochet-hooded-scarf",
