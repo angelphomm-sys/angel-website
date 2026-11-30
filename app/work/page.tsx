@@ -28,7 +28,7 @@ export default function Work() {
           <ProjectList items={items} />
         </section>
       ))}
-      {/* Social: posts made and published for Shyft. (The spec posts for Ghia, Graza, and Fishwife came off 2026-10-13.) */}
+      {/* Social: two Shyft posts in the phone, then live embeds from Rock Born Studio, Prime Collectives, TikTok, and LinkedIn. (The spec posts for Ghia, Graza, and Fishwife came off 2026-10-13.) */}
       <section id="social" className="pt-8 pb-6 flex flex-col gap-4 scroll-mt-20">
         <h2 className="text-h3 font-display font-semibold tracking-[-0.015em] leading-none">Social</h2>
         <ShippedPostsRow />

@@ -1,10 +1,15 @@
-// Real Instagram posts Angel made and published, shown in the same phone as the spec posts, but live:
-// each carousel swipes slide by slide. Images were saved from the published posts (public/images/shyft/).
-// Captions are the first line of the published caption. Context: Marketing Intern at Shyft, March to August 2025.
+// Real social posts from accounts Angel has worked on. Shyft posts (Marketing Intern, March to August 2025) sit in the
+// same phone as the spec posts and swipe slide by slide; images were saved from the published posts (public/images/shyft/).
+// The others use the same phone, with images Angel supplied from her own accounts (public/images/social/).
+// Numbers in `why` were read from public data on 2026-11-29 (vidIQ public reel stats; Angel's own insights for Prime Collectives).
 
-export type ShippedSlide = { src: string; alt: string };
+import type { SpecBrand } from "./social-spec";
+
+// A slide is an image, or a platform's official player (iframe) for video posts. `src` stays the poster/key either way.
+export type ShippedSlide = { src: string; alt: string; iframe?: string };
 export type ShippedPost = {
   slug: string;
+  account: SpecBrand; // label above the title and the phone's avatar, e.g. "Shyft" or "Rock Born Studio"
   handle: string;
   title: string;      // the post's own headline or first caption line
   format: string;     // "carousel, 5 slides" / "single image"
@@ -12,22 +17,26 @@ export type ShippedPost = {
   why: string;        // what the post was for, in Angel's voice
   href: string;       // the live post
   ratio?: string;     // slide aspect, default "4 / 5"
-  slides: ShippedSlide[];
+  slides: ShippedSlide[]; // a post with no slides yet (files pending) stays off the page
+  platform: "Instagram" | "TikTok" | "LinkedIn"; // for the "See it on" link
 };
 
 const img = (name: string) => `/images/shyft/${name}.jpg`;
 
-export const shippedIntro = "Instagram posts I made and published as Shyft's marketing intern, for a B2B supply chain audience. Swipe through each one.";
+// Update when the pending posts (Rock Born Studio, Prime Collectives, the LinkedIn video) get their images.
+export const shippedIntro = "Posts from accounts I've worked on: Shyft, a B2B supply chain company where I was the marketing intern, and my own TikTok.";
 
-export const shippedPosts: ShippedPost[] = [
+const allShippedPosts: ShippedPost[] = [
   {
     slug: "shyft-audit",
+    account: "Shyft",
     handle: "shyft._",
     title: "Is your supply chain working for you?",
     format: "carousel, 5 slides",
     date: "Mar 7, 2025",
     why: "A service explainer: Shyft's supply chain audit in four steps.",
     href: "https://www.instagram.com/p/DG6SeYPSYG5/",
+    platform: "Instagram",
     slides: [
       { src: img("supply-1"), alt: "Cover slide: How we find the profit, the supply chain audit process" },
       { src: img("supply-2"), alt: "Diagnose: we create a supply chain strategy that aligns with your goals and optimizes your operations" },
@@ -38,12 +47,14 @@ export const shippedPosts: ShippedPost[] = [
   },
   {
     slug: "shyft-severance",
+    account: "Shyft",
     handle: "shyft._",
     title: "Please, try to enjoy these equally.",
     format: "carousel, 5 slides",
     date: "Mar 14, 2025",
     why: "A pop-culture post: the Severance \"outie\" joke, turned into supply chain wants.",
     href: "https://www.instagram.com/p/DHMKKbZvTfJ/",
+    platform: "Instagram",
     slides: [
       { src: img("severance-1"), alt: "A still from Severance with the text: Your outie wants lower COGS" },
       { src: img("severance-2"), alt: "A still from Severance with the text: Your outie wants reliable sourcing partners" },
@@ -53,38 +64,54 @@ export const shippedPosts: ShippedPost[] = [
     ],
   },
   {
-    slug: "shyft-evan",
-    handle: "shyft._",
-    title: "Meet Evan Loomis, our industrial designer at Shyft.",
-    format: "carousel, 3 slides",
-    date: "Jun 27, 2025",
-    why: "A team spotlight that puts a face on the design work clients get.",
-    href: "https://www.instagram.com/p/DLaXANLOImJ/",
-    slides: [
-      { src: img("evan-1"), alt: "Cover slide: who is Evan Loomis, with his portrait" },
-      { src: img("evan-2"), alt: "Industrial designer slide with sketches, product photos, and his answers" },
-      { src: img("evan-3"), alt: "Slide with photos of Evan outside work and his answers" },
-    ],
+    slug: "shyft-market-roundup",
+    account: "Shyft",
+    handle: "Shyft",
+    title: "Friday Market Roundup",
+    format: "LinkedIn video",
+    date: "Mar 14, 2025",
+    why: "A weekly video where Shyft's VP of Revenue breaks down supply chain and tariff news. 21 reactions and 7 comments.",
+    href: "https://www.linkedin.com/posts/angelphomm_activity-7306452361034485760-8fmL",
+    platform: "LinkedIn",
+    slides: [],
   },
   {
-    slug: "shyft-women",
-    handle: "shyft._",
-    title: "Celebrating Women in Supply Chain",
-    format: "single image",
-    date: "Mar 24, 2025",
-    why: "A Women's History Month post recognizing women across the industry.",
-    href: "https://www.instagram.com/p/DHl2-5EP0ZY/",
-    slides: [{ src: img("women-1"), alt: "Group photo of seven women in an office" }],
+    slug: "rockborn-girlfriend-day",
+    account: "Rock Born Studio",
+    handle: "rockbornstudio",
+    title: "No fine china is safe from international GF day",
+    format: "Instagram reel",
+    date: "Aug 1, 2024",
+    why: "A National Girlfriend Day reel for a handmade jewelry brand. The account's most-viewed reel, at 31.1K plays.",
+    href: "https://www.instagram.com/reel/C-JEkYzuqqm/",
+    platform: "Instagram",
+    slides: [],
   },
   {
-    slug: "shyft-team-day",
-    handle: "shyft._",
-    title: "Fun in the sun with the Shyft team",
-    format: "carousel, 7 photos",
-    date: "Jun 24, 2025",
-    why: "A culture post: the team's day out, told in seven photos.",
-    href: "https://www.instagram.com/p/DLTHBNKPOq1/",
-    ratio: "16 / 9",
-    slides: Array.from({ length: 7 }, (_, i) => ({ src: img(`team-${i + 1}`), alt: `The Shyft team at an outdoor event, photo ${i + 1} of 7` })),
+    slug: "primecollectives-san-diego-proposal",
+    account: "Prime Collectives",
+    handle: "primecollectives",
+    title: "A proposal in San Diego",
+    format: "Instagram carousel, 3 photos",
+    date: "Jul 22, 2026",
+    why: "My photography business's top post: a beach proposal session. 3,642 views and 199 likes.",
+    href: "https://www.instagram.com/p/DbGp2V8iRSy/",
+    platform: "Instagram",
+    slides: [],
+  },
+  {
+    slug: "tiktok-crochet-hooded-scarf",
+    account: "Angel Phommachan",
+    handle: "angelphommachan",
+    title: "crotchet hooded scraf 🧣",
+    format: "TikTok video",
+    date: "Dec 9, 2024",
+    why: "A short tutorial for a crochet hooded scarf on my own account. 237.8K views, 2.2K likes, and 1.3K saves.",
+    href: "https://www.tiktok.com/@angelphommachan/video/7446317444211281194",
+    ratio: "9 / 16",
+    platform: "TikTok",
+    slides: [{ src: "tiktok-7446317444211281194", alt: "TikTok video: a crochet hooded scarf tutorial", iframe: "https://www.tiktok.com/player/v1/7446317444211281194?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=0&timestamp=0&loop=1&music_info=0&description=0&rel=0&native_context_menu=1&closed_caption=1" }],
   },
 ];
+
+export const shippedPosts = allShippedPosts.filter((p) => p.slides.length > 0);

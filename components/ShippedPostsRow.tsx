@@ -13,15 +13,15 @@ export function ShippedPostsRow({ posts = shippedPosts, intro = shippedIntro }: 
   return (
     <div className="flex flex-col gap-6">
       {intro && <p className="text-[18px] leading-relaxed max-w-[620px]">{intro}</p>}
-      <ul className="flex gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 xl:grid-cols-5 md:gap-x-8 md:gap-y-14 xl:gap-x-6 md:overflow-visible [scrollbar-width:none]">
+      <ul className="flex gap-6 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 pb-2 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-x-8 md:gap-y-14 md:items-start md:overflow-visible [scrollbar-width:none]">
         {posts.map((p) => (
           <li key={p.slug} className="shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none snap-center flex flex-col items-center gap-4">
             <LivePhone post={p} />
             <div className="flex flex-col gap-1 text-center max-w-[300px]">
-              <span className="text-[12px] font-mono font-medium uppercase tracking-[0.08em] text-mid">Shyft · {p.format}</span>
+              <span className="text-[12px] font-mono font-medium uppercase tracking-[0.08em] text-mid">{p.account} · {p.format}</span>
               <span className="text-[18px] font-display font-semibold tracking-[-0.015em] leading-tight">{p.title}</span>
               <span className="text-[15px] leading-relaxed text-mid">{p.why}</span>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className="hit self-center mt-1 font-mono text-[12px] font-medium border-b border-accent hover:text-accent-deep">See it on Instagram ↗</a>
+              <a href={p.href} target="_blank" rel="noopener noreferrer" className="hit self-center mt-1 font-mono text-[12px] font-medium border-b border-accent hover:text-accent-deep">See it on {p.platform} ↗</a>
             </div>
           </li>
         ))}
@@ -38,7 +38,7 @@ function LivePhone({ post }: { post: ShippedPost }) {
 
   // The phone chrome reads a SocialSpecPost; only the handle, brand, and first caption line show.
   const chrome: SocialSpecPost = {
-    slug: post.slug, brand: "Shyft", handle: post.handle, title: post.title, format: post.format,
+    slug: post.slug, brand: post.account, handle: post.handle, title: post.title, format: post.format,
     src: post.slides[0].src, alt: post.slides[0].alt, caption: [post.title], why: post.why,
     strategy: { pillar: "", audience: "", resonates: "" }, credit: "", ratio: post.ratio,
   };
@@ -57,7 +57,11 @@ function LivePhone({ post }: { post: ShippedPost }) {
       <div className="flex h-full transition-transform duration-300 ease-out motion-reduce:transition-none" style={{ transform: `translateX(-${i * 100}%)` }}>
         {post.slides.map((sl, k) => (
           <div key={sl.src} className="relative shrink-0 w-full h-full" aria-hidden={k !== i}>
-            <Image src={sl.src} alt={sl.alt} fill sizes="(min-width: 1280px) 230px, (min-width: 768px) 30vw, 68vw" className="object-cover" draggable={false} />
+            {sl.iframe ? (
+              <iframe src={sl.iframe} title={sl.alt} loading="lazy" className="absolute inset-0 w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+            ) : (
+              <Image src={sl.src} alt={sl.alt} fill sizes="(min-width: 1280px) 230px, (min-width: 768px) 30vw, 68vw" className="object-cover" draggable={false} />
+            )}
           </div>
         ))}
       </div>
