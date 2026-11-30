@@ -3,13 +3,7 @@ import { abs, pageMeta, person } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
 import { YouTube } from "@/components/Media";
-import { Stack, Certifications } from "@/components/Stack";
-import { ResumePreview } from "@/components/ResumePreview";
 import { TrackLink } from "@/components/Track";
-import { ContactForm } from "@/components/ContactForm";
-import { Shelf } from "@/components/Shelf";
-import { shelf } from "@/lib/shelf";
-import { testimonials } from "@/lib/testimonials";
 import { BrandMark } from "@/components/Logo";
 
 export const metadata: Metadata = pageMeta({ title: "About Angel Phommachan · Digital Marketing Specialist in Utah", absolute: true, description: "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content.", path: "/about" });
@@ -27,12 +21,13 @@ function Section({ title, aside, children, id }: { title: string; aside?: React.
   );
 }
 
-// The hello page already says what I do and shows the work. This page holds the rest: where I am from,
-// what I believe (the mission and four values from lib/site.ts, each with its proof), the proof on paper, and the résumé.
+// Kept short on purpose (2026-11-29, Angel's call): the intro with two calls to action, then what I bring to a team.
+// The résumé is the download button; contact lives on /contact. Experience, certifications, stack, shelf, and the
+// résumé preview came off this page.
 
 // Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
 const bring = [
-  { title: "SEO and content marketing", line: "Keyword research in Ahrefs, content briefs, and SEO blog posts written for client accounts." },
+  { title: "SEO", line: "I find what people are searching for, plan content around it, and write and optimize blog posts so search engines and readers can find them." },
   { title: "Social media strategy", line: "Strategy and content for Instagram, LinkedIn, and YouTube, for both B2B and consumer brands." },
   { title: "Performance analysis and testing", line: "I run YouTube ad A/B tests, read the campaign data, and use what I learn to refine the creative." },
   { title: "AI-assisted marketing", line: "I use Claude for keyword research, content briefs, and building marketing tools, then check the work myself." },
@@ -40,15 +35,6 @@ const bring = [
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
-// Marketing roles from the résumé (public/Angel_Phommachan_Resume.pdf), newest first.
-const experience = [
-  { now: true, dates: "Aug 2026 – now", org: "Hope Scholars Program, UVU", role: "Marketing and Operations Intern", line: "Photography, scholar interview features, and marketing that shows donors the program's impact." },
-  { now: true, dates: "Aug 2026 – now", org: "Green House Sales & Marketing", role: "Digital Marketing Specialist", line: "SEO blog content and social media content briefs for small and medium-sized local businesses." },
-  { now: true, dates: "Sep 2026 – now", org: "UVU Athletics", role: "Marketing and Fan Experience Assistant", line: "Game-day marketing and campaigns built to raise attendance, ticket sales, and campus engagement." },
-  { now: false, dates: "Aug – Nov 2025", org: "Yoodlize", role: "Marketing and Operations Intern", line: "Instagram and YouTube, plus YouTube ad campaigns and A/B tests to refine creative." },
-  { now: false, dates: "Mar – Aug 2025", org: "Shyft", role: "Marketing Intern", line: "LinkedIn, Instagram, and YouTube for a B2B supply chain audience, including a recurring video series." },
-  { now: false, dates: "2018 – 2026", org: "Prime Collectives", role: "Freelance Photographer", line: "My own photography business, from booking and shoot planning through editing and delivery." },
-];
 
 export default function About() {
   const videoId = process.env.NEXT_PUBLIC_ABOUT_VIDEO_ID;
@@ -61,12 +47,12 @@ export default function About() {
           <div className="flex flex-col gap-4">
             <h1 className="text-hero font-display font-semibold leading-[1.02] tracking-[-0.015em]">About me</h1>
             <div className="flex flex-col gap-4 text-[18px] md:text-[19px] leading-relaxed max-w-[600px]">
-              <p>I&rsquo;m Angel Phommachan, a digital marketing specialist in Utah working across search, email, social, and content. I like marketing that gives people a clear reason to show up.</p>
-              <p>I&rsquo;m finishing my B.S. in Digital Marketing at Utah Valley University&rsquo;s Woodbury School of Business, and I&rsquo;m the first in my family to go to college. I&rsquo;ve done marketing for a B2B supply chain company, an online rental marketplace, UVU Athletics, a scholarship program, and local businesses through a campus agency. I also ran my own photography business for eight years.</p>
+              <p>I&rsquo;m Angel Phommachan, a digital marketing specialist in Utah working across search, email, social, and content.</p>
+              <p>I&rsquo;m first generation, and I&rsquo;ll graduate with a B.S. in Digital Marketing from Utah Valley University in May 2027. I&rsquo;ve done marketing for a B2B supply chain company, an online rental marketplace, UVU Athletics, a scholarship program, and local businesses through a campus agency. I also ran my own photography business for eight years.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <TrackLink event="cta_about_contact" href="#contact" className="bg-accent text-cream rounded-full px-6 py-3.5 text-[15px] font-semibold hover:bg-accent-deep transition-colors whitespace-nowrap">Let&rsquo;s talk →</TrackLink>
+            <TrackLink event="cta_about_contact" href="/contact" className="bg-accent text-cream rounded-full px-6 py-3.5 text-[15px] font-semibold hover:bg-accent-deep transition-colors whitespace-nowrap">Let&rsquo;s talk →</TrackLink>
             <TrackLink event="resume_download" href="/Angel_Phommachan_Resume.pdf" download className="rounded-full px-6 py-3.5 text-[15px] font-semibold border-2 border-ink hover:bg-ink hover:text-cream transition-colors whitespace-nowrap">Download my résumé ↓</TrackLink>
           </div>
           {/* The 60-second video, once it exists. Nothing shows until NEXT_PUBLIC_ABOUT_VIDEO_ID is set. */}
@@ -98,63 +84,6 @@ export default function About() {
         </ol>
       </Section>
 
-      {/* Experience: the résumé's marketing roles, newest first, one line each. */}
-      <Section title="Experience">
-        <ol className="list-none p-0 m-0 flex flex-col border-l-2 border-line ml-1.5">
-          {experience.map((e) => (
-            <li key={e.org + e.role} className="relative pl-6 pb-7 last:pb-0">
-              <span aria-hidden="true" className={`absolute -left-[7px] top-2 w-3 h-3 rounded-full ${e.now ? "bg-red" : "bg-line"}`} />
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em]">{e.dates}</p>
-              <h3 className="text-[19px] font-display font-semibold tracking-[-0.015em] leading-tight mt-1">{e.org}</h3>
-              <p className="text-[15px] font-semibold">{e.role}</p>
-              <p className="text-[16px] leading-relaxed max-w-[620px] mt-1">{e.line}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {testimonials.length > 0 && (
-        <Section title="In their words">
-          <div className={`grid gap-6 ${testimonials.length > 1 ? "md:grid-cols-2" : ""}`}>
-            {testimonials.map((q) => (
-              <figure key={q.name} className="m-0 flex flex-col gap-3">
-                <blockquote className="m-0 text-[19px] md:text-[21px] font-semibold leading-snug tracking-[-0.015em]">&ldquo;{q.quote}&rdquo;</blockquote>
-                <figcaption className="text-[14px]"><span className="font-bold">{q.name}</span> · {q.role}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </Section>
-      )}
-
-      <Section title="Certified">
-        <Certifications />
-      </Section>
-
-      <Section title="The stack">
-        <Stack />
-      </Section>
-
-      {/* What shapes how I think: the books on my shelf, each opening to a favorite quote and what it taught me. */}
-      <Section title="What shapes how I think" id="shelf">
-        <Shelf books={shelf.filter((b) => b.kind === "book")} />
-      </Section>
-
-      {/* Off the clock: hobbies and travel, one short paragraph, no photo. */}
-      <Section title="Off the clock">
-        <p className="text-[18px] leading-relaxed max-w-[640px]">Outside of work, I like making things with my hands. I crochet scarves and hoods, sew thrift flips, bake, and 3D print small pieces for my desk. I also love camping and cooking over charcoal. In 2026, I traveled to Italy with UVU to study entrepreneurship, visiting local business owners, a Venetian glass-blowing manufacturer, and Milan University.</p>
-      </Section>
-
-      <Section title="Say hi" id="contact">
-        <div className="max-w-[640px]"><ContactForm /></div>
-      </Section>
-
-      <Section title="On paper">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <TrackLink event="resume_download" href="/Angel_Phommachan_Resume.pdf" download className="self-start bg-accent text-cream rounded-full px-6 py-3.5 text-[15px] font-semibold hover:bg-accent-deep transition-colors whitespace-nowrap">Download my résumé (PDF) ↓</TrackLink>
-          <a href="/Angel_Phommachan_Resume.pdf" target="_blank" rel="noopener noreferrer" className="hit text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">Open full size ↗</a>
-        </div>
-        <ResumePreview />
-      </Section>
     </div>
   );
 }
