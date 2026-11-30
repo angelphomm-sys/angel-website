@@ -30,12 +30,14 @@ function Section({ title, aside, children, id }: { title: string; aside?: React.
 // The hello page already says what I do and shows the work. This page holds the rest: where I am from,
 // what I believe (the mission and four values from lib/site.ts, each with its proof), the proof on paper, and the résumé.
 
-// Four strengths, each one sentence, each traceable to the résumé or a page on this site.
+// Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
 const bring = [
-  { title: "SEO content, from brief to post", line: "I research keywords in Ahrefs, write the content brief, and turn it into a post that answers what people search for." },
-  { title: "Social made for each platform", line: "I've run Instagram, LinkedIn, and YouTube for B2B and consumer brands, including a recurring video series." },
-  { title: "A camera on every project", line: "Eight years of running a photography business means I can shoot the photos and video a campaign needs." },
-  { title: "Projects that ship on time", line: "I build templates, asset libraries, and timelines so the work gets delivered on schedule." },
+  { title: "SEO and content marketing", line: "Keyword research in Ahrefs, content briefs, and SEO blog posts written for client accounts." },
+  { title: "Social media strategy", line: "Strategy and content for Instagram, LinkedIn, and YouTube, for both B2B and consumer brands." },
+  { title: "Performance analysis and testing", line: "I run YouTube ad A/B tests, read the campaign data, and use what I learn to refine the creative." },
+  { title: "AI-assisted marketing", line: "I use Claude for keyword research, content briefs, and building marketing tools, then check the work myself." },
+  { title: "Photo and video production", line: "Eight years as a professional photographer. I shoot and edit the photos and video a campaign needs." },
+  { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
 // Marketing roles from the résumé (public/Angel_Phommachan_Resume.pdf), newest first.
@@ -58,9 +60,8 @@ export default function About() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
             <h1 className="text-hero font-display font-semibold leading-[1.02] tracking-[-0.015em]">About me</h1>
-            <p className="text-[21px] md:text-[24px] font-display font-semibold leading-snug tracking-[-0.015em] max-w-[600px]">Hi, I&rsquo;m Angel. I write it, shoot it, build it, and check the number.</p>
             <div className="flex flex-col gap-4 text-[18px] md:text-[19px] leading-relaxed max-w-[600px]">
-              <p>I&rsquo;m a digital marketing specialist in Utah, working across search, email, social, and content. I like marketing that gives people a clear reason to show up.</p>
+              <p>I&rsquo;m Angel Phommachan, a digital marketing specialist in Utah working across search, email, social, and content. I like marketing that gives people a clear reason to show up.</p>
               <p>I&rsquo;m finishing my B.S. in Digital Marketing at Utah Valley University&rsquo;s Woodbury School of Business, and I&rsquo;m the first in my family to go to college. I&rsquo;ve done marketing for a B2B supply chain company, an online rental marketplace, UVU Athletics, a scholarship program, and local businesses through a campus agency. I also ran my own photography business for eight years.</p>
             </div>
           </div>
@@ -97,8 +98,8 @@ export default function About() {
         </ol>
       </Section>
 
-      {/* Where I've been: the résumé's marketing roles, newest first, one line each. */}
-      <Section title="Where I’ve been">
+      {/* Experience: the résumé's marketing roles, newest first, one line each. */}
+      <Section title="Experience">
         <ol className="list-none p-0 m-0 flex flex-col border-l-2 border-line ml-1.5">
           {experience.map((e) => (
             <li key={e.org + e.role} className="relative pl-6 pb-7 last:pb-0">
@@ -138,17 +139,9 @@ export default function About() {
         <Shelf books={shelf.filter((b) => b.kind === "book")} />
       </Section>
 
-      {/* Off the clock: hobbies from her own TikTok, a photo, and a second way to reach out. */}
+      {/* Off the clock: hobbies and travel, one short paragraph, no photo. */}
       <Section title="Off the clock">
-        <div className="grid gap-8 md:grid-cols-[1fr_280px] md:items-center">
-          <div className="flex flex-col gap-4 text-[18px] leading-relaxed max-w-[600px]">
-            <p>When I&rsquo;m not working, I&rsquo;m usually making something. I crochet scarves and hoods, sew thrift flips, bake, and 3D print desk decor. My crochet hooded scarf video on TikTok reached 237.8K views.</p>
-            <p>I also love camping and cooking over charcoal, and I studied entrepreneurship in Italy in 2026.</p>
-          </div>
-          <div className="relative w-full max-w-[280px] aspect-[4/5] overflow-hidden rounded-3xl bg-mist mx-auto md:mx-0">
-            <Image src="/images/me/lake.jpg" alt="Angel Phommachan smiling on a lakeshore trail with mountains and blue sky behind her" fill sizes="280px" className="object-cover" />
-          </div>
-        </div>
+        <p className="text-[18px] leading-relaxed max-w-[640px]">Outside of work, I like making things with my hands. I crochet scarves and hoods, sew thrift flips, bake, and 3D print small pieces for my desk. I also love camping and cooking over charcoal. In 2026, I traveled to Italy with UVU to study entrepreneurship, visiting local business owners, a Venetian glass-blowing manufacturer, and Milan University.</p>
       </Section>
 
       <Section title="Say hi" id="contact">
