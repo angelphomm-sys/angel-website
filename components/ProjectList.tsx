@@ -52,7 +52,7 @@ const focusCls = "[&_img]:[object-position:var(--focus,50%_50%)] [&_video]:[obje
 // stretched to the stacked pair's height. On lg its image drops the ratio and cap and flexes to fill what the words leave, so the words sit right under it.
 export function WorkCard({ card, layout = "row", titleAs: Title = "h3", small = false, lead = false, half = false, flip = false, withBlurb = false }: { card: CardData; layout?: "row" | "stack"; titleAs?: "h2" | "h3"; small?: boolean; lead?: boolean; half?: boolean; flip?: boolean; withBlurb?: boolean }) {
   const row = layout === "row";
-  const tile = <VideoTile video={card.video} poster={card.poster} alt={card.title} ratio="var(--r)" focusable={false} className={`${frames[lead ? "row" : layout]} ${focusCls} ${lead ? "lg:[--r:auto] lg:max-h-none lg:flex-1" : ""}`} />;
+  const tile = <VideoTile video={card.video} poster={card.poster} alt={card.title} ratio="var(--r)" focusable={false} fit="contain" className={`${frames[lead ? "row" : layout]} ${focusCls} ${lead ? "lg:[--r:auto] lg:max-h-none lg:flex-1" : ""}`} />;
   const rowCls = half
     ? "grid gap-5 md:gap-10 lg:gap-14 md:items-center md:grid-cols-2"
     : "grid gap-5 md:gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]";

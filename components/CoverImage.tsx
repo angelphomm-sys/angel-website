@@ -2,7 +2,8 @@ import Image from "next/image";
 
 // Every post cover renders here: blog cards, the read-next cards, and the post hero.
 // Covers are exported at exactly 16:9 (2400 x 1350, see covers-inbox/README.md), and this frame is 16:9 too,
-// so object-cover fills it without cutting the title text set into the image. Centered in case a file is a hair off.
+// and object-contain shows the whole image: a 16:9 file fills it exactly, and any other shape sits inside it
+// with white space instead of losing words off the edges (Angel, 2026-11-30).
 
 // Card widths match the grids that hold them: the page is max 1440px with 80px gutters (20px under md), gap-6 between cards.
 const cardSizes = {
@@ -34,7 +35,7 @@ export function CoverImage({ src, alt, variant, layout = "grid", priority, credi
     return (
       <div className="relative overflow-hidden rounded-2xl bg-mist aspect-[16/9]">
         {src ? (
-          <Image src={src} alt={alt} fill sizes={cardSizes[layout]} {...(priority ? { preload: true } : {})} className="object-cover object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.03]" />
+          <Image src={src} alt={alt} fill sizes={cardSizes[layout]} {...(priority ? { preload: true } : {})} className="object-contain object-center transition-transform duration-300 motion-safe:group-hover:scale-[1.03]" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center"><span className="hand text-[20px] text-mid">no cover yet</span></div>
         )}
@@ -44,7 +45,7 @@ export function CoverImage({ src, alt, variant, layout = "grid", priority, credi
   if (!src) return null;
   const frame = (
     <div className="relative overflow-hidden rounded-3xl bg-mist aspect-[16/9]">
-      <Image src={src} alt={alt} fill sizes={heroSizes} preload fetchPriority="high" className="object-cover object-center" />
+      <Image src={src} alt={alt} fill sizes={heroSizes} preload fetchPriority="high" className="object-contain object-center" />
     </div>
   );
   return (

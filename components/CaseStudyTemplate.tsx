@@ -184,7 +184,7 @@ export function CaseStudyTemplate({ item }: { item: WorkItem & { caseStudy: NonN
           {c.concept && <p className="text-[16px] leading-relaxed text-mid border-l-2 border-accent pl-4 max-w-[560px]">{c.concept.disclaimer}</p>}
           {c.disclosure && <p className="text-[16px] leading-relaxed text-mid border-l-2 border-accent pl-4 max-w-[560px]">{c.disclosure}</p>}
         </div>
-        <VideoTile video={item.preview.video} poster={item.preview.poster} alt={item.title} ratio="16/10" />
+        <VideoTile video={item.preview.video} poster={item.preview.poster} alt={item.title} ratio="16/10" fit="contain" />
       </header>
 
       {/* Each fact shows once: the ask in the brief, the role in the disclosure. No intro blurb on the page; the title and the work carry it. */}
