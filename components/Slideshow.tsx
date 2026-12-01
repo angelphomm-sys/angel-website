@@ -13,7 +13,7 @@ export function Slideshow({ slides, title }: { slides: { src: string; alt: strin
 
   return (
     <div
-      className="flex flex-col gap-3 outline-none"
+      className="w-full max-w-[880px] flex flex-col gap-3 outline-none"
       role="region"
       aria-roledescription="carousel"
       aria-label={title}
@@ -31,7 +31,7 @@ export function Slideshow({ slides, title }: { slides: { src: string; alt: strin
           // Only the current slide and its neighbors mount, so a 22-slide deck doesn't load all at once.
           Math.abs(k - i) <= 1 && (
             <div key={s.src} className="absolute inset-0 transition-opacity duration-200" style={{ opacity: k === i ? 1 : 0 }} aria-hidden={k !== i}>
-              <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1440px) 1280px, 100vw" className="object-contain" priority={k === 0} draggable={false} />
+              <Image src={s.src} alt={s.alt} fill sizes="(min-width: 960px) 880px, 100vw" quality={90} className="object-contain" priority={k === 0} draggable={false} />
             </div>
           )
         ))}

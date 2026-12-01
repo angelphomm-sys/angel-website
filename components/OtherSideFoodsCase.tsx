@@ -74,23 +74,23 @@ export function OtherSideFoodsCase() {
     <article className="mx-auto max-w-[1440px] px-5 md:px-20 py-8 md:py-10 flex flex-col gap-14">
       <TrackView event="case_view_other-side-foods" />
 
-      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 items-center">
+      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 items-center">
         <div className="flex flex-col gap-4">
           <p className="text-[12px] font-mono font-medium uppercase tracking-[0.08em]">The Other Side Foods · Semester client project</p>
-          <h1 className="text-[38px] md:text-[56px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">A Digital Marketing Plan for The Other Side Foods</h1>
+          <h1 className="text-[34px] md:text-[48px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">A Digital Marketing Plan for The Other Side Foods</h1>
           <p className="text-[19px] md:text-[21px] leading-relaxed">Over a semester, I built a digital marketing plan for a Salt Lake City fruit snack brand that gives 100% of its profits to The Other Side Village.</p>
         </div>
         <div className="relative w-full overflow-hidden rounded-2xl border border-line bg-mist" style={{ aspectRatio: "16 / 9" }}>
-          <Image src={img("research-01")} alt="Deck cover: Situation Analysis, Other Side Foods, with three fruit snack bags" fill priority sizes="(min-width: 1024px) 640px, 100vw" className="object-cover" />
+          <Image src={img("research-01")} alt="Deck cover: Situation Analysis, Other Side Foods, with three fruit snack bags" fill priority sizes="(min-width: 1024px) 440px, 100vw" quality={90} className="object-cover" />
         </div>
       </header>
 
       {parts.map((p, i) => (
         <section key={p.id} id={p.id} className="flex flex-col gap-6 scroll-mt-24 border-t border-line pt-10">
-          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:items-end">
+          <div className="flex flex-col gap-3 max-w-[880px]">
             <div className="flex flex-col gap-2">
               <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-accent-deep">{String(i + 1).padStart(2, "0")} · {p.label}</p>
-              <h2 className="text-h2 font-display font-semibold tracking-[-0.015em] leading-none">{p.title}</h2>
+              <h2 className="text-h3 font-display font-semibold tracking-[-0.015em] leading-none">{p.title}</h2>
             </div>
             <div className="flex flex-col gap-2">
               <p className="text-[17px] leading-relaxed">{p.line}</p>

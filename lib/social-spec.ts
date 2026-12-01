@@ -38,9 +38,9 @@ export const specBrandColor: Record<SpecBrand, { bg: string; fg: string }> = {
   Fishwife: { bg: "#73c3f5", fg: "#16205b" },
   "Embracing Our Story": { bg: "#ec2e0e", fg: "#f6efe3" },
   Shyft: { bg: "#1f1f1f", fg: "#d6ef4c" },
-  "Rock Born Studio": { bg: "#2b2724", fg: "#f1e7d4" },
-  "Prime Collectives": { bg: "#210f10", fg: "#f1e7d4" },
-  "Angel Phommachan": { bg: "#bb2426", fg: "#f1e7d4" },
+  "Rock Born Studio": { bg: "#2b2724", fg: "#ffffff" },
+  "Prime Collectives": { bg: "#210f10", fg: "#ffffff" },
+  "Angel Phommachan": { bg: "#bb2426", fg: "#ffffff" },
 };
 
 const ghiaPost = { href: "/blog", label: "read the blog →" }; // the Ghia breakdown came off 2026-11-30

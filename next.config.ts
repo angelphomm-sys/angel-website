@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF first, WebP for browsers without it. Covers are 2400px WebP sources; the default deviceSizes (up to 3840) cover them.
     formats: ["image/avif", "image/webp"],
+    // 90 is for slides with small text (Other Side Foods slideshows); everything else uses the default 75.
+    qualities: [75, 90],
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }],
   },
   async redirects() {
