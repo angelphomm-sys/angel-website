@@ -595,35 +595,37 @@ const allWork: WorkItem[] = [
   },
   {
     slug: "other-side-foods",
-    // Situation analysis deck (class project). The case page is components/OtherSideFoodsCase.tsx; these fields feed the card and SEO.
+    // Semester client project: the full digital marketing plan. The case page is components/OtherSideFoodsCase.tsx
+    // (three parts, each an on-page slideshow, no PDF download); these fields feed the card and SEO.
     discipline: "strategy",
-    provenance: "class",
-    brand: "Other Side Foods",
-    proof: "23-slide situation analysis",
+    provenance: "class-client",
+    brand: "The Other Side Foods",
+    proof: "situation analysis · SEO and ads · email and social",
     type: "case-study",
-    title: "The Product and the Mission Are Ready",
-    seoTitle: "Other Side Foods Situation Analysis",
-    seoDescription: "A 23-slide situation analysis of Other Side Foods, a Salt Lake City fruit snack brand that funds a village: buyers, competitors, search, and an action plan.",
+    title: "A Digital Marketing Plan for The Other Side Foods",
+    seoTitle: "The Other Side Foods Digital Marketing Plan",
+    seoDescription: "A semester digital marketing plan for The Other Side Foods, a Utah fruit snack brand that funds a village: research, SEO and ads, and email and social.",
     blurb:
-      "A situation analysis of Other Side Foods, a fruit snack brand that gives 100% of its profits to The Other Side Village: buyers, competitors, search, and a plan.",
-    metric: "23 slides · action plan",
-    channel: "Strategy · situation analysis",
+      "A semester digital marketing plan for The Other Side Foods, a fruit snack brand that funds a village: research, SEO and ads, and email and social.",
+    metric: "3 parts · one plan",
+    channel: "Strategy · digital marketing plan",
     lane: "brand",
     preview: { poster: "/images/work/other-side-foods.jpg", focus: "50% 50%" },
     caseStudy: {
-      disclosure: "Class project for Intro to Digital Marketing at UVU, September 2026. Not commissioned by Other Side Foods.",
+      disclosure: "Semester client project for a UVU digital marketing class, fall 2026.",
       opener: "The product and the mission are ready. Now people need to find them.",
       brief: {
-        ask: "Analyze Other Side Foods' current marketing and website, and recommend what to do next.",
-        constraint: "Section 1 of a digital marketing plan: company, current strategy, and website.",
-        audience: "Other Side Foods and its buyers: parents, mission-minded locals, and food makers.",
+        ask: "Build a digital marketing plan: analyze the brand, plan search and ads, and create email and social campaigns.",
+        constraint: "One semester, delivered in three sections.",
+        audience: "The Other Side Foods and its buyers: parents, mission-minded locals, and food makers.",
       },
       work: { text: [], visuals: [] },
       differently: [],
-      role: "Research, analysis, and the deck, solo.",
-      tools: ["Ahrefs", "PowerPoint"],
+      role: "Research, strategy, copy, and design, solo.",
+      tools: ["Ahrefs", "Canva", "Mailchimp", "PowerPoint"],
     },
   },
+
 ];
 // The Ghia spec emails (Dry-ish January) wait on Angel's photos (the slots are listed in .harness/reports/ghia-dryish-images.md).
 // Until this is true, the ghia-email card, its case page, and its sitemap entry exist in development only;
