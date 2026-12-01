@@ -110,6 +110,7 @@ export type WorkType = keyof typeof workTypes;
 export const disciplines = {
   "paid-search": "Paid search",
   "landing-page": "Landing page",
+  strategy: "Strategy",
   email: "Email",
   "brand-campaign": "Brand campaign",
   print: "Print",
@@ -127,6 +128,7 @@ export const workLinks: Record<Discipline, string> = {
   email: "See the emails →",
   "brand-campaign": "See the campaign →",
   "landing-page": "See the page →",
+  strategy: "See the analysis →",
   print: "See the piece →",
   presentations: "See the slides →",
   events: "See the event →",
