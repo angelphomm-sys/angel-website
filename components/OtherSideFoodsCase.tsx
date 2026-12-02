@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { TrackView } from "./Track";
 import { Slideshow } from "./Slideshow";
@@ -7,6 +8,7 @@ import { Slideshow } from "./Slideshow";
 // Slides come from her decks: Section 1 v8, Section 2 FINAL, Section 3 Email and Social, and the welcome flow.
 // Skipped: the Sources slide, the instructor "feedback applied" slide, and the thank-you slide.
 
+const MAILCHIMP = "https://us18.campaign-archive.com/?u=ffc3fe8a4926bbada09f2c4b9&id=c34ed4ca13";
 const img = (n: string) => `/images/case/other-side-foods/${n}.jpg`;
 const deck = (prefix: string, alts: string[]) => alts.map((alt, k) => ({ src: img(`${prefix}-${String(k + 1).padStart(2, "0")}`), alt }));
 
@@ -94,6 +96,23 @@ export function OtherSideFoodsCase() {
           <Slideshow slides={p.slides} title={`${p.title} slides`} />
         </section>
       ))}
+
+      {/* Email 1 as built in Mailchimp, captured from its live campaign archive page (Angel, 2026-12-02). */}
+      <section id="email" className="flex flex-col gap-6 scroll-mt-24 border-t border-line pt-10">
+        <div className="flex flex-col gap-3 max-w-[880px]">
+          <div className="flex flex-col gap-2">
+            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-accent-deep">04 · Email</p>
+            <h2 className="text-h3 font-display font-semibold tracking-[-0.015em] leading-none">The welcome email</h2>
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="text-[17px] leading-relaxed">Email 1 of the welcome series, built in Mailchimp. It delivers the 10% off code, shows the best sellers, and links to the brand&rsquo;s impact story.</p>
+            <a href={MAILCHIMP} target="_blank" rel="noopener noreferrer" className="hit self-start text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">See it in Mailchimp ↗</a>
+          </div>
+        </div>
+        <div className="w-full max-w-[480px] max-h-[760px] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-mist" tabIndex={0} aria-label="The welcome email, scroll to read">
+          <Image src={img("welcome-email")} alt="The Other Side Foods welcome email: Welcome to The Other Side, a 10% off code WELCOME10, why you'll love it, four best sellers, a customer review, and Every Bag Rebuilds Lives with a See Our Impact button" width={1200} height={6609} sizes="480px" quality={90} className="block w-full h-auto" />
+        </div>
+      </section>
 
       <Link href="/work" className="hit self-start text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">← Back to all work</Link>
     </article>
