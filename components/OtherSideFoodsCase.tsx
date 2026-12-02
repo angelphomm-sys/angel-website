@@ -66,7 +66,7 @@ const emailSocial = deck("email-social", [
 
 const parts = [
   { id: "research", label: "Research", title: "Situation analysis", line: "Where the brand stands: its buyers, competitors, website, and search, ending in an action plan.", slides: research },
-  { id: "search", label: "Search and ads", title: "SEO and PPC strategy", line: "Two personas, 16 target keywords, a Google search ad, a display ad, and a landing page.", slides: search, link: { href: "https://angelphommachan.my.canva.site/", label: "See the landing page ↗" } },
+  { id: "search", label: "Search and ads", title: "SEO and PPC strategy", line: "Two personas, 18 target keywords, a Google search ad, a display ad, and a landing page.", slides: search, link: { href: "https://angelphommachan.my.canva.site/", label: "See the landing page ↗" } },
   { id: "email-social", label: "Email and social", title: "Email and social media", line: "A five-email welcome series and a week of Instagram and Facebook posts.", slides: emailSocial },
 ];
 
@@ -78,7 +78,7 @@ export function OtherSideFoodsCase() {
       <header className="flex flex-col gap-4 max-w-[880px]">
         <p className="text-[12px] font-mono font-medium uppercase tracking-[0.08em]">The Other Side Foods · Semester client project</p>
         <h1 className="text-[34px] md:text-[48px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">A Digital Marketing Plan for The Other Side Foods</h1>
-        <p className="text-[19px] md:text-[21px] leading-relaxed">Over a semester, I built a digital marketing plan for a Salt Lake City fruit snack brand that gives 100% of its profits to The Other Side Village.</p>
+        <p className="text-[19px] md:text-[21px] leading-relaxed">Over a semester, I built a digital marketing plan for a Salt Lake City fruit snack brand that gives 100% of its proceeds to The Other Side Village.</p>
       </header>
 
       {parts.map((p, i) => (
