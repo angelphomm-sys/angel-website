@@ -286,8 +286,6 @@ const allWork: WorkItem[] = [
     client: "Kent's Camera Castle, a class assignment for Digital Marketing 3660",
     preview: { poster: "/images/work/kents-laptop.jpg", focus: "50% 50%" },
     caseStudy: {
-      disclosure:
-        "Class project for Digital Marketing 3660. The store, product, and ad were given. The page and copy are mine.",
       brief: {
         title: "The brief",
         ask: "Rebuild a landing page that wasn't selling.",
