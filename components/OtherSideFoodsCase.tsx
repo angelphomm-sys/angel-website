@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { TrackView } from "./Track";
 import { Slideshow } from "./Slideshow";
@@ -74,15 +73,10 @@ export function OtherSideFoodsCase() {
     <article className="mx-auto max-w-[1440px] px-5 md:px-20 py-8 md:py-10 flex flex-col gap-14">
       <TrackView event="case_view_other-side-foods" />
 
-      <header className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12 items-center">
-        <div className="flex flex-col gap-4">
-          <p className="text-[12px] font-mono font-medium uppercase tracking-[0.08em]">The Other Side Foods · Semester client project</p>
-          <h1 className="text-[34px] md:text-[48px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">A Digital Marketing Plan for The Other Side Foods</h1>
-          <p className="text-[19px] md:text-[21px] leading-relaxed">Over a semester, I built a digital marketing plan for a Salt Lake City fruit snack brand that gives 100% of its profits to The Other Side Village.</p>
-        </div>
-        <div className="relative w-full overflow-hidden rounded-2xl border border-line bg-mist" style={{ aspectRatio: "16 / 9" }}>
-          <Image src={img("research-01")} alt="Deck cover: Situation Analysis, Other Side Foods, with three fruit snack bags" fill priority sizes="(min-width: 1024px) 440px, 100vw" quality={90} className="object-cover" />
-        </div>
+      <header className="flex flex-col gap-4 max-w-[880px]">
+        <p className="text-[12px] font-mono font-medium uppercase tracking-[0.08em]">The Other Side Foods · Semester client project</p>
+        <h1 className="text-[34px] md:text-[48px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">A Digital Marketing Plan for The Other Side Foods</h1>
+        <p className="text-[19px] md:text-[21px] leading-relaxed">Over a semester, I built a digital marketing plan for a Salt Lake City fruit snack brand that gives 100% of its profits to The Other Side Village.</p>
       </header>
 
       {parts.map((p, i) => (
