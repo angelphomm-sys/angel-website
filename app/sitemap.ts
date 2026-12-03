@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url;
   const published = getAllPosts({ includeDrafts: false });
   const newest = published.map((p) => p.updated ?? p.date).sort().at(-1);
-  const statics = ["", "/about", "/work", ...(hasLiveSocial ? ["/work/social"] : []), "/blog", "/photography", "/contact"].map((p) => ({
+  const statics = ["", "/about", "/work", ...(hasLiveSocial ? ["/work/social"] : []), "/blog", "/photography", "/contact", "/projects/command-center", "/projects/command-center/kit"].map((p) => ({
     url: `${base}${p}`, ...(p === "/blog" && newest ? { lastModified: newest } : {}), changeFrequency: "monthly" as const, priority: p === "" ? 1 : 0.7,
   }));
   const cases = caseStudies.map((w) => ({ url: `${base}/case/${w.slug}`, changeFrequency: "monthly" as const, priority: 0.8 }));

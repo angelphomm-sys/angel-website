@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><style>body{margin:0}</style></head><body><title>Build Your Own Command Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column on white. A plain title block, quick answers, setup steps, the form that writes your prompt, follow-up prompts, evidence. Neutral greys, one blue for actions. */
+:root {
+  --bg: #FFFFFF; --soft: #F7F7F5; --surface: #FFFFFF; --hover: #EFEFED;
+  --ink: #2F2E2B; --ink-2: #504E49; --line: #E6E5E2; --line-strong: #CFCDC8;
+  --accent: #2383E2; --accent-ink: #FFFFFF; --accent-text: #1F6FC5; --good: #2B7A4B;
+  --tag: #DCEBF7; --tag-i: #1D4E7A; --code-bg: #F7F7F5;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #191919; --soft: #202020; --surface: #1F1F1F; --hover: #2A2A2A; --ink: #ECEBE9; --ink-2: #C9C7C3;
+  --line: #2F2F2F; --line-strong: #474747; --accent: #3B91E6; --accent-text: #6CB0F0; --good: #6CC58E;
+  --tag: #1F3448; --tag-i: #BFDCF5; --code-bg: #232323; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #191919; --soft: #202020; --surface: #1F1F1F; --hover: #2A2A2A; --ink: #ECEBE9; --ink-2: #C9C7C3;
+  --line: #2F2F2F; --line-strong: #474747; --accent: #3B91E6; --accent-text: #6CB0F0; --good: #6CC58E;
+  --tag: #1F3448; --tag-i: #BFDCF5; --code-bg: #232323; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; letter-spacing: -.015em; }
+p { margin: 0; }
+a { color: var(--accent-text); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 820px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.hero { border-bottom: 1px solid var(--line); padding-block: 56px 40px; }
+.hero .wrap { display: grid; gap: 14px; }
+.eyebrow { display: inline-block; justify-self: start; font-size: 13px; font-weight: 500; background: var(--tag); color: var(--tag-i); padding: 2px 9px; border-radius: 4px; }
+.hero h1 { font-size: clamp(32px, 5.5vw, 48px); letter-spacing: -.025em; max-width: 18ch; }
+.hero p { font-size: 18px; color: var(--ink-2); max-width: 58ch; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { appearance: none; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 9px 15px; border-radius: 6px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; line-height: 1.2; font-size: 15px; }
+.btn:hover { filter: brightness(.95); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--hover); filter: none; }
+.btn-sm { padding: 5px 10px; font-size: 13.5px; }
+main .wrap { display: grid; gap: 52px; padding-block: 44px 72px; }
+section { display: grid; gap: 14px; }
+section > h2 { font-size: clamp(22px, 3.2vw, 28px); }
+.lede { color: var(--ink-2); max-width: 62ch; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.answers > div { background: var(--soft); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.answers b { font-size: 15px; font-weight: 600; }
+.answers span { font-size: 15px; color: var(--ink-2); }
+.answers .asked { font-size: 13px; color: var(--ink-2); }
+ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 14px; }
+ol.steps > li { counter-increment: step; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+ol.steps > li::before { content: counter(step); width: 26px; height: 26px; border-radius: 50%; background: var(--soft); border: 1px solid var(--line-strong); display: grid; place-items: center; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 1px; }
+ol.steps b { display: block; font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field label, legend { font-size: 14px; font-weight: 500; }
+.hint { font-size: 13px; color: var(--ink-2); }
+input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); }
+textarea { resize: vertical; line-height: 1.5; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.check { display: flex; gap: 7px; align-items: center; font-size: 15px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+.prompt-box { display: grid; gap: 8px; }
+.prompt-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.prompt-h h3 { font-size: 17px; }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 14px; font-family: var(--mono); font-size: 13px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+.count { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.prompts { display: grid; gap: 4px; }
+details.p { border-top: 1px solid var(--line); padding-top: 12px; padding-bottom: 6px; }
+details.p summary { cursor: pointer; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+details.p summary span { font-weight: 400; font-size: 14px; color: var(--ink-2); }
+details.p[open] summary { margin-bottom: 10px; }
+.evidence { width: 100%; border-collapse: collapse; font-size: 15px; }
+.evidence th, .evidence td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.evidence th { font-size: 12.5px; color: var(--ink-2); font-weight: 500; background: var(--soft); }
+.evidence td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-wrap { overflow-x: auto; }
+.limits { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: 6px; font-weight: 500; z-index: 30; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 24px; font-size: 14px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+</style>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Free kit · by Angel Phommachan</p>
+  <h1>Build your own social media command center</h1>
+  <p>A single workspace to plan posts, draft them in your brand voice, and track results from your real accounts. You build it in Claude in about an hour, using the prompts on this page.</p>
+  <div class="row"><a class="btn" href="#make">Create my build prompt</a><a href="/projects/command-center" target="_top">Try the demo</a></div>
+</div></header>
+
+<main><div class="wrap">
+
+<section aria-labelledby="ans">
+  <h2 id="ans">Common questions</h2>
+  <div class="answers">
+    <div><b>Where does it live?</b><span>In your Claude account. It's a Claude artifact, an interactive page saved to your account. There's nothing to host or install.</span></div>
+    <div><b>Where do the numbers come from?</b><span>From a connector to the social tool you already use, such as Metricool, Buffer, or Windsor.ai. You can also upload report files.</span></div>
+    <div><b>Which Claude plan do I need?</b><span>You can start on any plan. Claude's free plan allows one connector at a time, and some features may depend on your plan.</span></div>
+    <div><b>What does it cost?</b><span>It can cost nothing. Metricool's free plan, for example, includes 30 days of analytics and 20 scheduled posts a month.</span></div>
+    <div><b>Can it schedule posts?</b><span>Yes, with your approval. Drafts go to your scheduling tool to wait for review. Nothing publishes automatically.</span></div>
+    <div><b>Can I manage several accounts?</b><span>Yes. Each brand keeps its own content pillars, voice, goals, plan, and results.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="before">
+  <h2 id="before">Before you start</h2>
+  <ol class="steps">
+    <li><div><b>Choose your data source</b>Use the social tool you already have. If you don't have one, Metricool has a free plan. Local businesses may prefer Windsor.ai for Google reviews, B2B teams Ordinal or HubSpot, and video creators vidIQ. Instagram must be a Business or Creator account.</div></li>
+    <li><div><b>Connect it to Claude</b>In Claude, go to Settings, then Connectors, then Browse connectors. Search for your tool, connect it, and grant access.</div></li>
+    <li><div><b>Collect writing samples</b>Copy 3 to 10 of your strongest recent posts into a note. Claude uses them to match your voice more closely than a written description can.</div></li>
+  </ol>
+</section>
+
+<section id="make" aria-labelledby="make-h">
+  <h2 id="make-h">Create your build prompt</h2>
+  <p class="lede">Fill in the form and your prompt updates below. Nothing you enter is saved or sent anywhere.</p>
+  <form class="panel" id="kit-form" onsubmit="return false">
+    <div class="two">
+      <div class="field"><label for="k-role">Your role</label><select id="k-role"><option value="creator">Creator</option><option value="business" selected>Small business owner</option><option value="inhouse">In-house social team</option><option value="agency">Agency or freelancer</option></select></div>
+      <div class="field"><label for="k-data">Data source</label><select id="k-data"><optgroup label="Connect a tool"><option value="Metricool">Metricool</option><option value="Buffer">Buffer</option><option value="Windsor.ai for Social Media">Windsor.ai</option><option value="Typefully">Typefully</option><option value="Ordinal">Ordinal</option><option value="HubSpot">HubSpot</option><option value="vidIQ">vidIQ</option><option value="Supermetrics">Supermetrics</option><option value="Funnel">Funnel</option></optgroup><optgroup label="Other options"><option value="files">Upload report files (CSV)</option><option value="none">Add a data source later</option></optgroup></select><span class="hint" id="k-data-hint"></span></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="k-brand">Brand or account names</label><input id="k-brand" type="text" placeholder="e.g. Rosa's Bakery, rosa.bakes"><span class="hint">Separate several with commas.</span></div>
+      <div class="field"><label for="k-biz">Business type</label><input id="k-biz" type="text" placeholder="e.g. local bakery, B2B software, beauty creator"></div>
+    </div>
+    <fieldset><legend>Platforms</legend><div class="checks" id="k-plats"></div></fieldset>
+    <div class="two">
+      <div class="field"><label for="k-lang">Language</label><input id="k-lang" type="text" value="English"></div>
+      <div class="field"><label for="k-ppw">Posting goal (posts per week)</label><input id="k-ppw" type="number" min="1" max="50" value="3"></div>
+    </div>
+    <div class="field"><label for="k-pillars">Content pillars (one per line)</label><textarea id="k-pillars" rows="4" placeholder="Behind the scenes: how we make things&#10;How-tos: tips customers can use&#10;Customer stories: real people, with permission"></textarea><span class="hint">Three to five themes that every post fits into. Leave blank and Claude will suggest some.</span></div>
+    <div class="field"><label for="k-voice">Voice guidelines (one per line)</label><textarea id="k-voice" rows="4"></textarea></div>
+    <div class="field"><label for="k-goals">Goals (one per line)</label><textarea id="k-goals" rows="3" placeholder="Publish 12 posts this month&#10;Reach 1,000 Instagram followers by March 31"></textarea></div>
+    <div class="two">
+      <div class="field"><label for="k-bench">Industry benchmark</label><select id="k-bench"><option value="">None</option><option value="all">All industries</option><option value="fb">Food &amp; Beverage</option><option value="retail">Retail</option><option value="hb">Health &amp; Beauty</option><option value="inf">Influencers</option></select><span class="hint">Medians from Rival IQ's 2025 report, shown next to your results.</span></div>
+      <div class="field"><label for="k-tool">Current social media tool (optional)</label><input id="k-tool" type="text" placeholder="e.g. Sprout Social, Later, none"></div>
+    </div>
+    <div class="two">
+      <div class="field"><label for="k-colors">Brand colors (optional)</label><input id="k-colors" type="text" placeholder="e.g. #1F4E3D and cream"></div>
+      <div></div>
+    </div>
+    <fieldset><legend>Sections to include</legend><div class="checks" id="k-tabs"></div></fieldset>
+  </form>
+
+  <div class="prompt-box" aria-live="polite">
+    <div class="prompt-h"><h3>Step 1: Build the command center</h3><span class="count" id="k-count"></span><button class="btn btn-sm" type="button" data-copy="k-out">Copy prompt</button></div>
+    <pre id="k-out"></pre>
+    <p class="hint">Paste this into a new Claude conversation and answer any follow-up questions. When the page appears, open it and review each section.</p>
+  </div>
+</section>
+
+<section aria-labelledby="next">
+  <h2 id="next">Next steps</h2>
+  <p class="lede">Run these in the same conversation, one at a time, so each change is easy to review.</p>
+  <div class="prompts" id="k-prompts"></div>
+</section>
+
+<section aria-labelledby="bench">
+  <h2 id="bench">Industry benchmarks</h2>
+  <p class="lede">Median engagement per post (engagements divided by followers) and median posts per week. Use them as a reference point, not a target.</p>
+  <div class="table-wrap"><table class="evidence">
+    <thead><tr><th>Industry</th><th class="n">Instagram</th><th class="n">Facebook</th><th class="n">TikTok</th></tr></thead>
+    <tbody>
+      <tr><td>All industries</td><td class="n">0.36% · 4.5 a week</td><td class="n">0.046% · 4.19 a week</td><td class="n">1.73% · 1.97 a week</td></tr>
+      <tr><td>Food &amp; Beverage</td><td class="n">0.40% · 2.8</td><td class="n">0.03% · 1.9</td><td class="n">2.04% · 1.4</td></tr>
+      <tr><td>Retail</td><td class="n">0.16% · 5.6</td><td class="n">0.02% · 4.7</td><td class="n">1.28% · 2.6</td></tr>
+      <tr><td>Health &amp; Beauty</td><td class="n">0.14% · 6.0</td><td class="n">0.02% · 2.9</td><td class="n">0.85% · 3.2</td></tr>
+      <tr><td>Influencers</td><td class="n">0.58% · 4.5</td><td class="n">0.10% · 3.5</td><td class="n">1.11% · 2.0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="hint">Source: <a href="https://www.rivaliq.com/blog/social-media-industry-benchmark-report/" target="_blank" rel="noopener">Rival IQ, 2025 Social Media Industry Benchmark Report</a>, based on 150 brands per industry with 25,000 to 1,000,000 Facebook fans. Smaller accounts may see different results. For LinkedIn company pages, <a href="https://www.socialinsider.io/social-media-benchmarks/linkedin" target="_blank" rel="noopener">Socialinsider</a> reports a 2025 average of 5.20% engagement by impressions.</p>
+</section>
+
+<section aria-labelledby="design">
+  <h2 id="design">How it's designed</h2>
+  <ul class="limits">
+    <li><b>Real numbers only.</b> Every figure shows its source and when it was pulled. If a number can't be confirmed, the page shows ___ instead of an estimate.</li>
+    <li><b>You approve everything.</b> Claude drafts and reports. Posts are scheduled only after you confirm them.</li>
+    <li><b>Your voice.</b> Drafts follow your guidelines and writing samples, and a voice check flags banned words before you copy anything.</li>
+    <li><b>Your setup.</b> The prompt adapts to your role, data source, platforms, and language.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="lim">
+  <h2 id="lim">Good to know</h2>
+  <ul class="limits">
+    <li>Connectors differ in what they can read. Metricool's can't read your inbox, comments, or reviews. Windsor.ai's can reply to comments and reviews.</li>
+    <li>Uploaded report files are only as current as your most recent download.</li>
+    <li>A new account has little history to learn from. Post consistently for a few weeks before drawing conclusions.</li>
+    <li>Claude can make mistakes. The prompt tells it never to invent numbers, but confirm anything unusual in your social tool.</li>
+  </ul>
+</section>
+
+</div></main>
+<footer><div class="wrap"><span>Created by Angel Phommachan, brand and content marketer.</span><span>Sources: Rival IQ 2025 benchmark report; Socialinsider; Metricool help center; Claude connector directory.</span></div></footer>
+
+<script>
+(() => {
+  const PLATS = [["linkedin","LinkedIn"],["instagram","Instagram"],["tiktok","TikTok"],["facebook","Facebook"],["youtube","YouTube"],["threads","Threads"],["x","X"],["bluesky","Bluesky"],["pinterest","Pinterest"]];
+  const TABS = [["planner","Planner",true],["brief","Brief",true],["ideas","Ideas",true],["repurposer","Repurposer",true],["analyst","Analyst",true],["setup","Setup",true]];
+  const $ = (id) => document.getElementById(id);
+  const mk = (box, list, prefix, checkedIds) => list.forEach(([id, name, on]) => {
+    const l = document.createElement("label"); l.className = "check";
+    const i = document.createElement("input"); i.type = "checkbox"; i.id = prefix + id; i.value = id; i.checked = checkedIds ? checkedIds.includes(id) : !!on;
+    l.append(i, document.createTextNode(name)); box.append(l);
+  });
+  mk($("k-plats"), PLATS, "kp-", ["instagram"]);
+  mk($("k-tabs"), TABS, "kt-");
+  $("k-voice").value = ["Plain words and short sentences.", "No em dashes.", "Never invent numbers, quotes, or facts.", "One call to action per post."].join("\n");
+
+  const lines = (id) => $(id).value.split("\n").map((s) => s.trim()).filter(Boolean);
+  const checked = (box) => [...$(box).querySelectorAll("input:checked")].map((i) => i.value);
+  const nameOf = (list, id) => (list.find((x) => x[0] === id) || [id, id])[1];
+
+  function build() {
+    const brands = $("k-brand").value.split(",").map((s) => s.trim()).filter(Boolean);
+    const biz = $("k-biz").value.trim();
+    const plats = checked("k-plats").map((p) => nameOf(PLATS, p));
+    const tabs = checked("k-tabs");
+    const lang = $("k-lang").value.trim() || "English";
+    const ppw = Number($("k-ppw").value) || 3;
+    const pillars = lines("k-pillars"), voice = lines("k-voice"), goals = lines("k-goals");
+    const colors = $("k-colors").value.trim();
+    const data = $("k-data").value; const files = data === "files"; const mc = data !== "files" && data !== "none"; const conn = data;
+    const role = $("k-role").value; const tool = $("k-tool").value.trim();
+    const BENCH = { all: ["All industries", "0.36%", "0.046%", "1.73%"], fb: ["Food & Beverage", "0.40%", "0.03%", "2.04%"], retail: ["Retail", "0.16%", "0.02%", "1.28%"], hb: ["Health & Beauty", "0.14%", "0.02%", "0.85%"], inf: ["Influencers", "0.58%", "0.10%", "1.11%"] };
+    const bench = BENCH[$("k-bench").value];
+    const P = [];
+    P.push("Build me a social media command center as a Claude artifact: one interactive page saved in my Claude account that I come back to every week.");
+    P.push("\nABOUT ME");
+    P.push("- Brand" + (brands.length > 1 ? "s" : "") + ": " + (brands.length ? brands.join(", ") : "[my brand name]") + (brands.length > 1 ? ". Add a brand switcher at the top; each brand keeps its own setup, plan, and numbers." : ""));
+    if (biz) P.push("- What I am: " + biz);
+    P.push("- My role: " + ({ creator: "creator, posting for myself", business: "small business owner running my own social", inhouse: "in-house social media manager at a company", agency: "agency or freelancer managing client accounts" })[role] + ".");
+    if (tool && !/^none$/i.test(tool)) P.push("- Social tool I already use: " + tool + ".");
+    P.push("- Platforms: " + (plats.length ? plats.join(", ") : "Instagram"));
+    P.push("- Write everything in " + lang + ".");
+    P.push("- My target: " + ppw + " posts per week.");
+    if (pillars.length) P.push("- Content pillars:\n" + pillars.map((p) => "  - " + p).join("\n"));
+    else P.push("- Content pillars: suggest 3 to 5 that fit my business, and let me edit them.");
+    if (goals.length) P.push("- Goals:\n" + goals.map((g) => "  - " + g).join("\n"));
+    P.push("- Voice rules:\n" + (voice.length ? voice.map((v) => "  - " + v).join("\n") : "  - Plain words. Never invent facts."));
+    P.push("\nSAVE MY DATA");
+    P.push("Save everything in the artifact's own storage, private to me, so the page remembers between visits. Don't rely on chat history. Don't fill the page with made-up posts or numbers presented as mine; use empty states that say what goes there.");
+    P.push("\nSECTIONS (one tab each)");
+    if (tabs.includes("brief")) P.push("- Brief: a page where I write what I know about my brand: positioning, audience persona, voice, offers and key messages, things to never say or do, and what's worked before, plus 3 to 10 writing samples. Show how many sections are filled. Claude must draft only from this brief, never add claims or offers that aren't in it, and show \"Used:\" tags listing which brief sections each draft or idea drew on. If positioning or the audience persona is empty, ask me to fill it in instead of guessing. Every draft gets an \"Off-brand\" button that saves my note to \"Never say or do\" in the brief.");
+    if (tabs.includes("planner")) P.push("- Planner: a pipeline with Idea, Drafting, Ready, and Posted; a calendar with two-week and month views where I can drag a post to another day; a feed grid that shows dated posts newest first with planned posts above live ones, where dragging one tile onto another swaps their dates; a \"Ready ahead\" count of how many days my Ready posts cover at my weekly target, stopping at the first gap; and a \"Needs attention\" list that flags weeks under my " + ppw + "-post target (naming the open days), overdue posts, drafts untouched for 7+ days, and Ready posts with no date. Clicking a post opens an editor with title, status, platform, pillar, date, time, caption with a character count against that platform's limit, photos and videos I can upload with alt text, and an approximate platform preview that shows where the caption gets cut off. For Instagram, check images against Meta's publishing rules: JPEG, 8 MB maximum, aspect ratio 4:5 to 1.91:1, 320 to 1440 pixels wide; for Reels, Meta recommends 9:16. For other platforms show the image's ratio without a pass or fail.");
+    if (tabs.includes("ideas")) P.push("- Ideas: my pillars as cards with a post count each, an idea bank grouped by pillar, quick add, and a \"Suggest 5 ideas\" button where Claude reads my pillars and everything already planned or posted, so it never repeats me.");
+    if (tabs.includes("repurposer")) P.push("- Repurposer: I paste a long piece (blog post, newsletter, script) and get one post per platform plus an optional carousel outline. Follow my voice rules and my sample posts. Each result shows a character count, a voice check that flags em dashes and any words my rules ban, a Copy button, and \"Save to Planner.\"");
+    if (tabs.includes("analyst")) {
+      if (files) P.push("- Analyst: let me upload CSV report files exported from " + (tool && !/^none$/i.test(tool) ? tool : "my social platforms") + ". Read the columns, tell me which metrics you found and which are missing, and show followers, reach, impressions, engagements, posts, and engagement rate (engagements divided by reach, labeled as calculated) per platform, plus a recent posts table. Never estimate: if a number isn't in the file, show ___. Show the file name and date range behind every number. Keep the uploaded numbers saved so they're there next time.");
+      else if (mc) P.push("- Analyst: pull my numbers from my " + conn + " connector. Before writing this part, read the real input schemas of " + conn + "'s tools and make one test call, so you use real field names, not guesses. Show per platform: followers, reach, impressions, engagements, posts, and engagement rate (engagements divided by reach, labeled as calculated). Also show recent posts with their numbers, best times to post, and up to 4 short insights that each quote a real number. Never estimate: if a number isn't in " + conn + "'s response, show ___. Show when the numbers were pulled. If my account is new with no history, say so plainly.");
+      else P.push("- Analyst: leave a clear spot for numbers with ___ placeholders and a note that I'll connect a social tool later. Track my goals with a progress bar each; let me type current values by hand for now.");
+      P.push("  Goals: a progress bar for each goal, counted from Posted items in the Planner, from my connected tool, or typed by me.");
+      if (bench) P.push("  Benchmarks: measure engagement per post as a post's engagements divided by followers. Next to my results, show these " + bench[0] + " medians from Rival IQ's 2025 Social Media Industry Benchmark Report, labeled with the source: Instagram " + bench[1] + ", Facebook " + bench[2] + ", TikTok " + bench[3] + ". Mark each of my platforms as above, at, or below the median. Don't add benchmarks for other platforms.");
+    }
+    if (role === "agency") P.push("- Clients: I manage several clients. Put a client list in the sidebar to switch between them, and add an \"All clients\" page with one row per client: posts this week against target, posts in review, items needing attention, days of Ready posts ahead, and how much of the brief is filled. Below it, a combined two-week calendar color-coded by client. Each client keeps its own brief, pillars, goals, plan, and numbers.\n- Client approval: an \"In review\" step between Drafting and Ready, with reviewer, review notes, and Approve or Request changes buttons. Flag anything in review over 3 days in Needs attention.");
+    if (role === "inhouse") P.push("- Approvals: an \"In review\" step between Drafting and Ready for brand or legal review, with reviewer, review notes, and Approve or Request changes buttons. Flag anything in review over 3 days in Needs attention.\n- Brands: if I add more than one brand or regional account, add a sidebar list to switch between them and an \"All brands\" overview with a combined calendar.");
+    if (role === "creator" || role === "business") P.push("- More than one " + (role === "creator" ? "account" : "brand or location") + ": if I add another, show a sidebar list to switch between them and an overview with a combined calendar. Let me turn on an optional approval step in Setup.");
+    if (tabs.includes("setup")) P.push("- Setup: let me edit everything without code: brands, platforms, language, weekly target, pillars, and goals" + (tabs.includes("brief") ? "." : ", plus voice rules and a box for 3 to 10 sample posts."));
+    if (mc) P.push("\nSCHEDULING\nFrom a Ready post with a date, add a \"Send for review\" button. If " + conn + "'s tools can create a draft or a post that waits for approval, use that, never a direct publish. Show me exactly what will be sent and ask me to confirm first. If " + conn + " has no draft or review option, don't send anything; tell me and give me a Copy button.");
+    P.push("\nDESIGN\nClean and easy to read: body text near-black on a light background, never light grey. " + (colors ? "Use my brand colors: " + colors + ". " : "") + "Works on a phone. Supports light and dark mode. The first screen shows the Planner with what needs attention.");
+    P.push("\nRULES FOR YOU\n- Never invent numbers, quotes, or facts, in the page or in drafts.\n- Nothing posts on its own. I decide.\n- When you finish, tell me in a short list what each tab does and anything you couldn't build.");
+    if (!mc) P.push("\nPOSTING\nNo scheduling connection. Give each Ready post a Copy button so I can paste it into " + (tool && !/^none$/i.test(tool) ? tool : "my scheduler") + ".");
+    const text = P.join("\n");
+    $("k-out").textContent = text;
+    $("k-count").textContent = text.length.toLocaleString() + " characters";
+  }
+  const HINTS = { creator: "vidIQ covers YouTube, Instagram, and TikTok. Metricool covers more, with a free plan.", business: "Metricool has a free plan. Windsor.ai also reads Google reviews.", inhouse: "Most company teams start with file uploads, or the tool they already pay for. Check your company's rules on AI tools first.", agency: "Metricool's paid plans hold several brands. Supermetrics and Funnel pull many sources together." };
+  const DEFAULT_DATA = { creator: "vidIQ", business: "Metricool", inhouse: "files", agency: "Metricool" };
+  const syncRole = () => { const r = $("k-role").value; $("k-data").value = DEFAULT_DATA[r]; $("k-data-hint").textContent = HINTS[r]; };
+  $("k-role").addEventListener("change", () => { syncRole(); build(); });
+  syncRole();
+  document.getElementById("kit-form").addEventListener("input", build);
+  document.getElementById("kit-form").addEventListener("change", build);
+  build();
+
+  const FOLLOW = [
+    ["Add your writing samples", "2 minutes", "Here are some of my strongest recent posts, separated by blank lines. Save them as my writing samples in the Brief so drafts and idea suggestions match how I write. Don't change them.\n\n[paste 3 to 10 posts]"],
+    ["Verify your numbers", "after connecting your tool", "Pull my numbers from my connected tool in the command center. Then tell me which numbers came back, which show ___, and for each blank, which field was missing from the tool's response. Don't fill any blank with an estimate."],
+    ["Turn existing content into ideas", "5 minutes", "Here are links or text from my last few blog posts, newsletters, or videos. Add one post idea per piece to my Ideas tab, each tagged with the best pillar. Use only what's in each piece.\n\n[paste links or text]"],
+    ["Run a weekly review", "every Monday, 10 minutes", "Look at my command center data for last week. In 5 bullets: what I posted against my weekly target, my best and worst post with their real numbers, progress on each goal, and the one change to try this week. Quote only numbers that are in the data."],
+    ["Add an approval step", "if you need sign-off", "Add an optional \"In review\" step between Drafting and Ready, with a reviewer field, review notes, and Approve or Request changes buttons. Flag anything in review for more than 3 days in Needs attention. Let me turn it on or off in Setup."],
+    ["Fix an issue", "anytime", "Something isn't working in my command center: [describe what you clicked and what happened]. Find the cause, fix only that, and tell me what you changed."],
+  ];
+  const box = $("k-prompts");
+  FOLLOW.forEach(([t, when, body], i) => {
+    const d = document.createElement("details"); d.className = "p"; if (i < 2) d.open = true;
+    const s = document.createElement("summary"); s.append(document.createTextNode("Step " + (i + 2) + ": " + t)); const w = document.createElement("span"); w.textContent = when; s.append(w);
+    const pre = document.createElement("pre"); pre.id = "fp-" + i; pre.textContent = body;
+    const b = document.createElement("button"); b.className = "btn btn-sm btn-ghost"; b.type = "button"; b.dataset.copy = pre.id; b.textContent = "Copy";
+    const wrap = document.createElement("div"); wrap.style.cssText = "display:grid;gap:8px";
+    wrap.append(pre, b); d.append(s, wrap); box.append(d);
+  });
+
+  function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t); setTimeout(() => t.remove(), 2400); }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const el = $(b.dataset.copy); const text = el.textContent;
+    try { await navigator.clipboard.writeText(text); toast("Copied"); }
+    catch (err) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("Selected. Press Cmd+C or Ctrl+C."); }
+  });
+})();
+</script>
+<script>(()=>{const send=()=>parent.postMessage({ccKitHeight:document.documentElement.scrollHeight},location.origin);addEventListener("load",send);new ResizeObserver(send).observe(document.body);document.addEventListener("click",(e)=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute("href"));if(!t)return;e.preventDefault();parent.postMessage({ccKitScroll:t.getBoundingClientRect().top+scrollY},location.origin);});})();</script></body></html>

@@ -94,7 +94,7 @@ export function CommandCenterDemo({ initialRole }: { initialRole?: string }) {
             <li>answers to the questions people ask first, like cost and where it lives</li>
           </ul>
         </div>
-        <a href={KIT_URL} target="_blank" rel="noopener" onClick={() => track("cta_cc_kit")} className="inline-flex justify-center rounded-full bg-accent text-white font-semibold px-6 py-3 hover:bg-accent-deep">Get the free kit</a>
+        <a href={KIT_URL} onClick={() => track("cta_cc_kit")} className="inline-flex justify-center rounded-full bg-accent text-white font-semibold px-6 py-3 hover:bg-accent-deep">Get the free kit</a>
       </section>
 
       {/* Hidden until LINKEDIN_POST_URL is set in lib/command-center.ts. */}
