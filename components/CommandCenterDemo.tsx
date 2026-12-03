@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
-import { roles, routes, getRole, KIT_URL, LINKEDIN_POST_URL, type RoleId } from "@/lib/command-center";
+import { roles, routes, getRole, industries, defaultIndustry, connectorsFor, KIT_URL, LINKEDIN_POST_URL, type RoleId, type IndustryId } from "@/lib/command-center";
 import { track } from "@/lib/analytics";
 
 // Role picker -> the demo (a static page in /public, framed so its own styles stay separate) and a data guide for that role.
 export function CommandCenterDemo({ initialRole }: { initialRole?: string }) {
   const [roleId, setRoleId] = useState<RoleId>(getRole(initialRole).id);
+  const [industry, setIndustry] = useState<IndustryId>(defaultIndustry[getRole(initialRole).id]);
   const role = getRole(roleId);
   const pick = (id: RoleId) => {
     setRoleId(id);
+    setIndustry(defaultIndustry[id]);
     track(`cta_cc_role_${id}`);
     const u = new URL(window.location.href); u.searchParams.set("role", id); window.history.replaceState(null, "", u);
   };
@@ -54,6 +56,28 @@ export function CommandCenterDemo({ initialRole }: { initialRole?: string }) {
             );
           })}
         </ol>
+        <div className="flex flex-col gap-4 pt-2">
+          <div className="flex flex-col gap-2">
+            <h3 className="text-[19px] font-semibold">Which tool to connect</h3>
+            <p className="text-[15px] leading-relaxed max-w-[680px]">It depends on your business and where you post. Pick the closest match. Each of these is in Claude&apos;s connector directory.</p>
+          </div>
+          <div role="radiogroup" aria-label="Kind of business" className="flex flex-wrap gap-2">
+            {industries.map((x) => (
+              <button key={x.id} type="button" role="radio" aria-checked={x.id === industry} onClick={() => { setIndustry(x.id); track(`cta_cc_industry_${x.id}`); }}
+                className={`rounded-full border px-3.5 py-1.5 text-[14px] font-medium ${x.id === industry ? "border-ink bg-ink text-white" : "border-line bg-white hover:border-ink"}`}>{x.label}</button>
+            ))}
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {connectorsFor(role.id, industry).map((c) => (
+              <li key={c.name} className="rounded-xl border border-line p-4 flex flex-col gap-1.5">
+                <span className="text-[16px] font-semibold">{c.name}</span>
+                <span className="text-[14px] leading-relaxed">{c.covers}</span>
+                <span className="text-[14px] leading-relaxed font-medium">{c.fit}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[13px]">Plans and prices change, so check each tool&apos;s site. Listed December 2026.</p>
+        </div>
         <div className="rounded-xl bg-[#F6F6F6] p-5 flex flex-col gap-2 max-w-[760px]">
           <h3 className="text-[15px] font-semibold">Before you connect</h3>
           <ul className="list-disc pl-5 flex flex-col gap-1.5 text-[15px] leading-relaxed">{role.watch.map((w) => <li key={w}>{w}</li>)}</ul>

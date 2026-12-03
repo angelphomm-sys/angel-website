@@ -287,7 +287,7 @@ const allWork: WorkItem[] = [
     tools: ["Claude", "Metricool", "vidIQ"],
     result: "[Result, pending: feedback from the LinkedIn launch]",
     page: "/projects/command-center",
-    preview: { poster: "/images/work/command-center-poster.jpg", focus: "0% 0%" },
+    preview: { poster: "/images/work/command-center-poster.jpg", focus: "65% 30%" },
   },
   {
     slug: "kents-camera-castle-landing-page",

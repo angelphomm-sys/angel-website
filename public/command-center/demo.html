@@ -828,7 +828,7 @@ function card(p) {
       h("span", { class: "tag" }, plat(p.platform).name),
       pil ? h("span", { class: "row", style: "gap:4px" }, h("span", { class: "pdot", style: "margin:0;background:" + pillarColor(p.pillar) }), pil.name) : null,
       p.date ? h("span", { class: "num" }, fmtDate(p.date)) : null,
-      p.sentToMetricool ? h("span", { class: "tag tag-ice" }, "In Metricool") : null));
+      p.sentToMetricool ? h("span", { class: "tag tag-ice" }, S.demo ? "Sent for review" : "In Metricool") : null));
 }
 
 function openEditor(p) { S.editing = clone(p); render(); setTimeout(() => document.getElementById("ed-title")?.focus(), 0); }
@@ -859,11 +859,11 @@ function editor() {
       h("textarea", { id: "ed-draft", rows: "11", value: e.draft || "", oninput: (ev) => { e.draft = ev.target.value; vc.replaceChildren(...voiceCheck(e.draft)); updCount(); } })),
     vc,
     e.source ? h("p", { class: "note" }, "From: ", (BLOG.find((b) => b.slug === e.source) || {}).title || e.source) : null,
-    e.sentToMetricool ? h("p", { class: "note" }, "Sent to Metricool for review " + fmtDate(e.sentToMetricool.slice(0, 10)) + ".") : null,
+    e.sentToMetricool ? h("p", { class: "note" }, (S.demo ? "Sent for review " : "Sent to Metricool for review ") + fmtDate(e.sentToMetricool.slice(0, 10)) + ".") : null,
     h("div", { class: "row" },
       h("button", { class: "btn", onclick: async () => { if (await saveItem(e)) closeEditor(); } }, "Save"),
       e.draft ? h("button", { class: "btn btn-ghost", onclick: (ev) => copyText(e.draft, ev.currentTarget) }, "Copy") : null,
-      e.draft && e.date && !e.sentToMetricool ? h("button", { class: "btn btn-ghost", onclick: async () => { if (await saveItem(e, true)) { const it = clone(e); S.editing = null; startSend(it); } } }, "Send to Metricool for review") : null,
+      e.draft && e.date && !e.sentToMetricool ? h("button", { class: "btn btn-ghost", onclick: async () => { if (await saveItem(e, true)) { const it = clone(e); S.editing = null; startSend(it); } } }, S.demo ? "Send for review" : "Send to Metricool for review") : null,
       e.id ? h("button", { class: "btn btn-sm btn-danger", onclick: async (ev) => {
         if (!confirmDel) { confirmDel = true; ev.target.textContent = "Click again to delete"; return; }
         await deleteItem(e.id); closeEditor();
@@ -1131,7 +1131,7 @@ function analyst() {
         h("div", { class: "kpi" }, h("span", { class: "label" }, "Engagement rate"), h("span", { class: "v" + (er == null ? " blank" : "") }, er == null ? "___" : er.toFixed(1) + "%"), h("span", { class: "note" }, "engagements ÷ reach"))));
   };
 
-  const source = A && A.example ? h("p", { class: "source" }, h("span", { class: "tag tag-ex" }, "Example data"), " Made-up numbers for a sample brand. In your own version, these come from your accounts through Metricool, with the time they were pulled.") : A ? h("p", { class: "source" }, "Source: Metricool, pulled " + fmtDate(A.pulledAt, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " · " + (A.period || "last 30 days") + ". ",
+  const source = A && A.example ? h("p", { class: "source" }, h("span", { class: "tag tag-ex" }, "Example data"), " Made-up numbers for a sample brand. In your own version, these come from your accounts through a connector to your social tool, like Metricool or Buffer, with the time they were pulled.") : A ? h("p", { class: "source" }, "Source: Metricool, pulled " + fmtDate(A.pulledAt, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " · " + (A.period || "last 30 days") + ". ",
       A.dropped ? h("span", { class: "flag" }, A.dropped + " values couldn't be matched to Metricool's response and show as ___.") : h("span", { class: "ok" }, "Every number matched Metricool's response.")) : null;
 
   const refresh = owner && !S.demo ? h("div", { class: "row" },
@@ -1186,9 +1186,9 @@ function analyst() {
 const GOAL_SOURCES = [
   { id: "manual", name: "I'll update it myself" },
   { id: "posted", name: "Posts marked Posted in the Planner" },
-  { id: "followers", name: "Followers (Metricool)" },
-  { id: "engagements", name: "Engagements, last 30 days (Metricool)" },
-  { id: "reach", name: "Reach, last 30 days (Metricool)" },
+  { id: "followers", name: "Followers (connected tool)" },
+  { id: "engagements", name: "Engagements, last 30 days (connected tool)" },
+  { id: "reach", name: "Reach, last 30 days (connected tool)" },
 ];
 function goalSourceLabel(g) { const s = GOAL_SOURCES.find((x) => x.id === (g.source || "manual")); return "Counted from: " + (s ? s.name : "manual") + (g.platform ? " · " + plat(g.platform).name : ""); }
 function goalValue(g) {
@@ -1334,8 +1334,8 @@ function sendSheet() {
   const close = () => { S.send = null; render(); };
   if (s.demo) return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget) close(); } },
     h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "send-h" },
-      h("div", { class: "sheet-h" }, h("h2", { id: "send-h" }, "Send to Metricool for review"), h("button", { class: "btn btn-sm btn-ghost", onclick: close }, "Close")),
-      h("p", null, "In your own version, this puts the post in Metricool's planner as a draft. It waits there until you approve it. Nothing posts on its own."),
+      h("div", { class: "sheet-h" }, h("h2", { id: "send-h" }, "Send for review"), h("button", { class: "btn btn-sm btn-ghost", onclick: close }, "Close")),
+      h("p", null, "In your own version, this puts the post in your scheduling tool, like Metricool or Buffer, as a draft. It waits there until you approve it. Nothing posts on its own."),
       h("dl", { class: "facts" },
         h("dt", null, "Where"), h("dd", null, plat(it.platform).name),
         h("dt", null, "When"), h("dd", null, fmtDate(it.date, { weekday: "long", month: "long", day: "numeric" }) + (it.time ? " at " + it.time : "")),

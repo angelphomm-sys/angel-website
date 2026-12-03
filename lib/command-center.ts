@@ -3,6 +3,8 @@
 // analytics and 20 scheduled posts a month; Claude Free = one connector at a time), Supermetrics' source list
 // (includes Sprout Social and Sprinklr), Meta's App Review docs for the Instagram API, and LinkedIn's
 // Community Management API access docs (application review + verified company page).
+// Connector list checked against Claude's connector directory on 2026-12-03. No Hootsuite, Sprout Social,
+// Later, or Planable connector was listed; Sprout and Sprinklr data can come through Supermetrics.
 
 export const KIT_URL = "https://claude.ai/artifact/2UUYAs7fnbVttXdgGKRuYB";
 export const LIVE_URL = "https://claude.ai/artifact/8kRrjX8GDyujyWvtUeYJVh";
@@ -13,7 +15,7 @@ export type RouteId = "connector" | "export" | "api";
 export type RoleId = "creator" | "business" | "inhouse" | "agency";
 
 export const routes: Record<RouteId, { name: string; what: string; effort: string }> = {
-  connector: { name: "Connect a tool", what: "Claude plugs into a tool like Metricool. You sign in once, and it reads your numbers for you.", effort: "About 10 minutes, no code" },
+  connector: { name: "Connect a tool", what: "Claude plugs into a social media tool you use. You sign in once, and it reads your numbers for you.", effort: "About 10 minutes, no code" },
   export: { name: "Upload a file", what: "Download a report from Instagram, LinkedIn, or your social tool, then upload it to Claude.", effort: "A few minutes each time" },
   api: { name: "Build a direct line", what: "A developer connects your own app straight to the platform's data, called an API.", effort: "Needs a developer and platform approval" },
 };
@@ -34,7 +36,7 @@ export const roles: Role[] = [
     id: "creator", label: "Creator", who: "You post for yourself.", sample: "a sample beauty creator",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
-      connector: "Metricool's free plan covers Instagram, TikTok, and Facebook. Add Metricool in Claude's Connectors and you're set.",
+      connector: "Pick a tool from the list below. vidIQ covers YouTube, Instagram, and TikTok. Metricool covers those and more, and has a free plan.",
       export: "Instagram and TikTok let you download your own stats. Fine for a one-time look, but you redo it every time.",
       api: "Not worth it for your own accounts. It takes a developer, and Meta reviews the app first.",
     },
@@ -44,18 +46,18 @@ export const roles: Role[] = [
     id: "business", label: "Small business owner", who: "You run the business and the social.", sample: "a sample coffee shop",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
-      connector: "Metricool's free plan covers Instagram, Facebook, and TikTok with 30 days of history. That's enough for a monthly check-in.",
+      connector: "Pick the tool that matches where you post, from the list below. Metricool has a free plan. Windsor.ai also reads Google Business Profile reviews.",
       export: "Works if you only check numbers once a month.",
       api: "Skip it unless you already pay a developer.",
     },
-    watch: ["Connect the business's own accounts, not your personal ones.", "LinkedIn may need a paid Metricool plan. Check before you count on it.", "Metricool's free plan schedules up to 20 posts a month."],
+    watch: ["Connect the business's own accounts, not your personal ones.", "Free plans limit how much history you see and how many posts you can schedule.", "Check which platforms a tool's free plan includes before you count on it."],
   },
   {
     id: "inhouse", label: "In-house social team", who: "You manage a company's accounts.", sample: "a sample skincare brand's team",
     best: "export", order: ["export", "connector", "api"],
     notes: {
       export: "Download a report from the tool your team already uses and upload it to Claude. No IT setup, and you choose exactly what's shared.",
-      connector: "If your team uses Sprout Social or Sprinklr, the Supermetrics connector can pull from them into Claude. It's a paid tool, so it needs budget approval.",
+      connector: "Use what your company already pays for. Supermetrics can pull from Sprout Social and Sprinklr. HubSpot's connector reads social posts in HubSpot. Either one needs approval.",
       api: "Your developers can connect Instagram or LinkedIn directly. Meta reviews the app before it can read accounts, and LinkedIn asks you to apply with a verified company page.",
     },
     watch: ["Check your company's rules on AI tools before connecting any work account.", "Ask IT which account should own each connection, so access doesn't leave when someone does.", "Brand and legal review still apply to every draft."],
@@ -64,12 +66,39 @@ export const roles: Role[] = [
     id: "agency", label: "Agency or freelancer", who: "You run accounts for clients.", sample: "two sample client brands",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
-      connector: "Metricool's paid plans hold several brands in one account, and Claude reads them all through one connector. Check Metricool's pricing page for the current brand limits.",
+      connector: "Pick a tool that holds several brands in one account. Metricool's paid plans do, and Supermetrics and Funnel pull many clients' sources together.",
       export: "For clients who won't share access: they send a monthly export and you upload it.",
       api: "Only for a large client whose developers already have API access.",
     },
     watch: ["Get each client's written OK before connecting their accounts.", "Keep each client as its own brand so plans and numbers never mix.", "Use Send for review so every post waits for approval before it goes out."],
   },
 ];
+
+export type IndustryId = "local" | "store" | "b2b" | "creator";
+export const industries: { id: IndustryId; label: string }[] = [
+  { id: "local", label: "Local business" },
+  { id: "store", label: "Online store" },
+  { id: "b2b", label: "B2B or services" },
+  { id: "creator", label: "Creator or media" },
+];
+export const defaultIndustry: Record<RoleId, IndustryId> = { creator: "creator", business: "local", inhouse: "b2b", agency: "local" };
+
+// Each connector's description is from its own listing in Claude's connector directory. No prices: they change.
+export type Connector = { name: string; covers: string; fit: string; industries: IndustryId[]; roles?: RoleId[] };
+export const connectors: Connector[] = [
+  { name: "Metricool", covers: "Numbers and scheduling for Instagram, TikTok, Facebook, LinkedIn, YouTube, Pinterest, Threads, and more.", fit: "Has a free plan. A good first pick for most people.", industries: ["local", "store", "b2b", "creator"] },
+  { name: "Windsor.ai for Social Media", covers: "Instagram, Facebook, TikTok, YouTube, LinkedIn, Threads, and Google Business Profile. Can reply to comments and reviews.", fit: "For businesses where Google reviews matter, like restaurants, salons, and shops.", industries: ["local"] },
+  { name: "Buffer", covers: "Plans, schedules, and reports on your posts.", fit: "For anyone who already schedules in Buffer.", industries: ["local", "store", "creator"] },
+  { name: "Shopify", covers: "Your store's products and orders.", fit: "Pair it with a social tool to see which posts lead to sales.", industries: ["store"] },
+  { name: "Ordinal", covers: "LinkedIn posts and their numbers, built for B2B teams.", fit: "For companies that sell to other businesses.", industries: ["b2b"] },
+  { name: "Typefully", covers: "Writing and scheduling for X, LinkedIn, Substack, Threads, Bluesky, and Mastodon.", fit: "For founders, consultants, and newsletter writers.", industries: ["b2b", "creator"] },
+  { name: "HubSpot", covers: "Social post numbers inside HubSpot, next to your contacts and campaigns.", fit: "For companies that already run on HubSpot.", industries: ["b2b"], roles: ["inhouse"] },
+  { name: "vidIQ", covers: "Stats and research for YouTube, Instagram, and TikTok.", fit: "For video creators.", industries: ["creator"] },
+  { name: "Supermetrics", covers: "Ads and social numbers in one place, including data from Sprout Social and Sprinklr.", fit: "For agencies and teams pulling from many tools.", industries: [], roles: ["agency", "inhouse"] },
+  { name: "Funnel", covers: "Marketing numbers from many sources at once.", fit: "For larger teams with many channels.", industries: [], roles: ["agency", "inhouse"] },
+  { name: "Adspirer", covers: "Ad results across Google, Meta, TikTok, LinkedIn, and more.", fit: "For anyone running paid ads.", industries: ["store"], roles: ["agency", "inhouse"] },
+];
+export const connectorsFor = (role: RoleId, industry: IndustryId) =>
+  connectors.filter((c) => c.industries.includes(industry) || (c.roles ?? []).includes(role));
 
 export const getRole = (id: string | null | undefined) => roles.find((r) => r.id === id) ?? roles[1];

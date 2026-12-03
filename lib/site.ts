@@ -109,9 +109,9 @@ export type WorkType = keyof typeof workTypes;
 // /work is sorted by marketing discipline, in this order. Only disciplines with work show a group.
 export const disciplines = {
   "paid-search": "Paid search",
+  tools: "Tools",
   "landing-page": "Landing page",
   strategy: "Strategy",
-  tools: "Tools",
   email: "Email",
   "brand-campaign": "Brand campaign",
   print: "Print",
