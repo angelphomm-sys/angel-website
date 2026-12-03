@@ -73,12 +73,13 @@ export function CommandCenterDemo({ initialRole }: { initialRole?: string }) {
         <a href={KIT_URL} target="_blank" rel="noopener" onClick={() => track("cta_cc_kit")} className="inline-flex justify-center rounded-full bg-accent text-white font-semibold px-6 py-3 hover:bg-accent-deep">Get the free kit</a>
       </section>
 
-      <section aria-labelledby="fb" className="flex flex-col gap-2 border-t border-line pt-10 max-w-[640px]">
-        <h2 id="fb" className="text-h3 font-display font-semibold tracking-[-0.015em] leading-tight">What would make it more useful?</h2>
-        {LINKEDIN_POST_URL
-          ? <p className="text-[17px] leading-relaxed">Tell me in the comments on <a href={LINKEDIN_POST_URL} target="_blank" rel="noopener" onClick={() => track("cta_cc_linkedin")} className="underline underline-offset-2 hover:text-accent-deep">my LinkedIn post</a>. I read every one and build from them.</p>
-          : <p className="text-[17px] leading-relaxed">[LinkedIn post link, pending]</p>}
-      </section>
+      {/* Hidden until LINKEDIN_POST_URL is set in lib/command-center.ts. */}
+      {LINKEDIN_POST_URL && (
+        <section aria-labelledby="fb" className="flex flex-col gap-2 border-t border-line pt-10 max-w-[640px]">
+          <h2 id="fb" className="text-h3 font-display font-semibold tracking-[-0.015em] leading-tight">What would make it more useful?</h2>
+          <p className="text-[17px] leading-relaxed">Tell me in the comments on <a href={LINKEDIN_POST_URL} target="_blank" rel="noopener" onClick={() => track("cta_cc_linkedin")} className="underline underline-offset-2 hover:text-accent-deep">my LinkedIn post</a>. I read every one and build from them.</p>
+        </section>
+      )}
     </div>
   );
 }
