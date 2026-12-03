@@ -18,7 +18,7 @@ export default async function CommandCenterPage({ searchParams }: { searchParams
       <div className="text-[13px] flex gap-2"><Link href="/work" className="hover:text-accent-deep">Work</Link><span>/</span><span>Social command center</span></div>
       <header className="flex flex-col gap-4 max-w-[760px]">
         <h1 className="text-[38px] md:text-[56px] font-display font-semibold tracking-[-0.02em] leading-[1.04] text-balance">Social command center</h1>
-        <p className="text-[19px] leading-relaxed">One place to plan posts, turn long content into social posts, and see what&apos;s working. I built it in Claude after reading what 143 people asked for under a viral video of one. Pick who you are and try it.</p>
+        <p className="text-[19px] leading-relaxed">One place to plan your posts, turn long content into social posts, and see what&apos;s working. I built it in Claude, and you can build your own. Pick who you are and try it.</p>
       </header>
       <CommandCenterDemo initialRole={role} />
     </article>
