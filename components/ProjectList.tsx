@@ -19,7 +19,7 @@ export const cardFor = (w: WorkItem): CardData => ({
   poster: w.preview.poster,
   video: w.preview.video,
   focus: w.preview.focus,
-  linkLabel: w.caseStudy ? workLinks[w.discipline] : "follow the project →",
+  linkLabel: w.caseStudy || w.discipline === "tools" ? workLinks[w.discipline] : "follow the project →",
   blurb: w.blurb,
   brand: w.brand,
   proof: proofFor(w),

@@ -111,6 +111,7 @@ export const disciplines = {
   "paid-search": "Paid search",
   "landing-page": "Landing page",
   strategy: "Strategy",
+  tools: "Tools",
   email: "Email",
   "brand-campaign": "Brand campaign",
   print: "Print",
@@ -125,6 +126,7 @@ export type Discipline = keyof typeof disciplines;
 // A card's link, one verb per discipline, so a page of cards never repeats one line four times.
 export const workLinks: Record<Discipline, string> = {
   "paid-search": "See the campaign →",
+  tools: "Try the demo →",
   email: "See the emails →",
   "brand-campaign": "See the campaign →",
   "landing-page": "See the page →",

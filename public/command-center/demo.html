@@ -1,0 +1,1453 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Social Command Center demo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style id="cc-css">/* Layout: a workspace. Left sidebar with the brand and the five pages (top tabs on phones), one page of content at a time on white. Neutral greys, one blue for actions, soft colored tags. */
+:root {
+  --bg: #FFFFFF;
+  --side: #F7F7F5;
+  --surface: #FFFFFF;
+  --hover: #EFEFED;
+  --soft: #F7F7F5;
+  --line: #E6E5E2;
+  --line-strong: #CFCDC8;
+  --ink: #2F2E2B;
+  --ink-2: #504E49;
+  --accent: #2383E2;
+  --accent-ink: #FFFFFF;
+  --accent-text: #1F6FC5;
+  --good: #2B7A4B; --warn: #A3640A; --bad: #C2402E;
+  --t-gray: #EBEAE7; --t-gray-i: #3E3C38;
+  --t-blue: #DCEBF7; --t-blue-i: #1D4E7A;
+  --t-green: #DFEFE3; --t-green-i: #22573A;
+  --t-yellow: #FBF0D2; --t-yellow-i: #6A4A10;
+  --t-red: #FBE3DF; --t-red-i: #7E2A1E;
+  --t-purple: #ECE3F3; --t-purple-i: #4E2F68;
+  --p1: #E0675A; --p2: #3E8ED0; --p3: #4DA36B; --p4: #D69A2C; --p5: #9A6BC8; --p6: #D26C9C;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 6px;
+  --shadow: 0 1px 2px rgba(15, 15, 15, .06), 0 2px 8px rgba(15, 15, 15, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #191919; --side: #202020; --surface: #1F1F1F; --hover: #2A2A2A; --soft: #232323;
+    --line: #2F2F2F; --line-strong: #474747; --ink: #ECEBE9; --ink-2: #C9C7C3;
+    --accent: #3B91E6; --accent-ink: #FFFFFF; --accent-text: #6CB0F0;
+    --good: #6CC58E; --warn: #E5B15A; --bad: #EF8A7A;
+    --t-gray: #33322F; --t-gray-i: #E2E0DC; --t-blue: #1F3448; --t-blue-i: #BFDCF5; --t-green: #1F3A2A; --t-green-i: #BFE5CC;
+    --t-yellow: #3C3220; --t-yellow-i: #F2DCA6; --t-red: #44241F; --t-red-i: #F5C4BB; --t-purple: #33263F; --t-purple-i: #DCC7EE;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 2px 10px rgba(0,0,0,.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #191919; --side: #202020; --surface: #1F1F1F; --hover: #2A2A2A; --soft: #232323;
+  --line: #2F2F2F; --line-strong: #474747; --ink: #ECEBE9; --ink-2: #C9C7C3;
+  --accent: #3B91E6; --accent-ink: #FFFFFF; --accent-text: #6CB0F0;
+  --good: #6CC58E; --warn: #E5B15A; --bad: #EF8A7A;
+  --t-gray: #33322F; --t-gray-i: #E2E0DC; --t-blue: #1F3448; --t-blue-i: #BFDCF5; --t-green: #1F3A2A; --t-green-i: #BFE5CC;
+  --t-yellow: #3C3220; --t-yellow-i: #F2DCA6; --t-red: #44241F; --t-red-i: #F5C4BB; --t-purple: #33263F; --t-purple-i: #DCC7EE;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 2px 10px rgba(0,0,0,.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; line-height: 1.25; letter-spacing: -.01em; }
+p { margin: 0; }
+a { color: var(--accent-text); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); }
+.note { font-size: 13px; color: var(--ink-2); }
+.label { font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Shell */
+.shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--side); border-right: 1px solid var(--line); padding: 14px 10px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.ws { display: flex; align-items: center; gap: 9px; padding: 4px 6px; min-width: 0; }
+.ws-icon { width: 24px; height: 24px; border-radius: 5px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+.ws-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-sub { font-size: 12px; color: var(--ink-2); }
+.side select { width: 100%; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); font-size: 13px; }
+.nav { display: flex; flex-direction: column; gap: 1px; }
+.nav a { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 5px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; }
+.nav a:hover { background: var(--hover); }
+.nav a[aria-current="page"] { background: var(--hover); font-weight: 600; }
+.nav small { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.badge-warn { background: var(--t-yellow); color: var(--t-yellow-i) !important; border-radius: 999px; padding: 0 7px; font-weight: 600 !important; }
+.side-foot { margin-top: auto; display: grid; gap: 8px; font-size: 12px; color: var(--ink-2); padding: 0 6px; }
+.side-foot .btn { width: 100%; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--ink-2); }
+.status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.status .dot.off { background: var(--warn); }
+
+.main { min-width: 0; }
+.page { max-width: 1100px; margin: 0 auto; padding: 36px max(24px, env(safe-area-inset-right, 0px)) 72px max(24px, env(safe-area-inset-left, 0px)); display: grid; gap: 22px; }
+.page-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; justify-content: space-between; }
+.page-head h1 { font-size: 30px; letter-spacing: -.02em; }
+.page-head p { margin-top: 4px; color: var(--ink-2); max-width: 64ch; }
+.banner { background: var(--t-blue); color: var(--t-blue-i); border-radius: var(--r); padding: 10px 14px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; }
+.banner a, .banner button { color: inherit; font-weight: 600; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.mobile-top { display: none; }
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .mobile-top { display: block; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .mobile-top .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); }
+  .mobile-top .bar > label { flex: 0 1 48%; min-width: 0; }
+  .mobile-top .bar select { width: 100%; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); font-size: 13px; }
+  .mobile-top .tabs { display: flex; gap: 2px; overflow-x: auto; padding: 0 max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px)); }
+  .mobile-top .tabs a { padding: 6px 10px; border-radius: 5px; font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .mobile-top .tabs a[aria-current="page"] { background: var(--hover); font-weight: 600; }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  .page { padding-top: 20px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .page-head h1 { font-size: 24px; }
+}
+
+/* Buttons */
+.btn { appearance: none; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 7px 12px; border-radius: var(--r); font-weight: 500; font-size: 14px; cursor: pointer; line-height: 1.2; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; justify-content: center; }
+.btn:hover { filter: brightness(.95); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--hover); filter: none; }
+.btn-sm { padding: 4px 9px; font-size: 13px; }
+.btn-danger { background: var(--surface); color: var(--bad); border-color: var(--line-strong); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.stack { display: grid; gap: 16px; min-width: 0; align-content: start; }
+
+/* Summary */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 8px; background: var(--line); overflow: hidden; }
+.summary > div { padding: 12px 16px; background: var(--surface); }
+.summary .big { font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+
+/* Attention */
+.attn { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.attn-h { background: var(--t-yellow); color: var(--t-yellow-i); padding: 8px 14px; font-weight: 600; font-size: 14px; }
+.attn-list { list-style: none; margin: 0; padding: 0; }
+.attn-list li { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-top: 1px solid var(--line); }
+.attn-list li:first-child { border-top: 0; }
+.attn-list li > span { flex: 1 1 280px; min-width: 0; }
+.ok-line { font-size: 14px; color: var(--good); font-weight: 500; }
+
+/* Calendar */
+.weeks { overflow-x: auto; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(112px, 1fr)); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 784px; background: var(--line); gap: 1px; }
+.day { background: var(--surface); min-height: 96px; padding: 7px; display: grid; align-content: start; gap: 5px; }
+.day.past { background: var(--soft); }
+.day-h { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.day.today .day-h .num { background: var(--bad); color: #fff; border-radius: 999px; padding: 0 6px; font-weight: 600; }
+.chip-post { display: flex; gap: 6px; align-items: flex-start; text-align: left; width: 100%; font-size: 12.5px; line-height: 1.3; padding: 5px 6px; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; }
+.chip-post:hover { background: var(--hover); }
+.chip-post span:last-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* Board */
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 1000px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .board { grid-template-columns: 1fr; } }
+.col { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.col-h { display: flex; gap: 8px; align-items: center; padding: 2px 0 4px; }
+.col-h .num { font-size: 13px; color: var(--ink-2); }
+.card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 9px 11px; display: grid; gap: 7px; cursor: pointer; width: 100%; box-shadow: var(--shadow); }
+.card:hover { background: var(--hover); }
+.card[disabled] { cursor: default; }
+.card .t { font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 12px; color: var(--ink-2); }
+.empty-col { font-size: 13px; color: var(--ink-2); padding: 6px 2px; }
+.pdot { width: 8px; height: 8px; border-radius: 2px; flex: none; margin-top: 4px; }
+.more { font-size: 13px; }
+
+/* Tags */
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; padding: 1px 7px; border-radius: 4px; background: var(--t-gray); color: var(--t-gray-i); white-space: nowrap; }
+.st-idea { background: var(--t-gray); color: var(--t-gray-i); }
+.st-drafting { background: var(--t-yellow); color: var(--t-yellow-i); }
+.st-ready { background: var(--t-blue); color: var(--t-blue-i); }
+.st-posted { background: var(--t-green); color: var(--t-green-i); }
+.tag-ice { background: var(--t-purple); color: var(--t-purple-i); }
+.tag-ex { background: var(--t-yellow); color: var(--t-yellow-i); }
+
+/* Panels */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.panel h2 { font-size: 16px; }
+.panel-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* Forms */
+.field { display: grid; gap: 4px; min-width: 0; }
+.field label, legend { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+input[type="text"], input[type="date"], input[type="time"], input[type="number"], select, textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
+textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.check { display: flex; gap: 7px; align-items: center; font-size: 14px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.fields-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .fields-3 { grid-template-columns: 1fr; } }
+.field.end { align-self: end; }
+
+/* Sheet */
+.scrim { position: fixed; inset: 0; background: rgba(15, 15, 15, .35); z-index: 20; display: flex; justify-content: flex-end; }
+.sheet { width: min(540px, 100%); height: 100%; overflow-y: auto; background: var(--bg); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); padding: calc(20px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) 22px; display: grid; gap: 14px; align-content: start; }
+.sheet-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sheet-h h2 { font-size: 20px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+.facts dt { font-weight: 500; font-size: 13px; color: var(--ink-2); }
+.facts dd { margin: 0; min-width: 0; }
+
+/* Ideas */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.pillar { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--surface); display: grid; gap: 4px; align-content: start; }
+.pillar-h { display: flex; gap: 8px; align-items: center; }
+.pillar-h h3 { font-size: 15px; }
+.idea { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-top: 1px solid var(--line); }
+.idea:first-child { border-top: 0; }
+.idea .body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.idea .t { font-weight: 500; overflow-wrap: anywhere; }
+.group-label { margin: 10px 0 0; }
+
+/* Repurposer */
+.out { display: grid; gap: 12px; }
+.out-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.copy-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; }
+.slides { display: grid; gap: 6px; }
+.slide { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--r); background: var(--soft); }
+.slide .n { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.slide b { display: block; font-weight: 600; }
+.slide .muted { font-size: 14px; }
+.vcheck { font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.ok { color: var(--good); font-weight: 600; }
+.flag { color: var(--warn); font-weight: 600; }
+.rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.count { font-size: 12px; color: var(--ink-2); }
+.count.over { color: var(--warn); font-weight: 600; }
+
+/* Analyst */
+.kpi-group { display: grid; gap: 10px; }
+.kpi-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.kpi-h h2 { font-size: 17px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; }
+.kpi .v { font-size: 26px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi .blank { color: var(--ink-2); }
+.source { font-size: 13px; color: var(--ink-2); }
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 70ch; }
+.insights { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.ins-working b { color: var(--good); }
+.ins-not b { color: var(--warn); }
+.best { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.best > div { display: grid; gap: 2px; }
+.big-s { font-size: 17px; font-weight: 600; }
+.goal { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--line); }
+.goal:first-of-type { border-top: 0; padding-top: 0; }
+.bar { height: 6px; background: var(--hover); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--ink-2); font-weight: 500; background: var(--soft); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Setup */
+.pillar-edit { display: grid; grid-template-columns: 10px minmax(0, 2fr) minmax(0, 4fr) auto; gap: 8px; align-items: center; }
+.goal-edit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(70px, 1fr) minmax(130px, 1.4fr) minmax(0, 2.4fr) minmax(90px, 1.2fr) auto; gap: 8px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .pillar-edit { grid-template-columns: 10px minmax(0, 1fr) auto; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .pillar-edit > :nth-child(3) { grid-column: 2 / 4; grid-row: 2; }
+  .pillar-edit > :nth-child(4) { grid-column: 3; grid-row: 1; }
+  .goal-edit { grid-template-columns: 1fr 1fr; }
+  .goal-edit > :first-child { grid-column: 1 / -1; }
+}
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 9px 14px; border-radius: var(--r); font-weight: 500; font-size: 14px; z-index: 30; max-width: calc(100% - 32px); box-shadow: var(--shadow); }
+.spin { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+</style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
+(() => {
+  const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
+  const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const old = new Date(Date.now() - 10 * 864e5).toISOString();
+  const now = new Date().toISOString();
+  const item = (id, brand, title, status, platform, pillar, day, draft, extra) => Object.assign({ id, brand, title, status, platform, pillar, date: day == null ? "" : iso(day), time: day == null ? "" : "10:00", draft: draft || "", source: "", sentToMetricool: "", createdAt: old, updatedAt: now }, extra || {});
+  const voice = ["Plain words and short sentences.", "No em dashes.", "Never invent numbers, quotes, or facts.", "One call to action per post.", "Never use: elevate, unlock, leverage, seamless"];
+
+  /* ---------- brands ---------- */
+  const BR = {
+    cafe: { id: "cafe", name: "Corner Cup Coffee", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 3,
+      pillars: [{ id: "c1", name: "Behind the bar", desc: "How drinks and food get made." }, { id: "c2", name: "New on the menu", desc: "Seasonal drinks and specials." }, { id: "c3", name: "Regulars", desc: "Customers and neighbors, with permission." }, { id: "c4", name: "Events", desc: "Open mics, tastings, pop-ups." }],
+      voice: voice.concat(["Sound like a friendly neighbor, not an ad."]),
+      samples: "Fresh batch of cardamom buns just came out. They go fast on Saturdays, so come early.\n\nOur oat milk is now made in house. Same price, better foam.",
+      goals: [{ id: "cg1", label: "Instagram followers", target: 2500, due: iso(60), source: "followers", platform: "instagram" }, { id: "cg2", label: "Posts this month", target: 12, due: iso(26), source: "posted" }],
+      analytics: { example: true, networks: [{ platform: "instagram", followers: 1842, metrics: { reach: 9420, impressions: 15310, engagements: 688, posts: 9 } }, { platform: "facebook", followers: 615, metrics: { reach: 2210, impressions: 3050, engagements: 97, posts: 6 } }],
+        posts: [{ platform: "instagram", date: iso(-6), title: "Cardamom buns, Saturday batch", reach: 2140, engagements: 211 }, { platform: "instagram", date: iso(-3), title: "Meet Lou, here every morning since 2019", reach: 1630, engagements: 154 }, { platform: "facebook", date: iso(-2), title: "Open mic this Friday", reach: 540, engagements: 31 }],
+        bestTimes: [{ platform: "instagram", day: "Saturday", hour: "8 am" }, { platform: "facebook", day: "Thursday", hour: "6 pm" }],
+        insights: [{ kind: "working", text: "Food close-ups lead: the cardamom bun post reached 2,140 people, the most this month." }, { kind: "working", text: "Regulars posts get saved and shared. Lou's post earned 154 engagements from 1,630 reached." }, { kind: "not", text: "Facebook event posts reach few people: 540 for the open mic post." }] } },
+    bikes: { id: "bikes", name: "Trailside Bikes", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 2,
+      pillars: [{ id: "b1", name: "Repair tips", desc: "Fixes riders can do at home." }, { id: "b2", name: "Local trails", desc: "Routes near the shop." }, { id: "b3", name: "Shop life", desc: "The team and the work." }],
+      voice: voice.concat(["Talk like a mechanic who likes explaining things."]), samples: "",
+      goals: [{ id: "bg1", label: "TikTok posts this month", target: 8, due: iso(26), source: "posted", platform: "tiktok" }],
+      analytics: { example: true, networks: [{ platform: "instagram", followers: 3105, metrics: { reach: 12880, impressions: 20140, engagements: 905, posts: 7 } }, { platform: "tiktok", followers: 1290, metrics: { reach: 18400, impressions: null, engagements: 1210, posts: 5 } }],
+        posts: [{ platform: "tiktok", date: iso(-5), title: "Fix a slipping chain in 60 seconds", reach: 9800, engagements: 702 }, { platform: "instagram", date: iso(-4), title: "Three loops for a first gravel ride", reach: 3320, engagements: 240 }],
+        bestTimes: [{ platform: "tiktok", day: "Sunday", hour: "7 pm" }, { platform: "instagram", day: "Wednesday", hour: "12 pm" }],
+        insights: [{ kind: "working", text: "Quick repair videos lead on TikTok: the chain fix reached 9,800 people." }, { kind: "note", text: "Instagram trail posts get fewer views but steady saves. Keep them for planning-minded riders." }] } },
+    glow: { id: "glow", name: "Glow Notes", platforms: ["instagram", "tiktok", "youtube"], language: "English", postsPerWeek: 4,
+      pillars: [{ id: "g1", name: "Tutorials", desc: "Step-by-step looks and routines." }, { id: "g2", name: "Honest reviews", desc: "What worked, what didn't, what it cost." }, { id: "g3", name: "Get ready with me", desc: "Casual, talk while I do my makeup." }, { id: "g4", name: "Skin myths", desc: "Claims checked against sources." }],
+      voice: voice.concat(["Talk like a friend who tests everything first.", "Say when a product was gifted."]),
+      samples: "I tried the viral peel pads for two weeks. Day 3 stung. Day 10, my texture was smoother. Would I rebuy? Only on sale.\n\nGRWM for a 7 am shoot. Five products, ten minutes, no primer.",
+      goals: [{ id: "gg1", label: "Instagram followers", target: 10000, due: iso(90), source: "followers", platform: "instagram" }, { id: "gg2", label: "Posts this month", target: 16, due: iso(26), source: "posted" }],
+      analytics: { example: true, networks: [{ platform: "instagram", followers: 8420, metrics: { reach: 41200, impressions: 66800, engagements: 3910, posts: 11 } }, { platform: "tiktok", followers: 12900, metrics: { reach: 88300, impressions: null, engagements: 7400, posts: 9 } }, { platform: "youtube", followers: 1120, metrics: { reach: null, impressions: 15600, engagements: 640, posts: 2 } }],
+        posts: [{ platform: "tiktok", date: iso(-6), title: "Peel pads, two-week honest review", reach: 31200, engagements: 2810 }, { platform: "instagram", date: iso(-4), title: "10-minute GRWM for an early shoot", reach: 12400, engagements: 1090 }, { platform: "instagram", date: iso(-1), title: "Do pores open and close? Myth check", reach: 6900, engagements: 520 }],
+        bestTimes: [{ platform: "tiktok", day: "Tuesday", hour: "8 pm" }, { platform: "instagram", day: "Sunday", hour: "10 am" }],
+        insights: [{ kind: "working", text: "Honest reviews lead: the peel pad review reached 31,200 people on TikTok." }, { kind: "working", text: "GRWM posts earn steady engagement on Instagram: 1,090 from 12,400 reached." }, { kind: "not", text: "YouTube is slow so far: 2 videos, 640 engagements this month." }] } },
+    lumen: { id: "lumen", name: "Lumen Skincare", platforms: ["instagram", "tiktok", "linkedin"], language: "English", postsPerWeek: 5,
+      pillars: [{ id: "l1", name: "Product education", desc: "How to use each product well." }, { id: "l2", name: "Customer stories", desc: "Reviews and results, with consent." }, { id: "l3", name: "Behind the brand", desc: "Team, lab, and sourcing." }, { id: "l4", name: "Launches", desc: "New products and restocks." }],
+      voice: voice.concat(["Follow the brand guide: warm, clear, no medical claims.", "Legal reviews any claim about results."]),
+      samples: "Two pumps, damp skin, then moisturizer. That's the whole routine for our new serum.\n\nWhy we test every batch twice: a quick tour of our lab.",
+      goals: [{ id: "lg1", label: "Instagram followers", target: 60000, due: iso(120), source: "followers", platform: "instagram" }, { id: "lg2", label: "Engagements, last 30 days", target: 20000, due: iso(30), source: "engagements" }],
+      analytics: { example: true, networks: [{ platform: "instagram", followers: 48200, metrics: { reach: 210500, impressions: 365000, engagements: 12400, posts: 18 } }, { platform: "tiktok", followers: 31700, metrics: { reach: 402000, impressions: null, engagements: 26100, posts: 12 } }, { platform: "linkedin", followers: 5300, metrics: { reach: null, impressions: 41800, engagements: 1270, posts: 6 } }],
+        posts: [{ platform: "tiktok", date: iso(-5), title: "Serum routine in 15 seconds", reach: 120400, engagements: 8800 }, { platform: "instagram", date: iso(-3), title: "Customer story: six weeks with the barrier cream", reach: 38200, engagements: 2650 }, { platform: "linkedin", date: iso(-2), title: "Why we test every batch twice", reach: null, engagements: 410 }],
+        bestTimes: [{ platform: "tiktok", day: "Thursday", hour: "7 pm" }, { platform: "instagram", day: "Monday", hour: "11 am" }, { platform: "linkedin", day: "Tuesday", hour: "9 am" }],
+        insights: [{ kind: "working", text: "Short how-to videos lead: the serum routine reached 120,400 people on TikTok." }, { kind: "working", text: "Customer stories convert attention into engagement: 2,650 from 38,200 reached." }, { kind: "note", text: "LinkedIn reach isn't reported here, so judge it by engagements: 410 on the lab post." }] } },
+  };
+
+  /* ---------- items ---------- */
+  const ITEMS = {
+    cafe: [
+      item("cf1", "cafe", "Cardamom buns, Saturday batch", "posted", "instagram", "c1", -6, "Fresh cardamom buns, Saturday only. Come early."),
+      item("cf2", "cafe", "Meet Lou, here every morning since 2019", "posted", "instagram", "c3", -3, "Lou has ordered the same cortado every morning since 2019. Say hi if you see him."),
+      item("cf3", "cafe", "Open mic this Friday", "posted", "facebook", "c4", -2, "Open mic this Friday at 7. Sign-up sheet is by the register."),
+      item("cf4", "cafe", "Maple oat latte is back", "ready", "instagram", "c2", 1, "The maple oat latte is back for fall. Real maple, house oat milk."),
+      item("cf5", "cafe", "How we dial in espresso every morning", "drafting", "instagram", "c1", 3, "Every morning at 6 we pull test shots until the timing is right.", { updatedAt: old }),
+      item("cf6", "cafe", "Holiday hours", "ready", "facebook", "c4", null, "Holiday hours: closed the 25th, open 8 to 2 on the 24th and 31st."),
+      item("cf7", "cafe", "Latte art class sign-ups", "idea", "instagram", "c4"),
+      item("cf8", "cafe", "Where our beans come from", "idea", "instagram", "c1"),
+    ],
+    bikes: [
+      item("bk1", "bikes", "Fix a slipping chain in 60 seconds", "posted", "tiktok", "b1", -5, "Chain slipping? Check these two things first."),
+      item("bk2", "bikes", "Three loops for a first gravel ride", "posted", "instagram", "b2", -4, "Three easy gravel loops within 20 minutes of the shop."),
+      item("bk3", "bikes", "Winter tire pressure, explained", "drafting", "tiktok", "b1", 2, ""),
+      item("bk4", "bikes", "Meet the new mechanic", "idea", "instagram", "b3"),
+    ],
+    glow: [
+      item("gl1", "glow", "Peel pads, two-week honest review", "posted", "tiktok", "g2", -6, "I tried the viral peel pads for two weeks. Here's what happened."),
+      item("gl2", "glow", "10-minute GRWM for an early shoot", "posted", "instagram", "g3", -4, "GRWM for a 7 am shoot. Five products, ten minutes."),
+      item("gl3", "glow", "Do pores open and close? Myth check", "posted", "instagram", "g4", -1, "Short answer: no. Here's what steam actually does."),
+      item("gl4", "glow", "Drugstore vs. luxury mascara, same lash", "ready", "tiktok", "g2", 1, "One eye drugstore, one eye luxury. Can you tell?"),
+      item("gl5", "glow", "Soft glam tutorial, hooded eyes", "drafting", "youtube", "g1", 4, "", { updatedAt: old }),
+      item("gl6", "glow", "SPF under makeup: what pills and what doesn't", "idea", "instagram", "g4"),
+      item("gl7", "glow", "Empties: what I'd rebuy", "idea", "tiktok", "g2"),
+    ],
+    lumen: [
+      item("lm1", "lumen", "Serum routine in 15 seconds", "posted", "tiktok", "l1", -5, "Two pumps, damp skin, then moisturizer."),
+      item("lm2", "lumen", "Customer story: six weeks with the barrier cream", "posted", "instagram", "l2", -3, "Six weeks in, Maya shares her routine. Shared with her permission."),
+      item("lm3", "lumen", "Why we test every batch twice", "posted", "linkedin", "l3", -2, "A look inside our lab, and why every batch is tested twice."),
+      item("lm4", "lumen", "Restock: barrier cream", "ready", "instagram", "l4", 0, "The barrier cream is back in stock."),
+      item("lm5", "lumen", "SPF reapplication over makeup", "drafting", "tiktok", "l1", 2, "Needs legal review before posting.", { updatedAt: old }),
+      item("lm6", "lumen", "Meet the formulator", "ready", "linkedin", "l3", 3, "Meet Dana, who leads product development."),
+      item("lm7", "lumen", "Hiring: social media coordinator", "idea", "linkedin", "l3"),
+      item("lm8", "lumen", "Winter routine swap", "idea", "instagram", "l1"),
+    ],
+  };
+
+  /* ---------- example repurposing ---------- */
+  const REP = {
+    cafe: [{ title: "Newsletter: Our oat milk is now made in house", kind: "Email newsletter", text: "Big news from behind the bar. Starting this week, all of our oat milk is made in house. We tested six recipes over a month with our morning regulars, and the winner uses oats, water, a pinch of salt, and nothing else. It foams better, tastes cleaner, and the price stays the same. Want to taste the difference? Ask for a side-by-side sample on your next visit. We'll pour a little of the old carton next to the new house batch so you can compare.",
+      result: { pillar: "c2", posts: [
+        { platform: "instagram", text: "Our oat milk is now made in house.\n\nWe tested six recipes over a month with our morning regulars. The winner: oats, water, a pinch of salt. That's it.\n\nIt foams better, tastes cleaner, and costs the same.\n\nAsk for a side-by-side sample next time you're in.\n\n#oatmilk #localcoffee #coffeeshop #latte" },
+        { platform: "facebook", text: "Small change, big difference: all of our oat milk is now made in house. Oats, water, a pinch of salt, and nothing else. Same price. Ask for a side-by-side sample on your next visit and taste it for yourself." }],
+        carousel: [{ headline: "We make our own oat milk now", body: "Starting this week, every oat latte uses our house batch." }, { headline: "Six recipes, one month", body: "Our morning regulars tasted them all." }, { headline: "Three ingredients", body: "Oats, water, a pinch of salt. Nothing else." }, { headline: "Better foam, same price", body: "Cleaner taste. Your latte costs the same." }, { headline: "Taste it side by side", body: "Ask for a sample of the old carton next to the new batch." }, { headline: "See you at the bar", body: "Ask for the side-by-side on your next visit." }] } }],
+    bikes: [{ title: "Blog: Winter tire pressure, explained", kind: "Blog post", text: "Cold air makes your tires lose pressure, so a bike that felt fine in October can feel sluggish in December. Check pressure weekly in winter. For gravel, many riders drop a few PSI for grip on cold, loose surfaces, but stay inside the range printed on your tire's sidewall. If you're not sure, stop by the shop and we'll check it for free.",
+      result: { pillar: "b1", posts: [
+        { platform: "tiktok", text: "Bike feeling slow this winter? Cold air drops tire pressure. Check it weekly and stay inside the range on your sidewall. #bikerepair #gravelbike #wintercycling" },
+        { platform: "instagram", text: "Bike feeling sluggish lately? Cold air makes tires lose pressure.\n\nCheck yours weekly this winter. For gravel, a few PSI lower can help grip, but stay inside the range printed on the sidewall.\n\nNot sure? Stop by and we'll check it free.\n\n#bikerepair #gravel #wintercycling" }], carousel: [] } }],
+    glow: [{ title: "Video script: Drugstore vs. luxury mascara", kind: "Video script", text: "Today I'm wearing a $9 drugstore mascara on my left eye and a $34 luxury mascara on my right. Same lashes, same curler, same lighting. After eight hours the drugstore one smudged a little under my eye. The luxury one held, but it was harder to remove. My pick: drugstore for everyday, luxury only for long shoot days. This was not sponsored and I bought both myself.",
+      result: { pillar: "g2", posts: [
+        { platform: "tiktok", text: "$9 vs $34 mascara, one on each eye, eight hours later. Which held up? Watch till the end. Not sponsored, bought both. #mascara #drugstoremakeup #beautyreview" },
+        { platform: "instagram", text: "$9 drugstore vs $34 luxury mascara. One on each eye, same lashes, same light.\n\nAfter eight hours: the drugstore one smudged a little. The luxury one held, but took longer to remove.\n\nMy pick: drugstore for everyday, luxury for long shoot days.\n\nNot sponsored. I bought both.\n\n#mascara #makeupreview #drugstorevsluxury" },
+        { platform: "youtube", text: "I wore a $9 drugstore mascara on one eye and a $34 luxury mascara on the other for eight hours. Same lashes, same curler, same lighting. Here's how each one held up, how hard each was to remove, and which one I'd actually rebuy. Not sponsored; I bought both myself." }],
+        carousel: [] } }],
+    lumen: [{ title: "Product page: How to use the barrier cream", kind: "Product page copy", text: "Use the barrier cream as the last step of your evening routine. Warm a pea-sized amount between your fingers and press it into damp skin. It's fragrance free and made for dry, sensitive skin. Patch test first if your skin reacts easily.",
+      result: { pillar: "l1", posts: [
+        { platform: "instagram", text: "How to use our barrier cream, in one step.\n\nLast step of your evening routine. Warm a pea-sized amount between your fingers, then press it into damp skin.\n\nFragrance free, made for dry and sensitive skin. Patch test first if your skin reacts easily.\n\n#skincareroutine #sensitiveskin #barriercream" },
+        { platform: "tiktok", text: "Pea-sized. Warm it up. Press, don't rub. That's how to use the barrier cream. #skincaretips #sensitiveskin" },
+        { platform: "linkedin", text: "Clear instructions are part of the product. For our barrier cream, that means one step: a pea-sized amount, warmed between the fingers, pressed into damp skin as the last step of an evening routine. We write every product page this way so customers get the result the formula was made for." }],
+        carousel: [{ headline: "One step, every evening", body: "The barrier cream goes last in your routine." }, { headline: "Pea-sized is enough", body: "Warm it between your fingers first." }, { headline: "Press, don't rub", body: "Damp skin helps it spread evenly." }, { headline: "Made for sensitive skin", body: "Fragrance free. Patch test if your skin reacts easily." }, { headline: "Questions about your routine?", body: "Send us a message. Our team answers every one." }] } }],
+  };
+
+  const SUG = {
+    cafe: [{ title: "Barista picks: what we drink on our break", pillar: "c1", platform: "instagram", why: "Behind the bar has the fewest planned posts." }, { title: "Ask our regulars: one-word review of the new latte", pillar: "c3", platform: "instagram", why: "Regulars posts got the most engagement last month." }, { title: "Recap video of Friday's open mic", pillar: "c4", platform: "facebook", why: "Event posts so far only announce; a recap shows what people missed." }],
+    bikes: [{ title: "The one tool every rider should carry", pillar: "b1", platform: "tiktok", why: "Repair tips are your strongest TikTok topic." }, { title: "Shop dog of the month", pillar: "b3", platform: "instagram", why: "Shop life has no posts yet." }],
+    glow: [{ title: "Rating my followers' routines", pillar: "g1", platform: "tiktok", why: "Tutorials are underplanned this week." }, { title: "Is micellar water enough? Myth check", pillar: "g4", platform: "instagram", why: "Myth checks are a pillar with one post so far." }],
+    lumen: [{ title: "Customer story: switching from fragranced products", pillar: "l2", platform: "instagram", why: "Customer stories led engagement last month." }, { title: "Lab tour, part two: the stability test", pillar: "l3", platform: "linkedin", why: "Behind the brand works on LinkedIn; one post so far." }],
+  };
+
+  const ROLES = {
+    creator: { name: "creator", brands: ["glow"], banner: "Demo: a sample beauty creator with example data. Change anything. It stays in your browser." },
+    business: { name: "small business", brands: ["cafe"], banner: "Demo: a sample coffee shop with example data. Change anything. It stays in your browser." },
+    inhouse: { name: "in-house team", brands: ["lumen"], banner: "Demo: a sample skincare brand's team with example data. Change anything. It stays in your browser." },
+    agency: { name: "agency", brands: ["cafe", "bikes"], banner: "Demo: two sample client brands with example data. Switch brands with the brand menu. Changes stay in your browser." },
+  };
+  const R = ROLES[role] || ROLES.business;
+
+  window.CC_DEMO = {
+    role, storageKey: "cc-demo-" + role, bannerText: R.banner,
+    seed: () => ({
+      settings: { activeBrand: R.brands[0], brands: R.brands.map((k) => JSON.parse(JSON.stringify(BR[k]))) },
+      items: R.brands.flatMap((k) => ITEMS[k].map((x) => JSON.parse(JSON.stringify(x)))),
+    }),
+    repurpose: (brandId) => REP[brandId] || [],
+    suggestions: (brandId) => SUG[brandId] || [],
+  };
+})();
+</script><script id="cc-app">(() => {
+"use strict";
+
+/* Filled in by build.mjs */
+const BLOG = [{"slug":"what-photography-taught-me-about-marketing","title":"What Photography Taught Me About Marketing","excerpt":"In 2018 I picked up a camera to take senior pictures in my small town. It taught me six marketing lessons anyone starting a side business can use.","lane":"story","date":"2026-11-29","url":"https://angelphommachan.com/blog/what-photography-taught-me-about-marketing","words":896},{"slug":"how-i-use-claude-for-marketing","title":"How I Use Claude for Marketing","excerpt":"How I use Claude for marketing in four workflows, what the research says AI does well and badly, and why it still needs a marketer.","lane":"brand","date":"2026-11-28","url":"https://angelphommachan.com/blog/how-i-use-claude-for-marketing","words":943},{"slug":"experiential-marketing-examples","title":"7 Experiential Marketing Examples and What They Proved","excerpt":"Seven experiential marketing examples from 2024 to 2026: what each brand did at its event and what it reported afterward.","lane":"brand","date":"2026-11-27","url":"https://angelphommachan.com/blog/experiential-marketing-examples","words":1185},{"slug":"how-to-write-an-seo-content-brief","title":"How to Write an SEO Content Brief (With a Free Template)","excerpt":"How to write an SEO content brief in seven plain steps, what has changed in search and what hasn't, plus a free template you can download.","lane":"brand","date":"2026-11-27","url":"https://angelphommachan.com/blog/how-to-write-an-seo-content-brief","words":975},{"slug":"owala-vs-stanley","title":"Owala vs. Stanley: New Colors or New Products?","excerpt":"Owala sells the same FreeSip in a new color every month. Stanley is building bags, coolers, and soccer collections around the Quencher. What each costs.","lane":"brand","date":"2026-11-27","url":"https://angelphommachan.com/blog/owala-vs-stanley","words":1476},{"slug":"utah-mammoth-name","title":"How the Utah Mammoth Got Its Name: A Brand Built by Fans","excerpt":"From the Utah Hockey Club to the Utah Mammoth: what 13 months of fan voting, a lost Yeti trademark, and a launch film teach about sports branding.","lane":"brand","date":"2026-11-27","url":"https://angelphommachan.com/blog/utah-mammoth-name","words":971},{"slug":"liquid-death-vs-poppi-marketing","title":"Liquid Death vs. Poppi: Marketing a Fact vs. a Promise","excerpt":"Liquid Death vs. Poppi: one sold a gut health promise, the other sold attitude and label facts. How each brand marketed itself, and which held up.","lane":"brand","date":"2026-10-19","url":"https://angelphommachan.com/blog/liquid-death-vs-poppi-marketing","words":1869},{"slug":"bloom-nutrition-marketing-strategy","title":"Bloom Nutrition Marketing Strategy: What Pop-Ups Are For","excerpt":"Bloom Nutrition's marketing strategy, from one founder's Instagram to 5,600 creators and Club Apple, and why its pop-ups should be scored on names.","lane":"brand","date":"2026-10-04","url":"https://angelphommachan.com/blog/bloom-nutrition-marketing-strategy","words":1943},{"slug":"first-gen-and-figuring-it-out","title":"Why I Stayed: A First-Generation College Student's Story","excerpt":"What I learned as a first-generation college student about changing plans: reaching a goal isn't the end, and there's no deadline for what comes next.","lane":"story","date":"2026-09-30","url":"https://angelphommachan.com/blog/first-gen-and-figuring-it-out","words":734},{"slug":"behind-the-strategy-graza","title":"Graza Marketing Strategy: The Bottle Was Only the Hook","excerpt":"Graza marketing strategy, from a chef's objection to 28,000 stores: the squeeze bottle got noticed, but seeding, launch order, and names built it.","lane":"brand","date":"2026-09-29","url":"https://angelphommachan.com/blog/behind-the-strategy-graza","words":1844},{"slug":"duolingo-social-media-strategy","title":"Duolingo Social Media Strategy: The Team Behind the Owl","excerpt":"Duolingo's social media strategy made Duo famous with a tiny team and a one-week clock. Genius or a fragile one-person bet? The evidence and my verdict.","lane":"brand","date":"2026-09-28","url":"https://angelphommachan.com/blog/duolingo-social-media-strategy","words":1874},{"slug":"fishwife-marketing-strategy","title":"Fishwife Marketing Strategy: Collabs Are the Media Plan","excerpt":"Fishwife marketing strategy, explained: the tin won the first look, but a calendar of collabs with Sweetgreen, Chaco, and Whole Foods kept it growing.","lane":"brand","date":"2026-09-18","url":"https://angelphommachan.com/blog/fishwife-marketing-strategy","words":1907}];
+const MARK_SVG = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1204 1276\">\u003cg transform=\"translate(0.000000,1276.000000) scale(0.100000,-0.100000)\" fill=\"currentColor\" stroke=\"none\"> \u003cpath d=\"M5376 12751 c-5 -7 -105 -26 -186 -34 -53 -5 -207 -36 -280 -57 -75 -20 -132 -35 -211 -55 -31 -8 -69 -22 -85 -30 -16 -8 -38 -15 -49 -15 -11 0 -38 -9 -60 -20 -22 -11 -44 -19 -50 -20 -12 0 -103 -35 -165 -63 -25 -12 -65 -30 -90 -40 -25 -11 -54 -25 -65 -30 -11 -6 -28 -14 -37 -19 -26 -12 -56 -27 -75 -37 -10 -5 -25 -12 -33 -16 -8 -3 -33 -17 -55 -30 -22 -14 -53 -31 -70 -40 -16 -8 -68 -39 -115 -69 -302 -194 -626 -482 -768 -683 -20 -28 -58 -80 -83 -115 -48 -68 -139 -224 -139 -240 0 -5 -9 -26 -19 -46 -82 -157 -102 -533 -42 -752 18 -65 31 -112 55 -205 8 -27 20 -66 29 -85 8 -19 24 -62 36 -95 19 -52 42 -105 72 -167 20 -41 27 -55 48 -103 13 -27 27 -57 32 -65 5 -8 17 -31 27 -50 48 -90 111 -202 169 -298 12 -21 25 -44 29 -52 4 -8 32 -53 62 -100 30 -47 67 -105 83 -130 30 -47 66 -102 124 -185 19 -27 44 -66 55 -85 11 -19 36 -57 55 -85 58 -83 94 -138 124 -185 16 -25 48 -76 73 -115 118 -184 113 -175 179 -308 75 -149 82 -168 87 -244 5 -82 -23 -136 -79 -148 -16 -4 -31 -11 -34 -16 -23 -36 -301 28 -363 84 -10 9 -24 17 -31 17 -6 0 -25 9 -41 20 -17 11 -43 29 -60 40 -16 11 -33 20 -38 20 -5 0 -15 6 -21 14 -7 8 -44 36 -84 62 -78 53 -481 370 -613 484 -44 38 -65 54 -110 86 -116 81 -165 114 -171 114 -3 0 -14 6 -22 14 -14 11 -105 63 -168 94 -57 28 -114 53 -163 70 -133 47 -113 42 -275 78 -113 26 -435 27 -550 1 -145 -31 -285 -79 -370 -125 -11 -6 -27 -13 -35 -16 -8 -3 -33 -17 -55 -31 -22 -13 -53 -32 -70 -41 -126 -70 -379 -323 -449 -449 -9 -16 -28 -48 -41 -70 -14 -22 -28 -47 -32 -55 -3 -8 -23 -52 -44 -98 -22 -45 -39 -88 -39 -94 0 -6 -9 -39 -19 -72 -11 -34 -23 -78 -26 -98 -3 -21 -12 -44 -20 -52 -17 -17 -23 -720 -6 -730 9 -6 16 -57 30 -219 6 -60 16 -143 25 -185 8 -43 19 -102 25 -132 23 -127 53 -248 83 -335 5 -16 16 -53 24 -81 8 -29 21 -65 29 -80 8 -16 15 -35 15 -41 0 -7 10 -34 21 -60 20 -44 27 -60 50 -103 4 -8 20 -41 34 -72 15 -31 33 -62 41 -69 8 -6 14 -16 14 -22 0 -28 125 -191 230 -301 99 -103 188 -171 298 -227 23 -12 45 -25 48 -30 3 -5 14 -9 24 -9 11 0 34 -9 52 -20 18 -11 39 -20 46 -20 8 0 28 -7 45 -15 29 -13 97 -30 232 -57 76 -15 427 -5 500 15 33 8 80 20 105 26 83 18 230 66 298 96 57 26 95 43 172 76 41 17 82 38 91 45 8 8 23 14 32 14 9 0 19 5 22 10 3 6 23 19 43 29 83 42 133 70 217 122 17 11 44 26 62 34 17 8 35 20 38 25 4 6 17 15 28 20 12 6 40 21 62 35 22 14 54 32 72 40 17 8 34 19 38 24 3 5 20 17 38 27 17 9 44 23 59 31 15 8 30 19 33 24 4 5 21 16 38 24 18 8 50 26 72 40 22 14 54 32 70 40 17 8 48 26 70 40 22 13 47 27 55 30 17 7 35 16 65 33 39 21 211 90 285 113 63 20 97 23 210 24 135 0 135 0 212 -38 196 -97 349 -298 351 -462 3 -215 -127 -365 -753 -865 -485 -388 -761 -642 -963 -885 -50 -60 -94 -112 -98 -115 -12 -10 -145 -190 -174 -236 -95 -148 -115 -181 -128 -204 -7 -14 -23 -41 -34 -61 -28 -48 -55 -99 -73 -139 -59 -128 -90 -203 -90 -222 0 -7 -7 -26 -15 -41 -8 -15 -19 -56 -25 -90 -7 -34 -16 -69 -21 -79 -17 -32 -41 -260 -41 -398 -1 -155 16 -326 42 -420 9 -36 22 -83 28 -105 29 -116 147 -390 178 -416 8 -6 14 -16 14 -21 0 -17 71 -125 139 -211 81 -104 194 -220 296 -305 44 -37 82 -69 85 -72 6 -7 111 -78 149 -101 28 -17 78 -46 139 -80 20 -11 41 -25 47 -30 5 -5 19 -9 31 -9 12 0 33 -9 47 -20 14 -11 33 -20 44 -20 10 0 32 -9 48 -20 17 -11 39 -20 50 -20 11 0 38 -9 60 -20 22 -11 49 -20 60 -20 11 -1 38 -8 60 -16 40 -14 143 -36 265 -55 36 -5 109 -10 163 -10 54 0 121 -6 150 -14 39 -10 56 -11 72 -2 11 6 92 14 180 18 160 7 282 24 405 59 36 10 83 22 105 25 22 4 45 11 50 15 6 5 29 13 50 19 72 18 206 66 280 102 22 10 46 19 53 19 8 0 25 9 39 20 14 11 32 20 39 20 8 0 37 13 66 29 393 213 564 387 723 736 77 168 108 379 102 690 -3 144 -11 276 -20 330 -8 50 -20 122 -25 160 -13 84 -26 158 -53 285 -41 195 -59 278 -78 375 -11 55 -29 143 -40 195 -71 350 -86 701 -37 835 8 22 15 49 16 60 0 11 9 35 20 53 11 18 20 37 20 42 0 55 238 290 294 290 7 0 25 9 39 20 14 11 31 20 39 20 7 1 31 9 53 20 22 11 52 19 66 20 15 0 55 10 90 21 100 34 452 34 521 2 26 -13 52 -23 58 -23 15 0 109 -66 153 -109 73 -69 166 -235 224 -401 37 -105 54 -155 67 -200 8 -25 19 -61 26 -80 7 -19 20 -57 29 -85 10 -27 25 -72 35 -100 10 -27 21 -64 25 -81 5 -16 15 -41 23 -55 9 -13 19 -37 22 -53 4 -16 23 -62 42 -101 19 -40 34 -77 34 -82 0 -4 9 -19 20 -33 11 -14 20 -30 20 -36 0 -12 80 -156 133 -239 132 -208 352 -441 559 -593 35 -26 65 -49 68 -52 3 -3 30 -21 60 -40 30 -19 57 -37 60 -40 5 -6 97 -62 151 -92 17 -9 38 -22 47 -30 17 -13 28 -20 101 -60 20 -11 40 -24 46 -29 5 -5 16 -9 25 -9 8 0 26 -9 40 -20 14 -11 32 -20 41 -20 9 0 28 -9 42 -20 14 -11 33 -20 44 -20 10 0 32 -9 48 -20 17 -11 37 -20 45 -20 8 0 33 -9 55 -20 22 -11 48 -19 58 -20 10 0 28 -5 40 -12 23 -12 138 -43 222 -59 28 -6 79 -17 115 -25 251 -56 737 -33 872 41 14 8 34 15 45 15 10 0 29 9 43 20 14 11 32 20 40 20 8 0 26 9 40 20 14 11 30 20 37 20 28 0 216 164 285 248 73 89 158 215 158 234 0 6 8 22 19 36 10 15 24 44 30 64 7 21 17 40 22 43 5 4 9 14 9 23 0 9 7 31 16 47 15 29 22 49 66 200 34 118 67 294 89 483 7 57 16 105 21 108 4 3 8 161 8 352 0 328 -1 350 -20 387 -11 22 -20 53 -20 70 0 37 -40 175 -66 225 -9 19 -21 43 -26 53 -8 16 -21 43 -39 77 -70 135 -280 366 -404 446 -33 22 -62 41 -65 44 -12 12 -111 71 -165 98 -16 8 -37 20 -45 27 -8 7 -26 16 -40 20 -14 4 -56 22 -95 40 -124 58 -165 75 -177 75 -6 0 -29 8 -52 19 -48 21 -93 38 -156 57 -25 7 -67 20 -95 29 -68 21 -166 50 -250 74 -38 11 -88 25 -110 31 -22 7 -74 21 -115 31 -41 11 -106 29 -145 39 -38 10 -90 24 -115 31 -92 24 -281 80 -365 109 -172 60 -174 60 -250 95 -38 18 -81 36 -94 40 -12 4 -38 17 -56 29 -18 11 -64 40 -101 63 -133 82 -234 200 -340 398 -72 134 -71 268 2 353 28 33 145 122 160 122 4 0 36 14 73 32 68 33 163 69 241 92 46 14 75 24 165 56 28 10 66 22 85 25 19 4 40 11 45 15 6 4 35 15 65 23 30 9 87 25 125 37 39 12 93 28 120 36 28 8 64 21 82 29 17 8 39 15 50 15 10 1 36 9 58 20 22 11 48 19 58 20 10 0 35 9 57 20 22 11 46 20 54 20 9 0 35 9 58 19 24 10 70 29 103 41 33 12 81 30 108 41 26 10 71 28 100 40 60 24 103 43 207 92 41 19 86 38 100 42 14 4 37 16 52 26 14 11 32 19 40 19 7 0 24 9 38 20 14 11 32 20 40 20 8 0 26 9 40 20 14 11 32 20 40 20 8 0 26 9 40 20 14 11 33 20 42 20 9 0 20 5 23 10 3 6 23 18 43 28 60 30 160 89 172 102 3 3 30 21 60 41 82 54 238 196 311 285 63 76 149 198 149 212 0 4 9 18 20 32 11 14 20 31 20 38 0 7 8 24 17 39 35 53 87 223 108 347 7 49 19 94 24 99 15 15 15 332 0 359 -7 12 -20 71 -30 132 -25 156 -58 279 -100 371 -10 22 -28 67 -40 100 -13 33 -31 72 -41 87 -10 14 -18 32 -18 40 0 8 -4 18 -9 24 -5 5 -24 36 -41 69 -82 153 -240 363 -390 519 -117 121 -388 346 -418 346 -5 0 -17 9 -27 20 -10 11 -24 20 -30 20 -7 0 -24 9 -38 20 -14 11 -30 20 -37 20 -7 0 -23 9 -37 20 -14 11 -33 20 -41 20 -9 0 -23 6 -31 14 -18 16 -44 26 -216 86 -308 106 -724 105 -950 -1 -22 -11 -48 -19 -57 -19 -9 0 -19 -4 -22 -9 -4 -5 -34 -26 -69 -46 -193 -112 -401 -340 -546 -597 -11 -21 -30 -53 -40 -72 -18 -32 -29 -53 -51 -96 -5 -11 -14 -29 -20 -40 -5 -11 -15 -30 -22 -42 -6 -13 -14 -30 -18 -38 -7 -16 -24 -49 -39 -77 -6 -10 -20 -40 -32 -68 -21 -48 -28 -64 -48 -102 -5 -10 -30 -67 -56 -128 -26 -60 -54 -126 -62 -145 -9 -19 -24 -53 -34 -75 -9 -22 -33 -75 -53 -117 -20 -42 -36 -80 -36 -85 0 -7 -34 -81 -61 -135 -5 -10 -13 -27 -19 -38 -5 -11 -14 -29 -20 -40 -5 -11 -14 -28 -19 -37 -5 -10 -19 -43 -31 -73 -12 -30 -31 -71 -41 -91 -11 -20 -19 -43 -19 -51 0 -8 -9 -23 -20 -33 -11 -10 -20 -22 -20 -27 0 -36 -142 -237 -245 -347 -64 -69 -221 -191 -245 -191 -5 0 -24 -8 -42 -19 -88 -50 -221 -47 -300 6 -152 103 -179 415 -67 779 11 33 19 69 19 80 1 10 9 37 20 59 11 22 19 48 20 58 0 9 9 34 20 54 11 21 20 43 20 50 0 7 9 32 19 55 24 54 88 207 160 386 11 28 30 73 40 100 11 26 29 74 41 107 12 33 31 79 41 103 10 23 19 50 19 59 0 9 8 34 19 57 25 56 41 101 56 163 7 28 16 57 21 64 8 14 36 120 63 244 10 44 23 98 29 120 5 22 16 105 22 185 32 367 -55 649 -286 936 -150 186 -379 404 -599 571 -28 21 -96 63 -102 63 -5 0 -19 9 -33 20 -14 11 -32 20 -41 20 -9 0 -28 9 -42 20 -14 11 -33 20 -44 20 -10 0 -31 9 -48 20 -16 11 -39 20 -50 20 -11 0 -33 7 -49 15 -36 19 -128 41 -269 64 -59 9 -113 23 -119 29 -14 14 -743 18 -752 3z\"/> \u003c/g> \u003c/svg>";
+const HEAD_TAGS = "\u003ctitle>Social Command Center\u003c/title>\u003cmeta name=\"claude:viewport-fit-sides\" content=\"cover\">\u003clink rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\u003clink rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\u003clink rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap\">";
+const SKELETON = "\u003c!doctype html>\u003chtml>\u003chead>\u003cmeta charset=utf8>\u003cmeta name=viewport content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\u003cstyle>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}\u003c/style>\u003c/head>\u003cbody>\n";
+const KIT_URL = "https://claude.ai/artifact/2UUYAs7fnbVttXdgGKRuYB";
+const DEMO = window.CC_DEMO || null;
+
+const MC = "Metricool Social Media Management";
+const MC_READ = ["getBrandSettings", "getAnalyticsAvailableMetrics", "getAnalyticsDataByMetrics", "getBestTimeToPostByNetwork", "getScheduledPosts"];
+const MC_WRITE = "createScheduledPost";
+
+const STATUSES = [
+  { id: "idea", name: "Idea" },
+  { id: "drafting", name: "Drafting" },
+  { id: "ready", name: "Ready" },
+  { id: "posted", name: "Posted" },
+];
+/* Character limits are each platform's published caption/post limit. */
+const PLATFORMS = [
+  { id: "linkedin", name: "LinkedIn", short: "LI", limit: 3000 },
+  { id: "instagram", name: "Instagram", short: "IG", limit: 2200 },
+  { id: "tiktok", name: "TikTok", short: "TT", limit: 4000 },
+  { id: "facebook", name: "Facebook", short: "FB", limit: 63206 },
+  { id: "youtube", name: "YouTube", short: "YT", limit: 5000 },
+  { id: "threads", name: "Threads", short: "TH", limit: 500 },
+  { id: "x", name: "X", short: "X", limit: 280 },
+  { id: "bluesky", name: "Bluesky", short: "BS", limit: 300 },
+  { id: "pinterest", name: "Pinterest", short: "PI", limit: 500 },
+];
+const plat = (id) => PLATFORMS.find((p) => p.id === id) || { id, name: id || "Unknown", short: "?", limit: 0 };
+const PILLAR_COLORS = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)", "var(--p6)"];
+const ROUTES = [
+  { id: "planner", name: "Planner" },
+  { id: "ideas", name: "Ideas" },
+  { id: "repurposer", name: "Repurposer" },
+  { id: "analyst", name: "Analyst" },
+  { id: "setup", name: "Setup" },
+];
+const BANNED_DEFAULT = ["elevate", "unlock", "leverage", "seamless", "game-changer", "delve"];
+
+/* ---------- tiny DOM helper: strings always become text nodes ---------- */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v;
+    else if (k === "checked") el.checked = !!v;
+    else if (k === "selected") el.selected = !!v;
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const kid of kids.flat(Infinity)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const clone = (o) => JSON.parse(JSON.stringify(o ?? null));
+function isoOf(d) { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); }
+const todayISO = () => isoOf(new Date());
+function addDays(iso, n) { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoOf(d); }
+function fmtDate(iso, opts) {
+  if (!iso) return "";
+  const d = new Date(String(iso).length === 10 ? iso + "T12:00:00" : iso);
+  if (isNaN(d)) return String(iso);
+  return d.toLocaleDateString("en-US", opts || { month: "short", day: "numeric" });
+}
+const fmtNum = (v) => v == null ? "___" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
+function toast(msg) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const t = h("div", { class: "toast", role: "status" }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), 3000);
+}
+async function copyText(text, btn) {
+  try { await navigator.clipboard.writeText(text); toast("Copied"); }
+  catch (e) {
+    const ta = h("textarea", { "aria-label": "Text to copy", rows: "4" }); ta.value = text;
+    btn.after(ta); ta.select(); toast("Press Cmd+C or Ctrl+C to copy");
+  }
+}
+function markEl() { const s = h("span", { class: "mark", "aria-hidden": "true" }); s.innerHTML = MARK_SVG; return s; }
+const spin = () => h("span", { class: "spin", "aria-hidden": "true" });
+
+/* ---------- state ---------- */
+let SNAP = null;
+try { SNAP = JSON.parse(document.getElementById("cc-snapshot")?.textContent || "null"); } catch (e) { SNAP = null; }
+
+const S = {
+  mode: "loading",            // loading | owner | tour
+  db: null, user: null, sample: null, artifact: null,
+  base: "", settings: null, allItems: [], loaded: false, slow: false,
+  route: "planner", editing: null, suggestions: [],
+  rp: { source: "", paste: "", want: {}, carousel: true, busy: false, result: null, error: "" },
+  ideaBusy: false, ideaError: "",
+  mc: { busy: false, step: "", error: "" },
+  send: null,                 // {item, busy, input, preview, error}
+  publishing: false, confirmTour: false,
+  setupDraft: null,
+};
+const canEdit = () => S.mode === "owner";
+function brand() {
+  if (S.mode !== "owner") return SNAP?.brand || null;
+  const b = S.settings?.brands || [];
+  return b.find((x) => x.id === S.settings.activeBrand) || b[0] || null;
+}
+function items() {
+  if (S.mode !== "owner") return SNAP?.items || [];
+  const b = brand(); return b ? S.allItems.filter((i) => (i.brand || b.id) === b.id) : [];
+}
+const pillars = () => brand()?.pillars || [];
+const pillarById = (id) => pillars().find((p) => p.id === id);
+function pillarColor(id) { const i = pillars().findIndex((p) => p.id === id); return i < 0 ? "var(--line-strong)" : PILLAR_COLORS[i % PILLAR_COLORS.length]; }
+const brandPlatforms = () => (brand()?.platforms?.length ? brand().platforms : ["linkedin", "instagram"]);
+
+/* ---------- routing ---------- */
+function readRoute() { const r = (location.hash || "").slice(1); S.route = ROUTES.some((x) => x.id === r) ? r : "planner"; }
+window.addEventListener("hashchange", () => { readRoute(); render(); });
+
+/* ---------- boot ---------- */
+readRoute(); render(); boot();
+
+async function boot() {
+  if (DEMO) {
+    S.demo = DEMO; S.mode = "owner"; S.base = "demo"; S.db = localDb(DEMO.storageKey || "cc-demo");
+    const st = await S.db.doc("demo/settings").get();
+    if (!st.exists || st.data().seededOn !== todayISO()) { S.db.wipe(); await seedDemo(); }
+    subscribe(); render(); return;
+  }
+  const c = window.claude;
+  if (!c || !c.use) { S.mode = "tour"; render(); return; }
+  const [user, db, sample] = await Promise.all([c.use("user"), c.use("db"), c.use("sample")]);
+  S.user = user; S.db = db; S.sample = sample;
+  let owner = false;
+  try { owner = user ? await user.isOwner() : false; } catch (e) { owner = false; }
+  const id = owner ? await user.id().catch(() => null) : null;
+  if (owner && db && id) {
+    S.mode = "owner"; S.base = "data/users/" + id;
+    subscribe();
+    c.use("artifact").then((a) => { S.artifact = a; render(); });
+  } else S.mode = "tour";
+  render();
+}
+
+/* Demo storage: same calls as the real store, kept in this browser only. */
+function localDb(key) {
+  let mem = {};
+  try { mem = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { mem = {}; }
+  const subs = new Set();
+  const persist = () => { try { localStorage.setItem(key, JSON.stringify(mem)); } catch (e) {} subs.forEach((f) => f()); };
+  const snap = (path) => ({ id: path.split("/").pop(), exists: path in mem, data: () => mem[path], metadata: { fromCache: false, hasPendingWrites: false } });
+  const docRef = (path) => ({
+    id: path.split("/").pop(), path,
+    get: async () => snap(path),
+    set: async (d) => { mem[path] = clone(d); persist(); },
+    update: async (d) => { mem[path] = Object.assign({}, mem[path], clone(d)); persist(); },
+    delete: async () => { delete mem[path]; persist(); },
+    onSnapshot: (next) => { const f = () => next(snap(path)); subs.add(f); setTimeout(f, 0); return () => subs.delete(f); },
+    collection: (c) => colRef(path + "/" + c),
+  });
+  const colRef = (path) => ({
+    path, doc: (id) => docRef(path + "/" + (id || uid())),
+    onSnapshot: (next) => {
+      const depth = path.split("/").length + 1;
+      const f = () => { const docs = Object.keys(mem).filter((k) => k.startsWith(path + "/") && k.split("/").length === depth).map(snap); next({ docs, size: docs.length, empty: !docs.length, metadata: { fromCache: false } }); };
+      subs.add(f); setTimeout(f, 0); return () => subs.delete(f);
+    },
+  });
+  return { doc: docRef, collection: colRef, wipe: () => { mem = {}; persist(); } };
+}
+async function seedDemo() {
+  const seed = DEMO.seed();
+  await S.db.doc("demo/settings").set(Object.assign(seed.settings, { seededOn: todayISO() }));
+  for (const it of seed.items) await S.db.doc("demo/plan").collection("items").doc(it.id).set(it);
+}
+async function resetDemo() {
+  S.db.wipe(); S.editing = null; S.send = null; S.suggestions = []; S.rp.result = null; S.setupDraft = null;
+  await seedDemo(); toast("Demo reset");
+}
+
+function subscribe() {
+  const timer = setTimeout(() => { if (!S.loaded) { S.slow = true; render(); } }, 10000);
+  S.db.doc(S.base + "/settings").onSnapshot((snap) => {
+    S.settings = snap.exists ? clone(snap.data()) : null;
+    if (!snap.metadata.fromCache) { S.loaded = true; S.slow = false; clearTimeout(timer); }
+    render();
+  }, () => { S.loaded = true; clearTimeout(timer); render(); });
+  S.db.doc(S.base + "/plan").collection("items").onSnapshot((snap) => {
+    S.allItems = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
+    render();
+  }, () => render());
+}
+
+/* ---------- writes ---------- */
+async function saveItem(item, quiet) {
+  const b = brand();
+  const clean = {
+    brand: item.brand || b?.id || "",
+    title: (item.title || "").trim() || "Untitled post",
+    status: item.status || "idea",
+    platform: item.platform || brandPlatforms()[0],
+    pillar: item.pillar || "", date: item.date || "", time: item.time || "",
+    draft: item.draft || "", source: item.source || "",
+    sentToMetricool: item.sentToMetricool || "",
+    createdAt: item.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+  try {
+    await S.db.doc(S.base + "/plan").collection("items").doc(item.id || uid()).set(clean);
+    if (!quiet) toast("Saved"); return true;
+  } catch (e) { toast(e.code === "quota_exceeded" ? "Storage is full. Delete a few old posts." : "Couldn't save. Try again."); return false; }
+}
+async function deleteItem(id) {
+  try { await S.db.doc(S.base + "/plan").collection("items").doc(id).delete(); toast("Deleted"); }
+  catch (e) { toast("Couldn't delete. Try again."); }
+}
+async function saveSettings(next) {
+  try { await S.db.doc(S.base + "/settings").set(next); return true; }
+  catch (e) { toast(e.code === "invalid_argument" ? "That's too much to save in one place. Trim the samples." : "Couldn't save. Try again."); return false; }
+}
+async function patchBrand(patch) {
+  const next = clone(S.settings); const i = next.brands.findIndex((b) => b.id === brand().id);
+  next.brands[i] = Object.assign(next.brands[i], patch);
+  return saveSettings(next);
+}
+
+/* ---------- render ---------- */
+function render() {
+  const app = document.getElementById("app");
+  const focusId = document.activeElement?.id;
+  const y = window.scrollY;
+  app.replaceChildren(...[
+    h("div", { class: "shell" },
+      sidebar(),
+      h("div", { class: "main" }, mobileTop(), h("main", { class: "page" }, banner(), station()))),
+    S.editing ? editor() : null,
+    S.send ? sendSheet() : null,
+  ].filter(Boolean));
+  if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
+  window.scrollTo(0, y);
+}
+
+function statusEl() {
+  if (S.demo) return h("span", { class: "status" }, h("span", { class: "dot off" }), "Demo with example data");
+  if (S.mode === "owner") return h("span", { class: "status" }, h("span", { class: "dot" }), "Live");
+  if (S.mode === "tour") return h("span", { class: "status" }, "Read-only copy" + (SNAP?.asOf ? ", saved " + fmtDate(SNAP.asOf, { month: "short", day: "numeric", year: "numeric" }) : ""));
+  return h("span", { class: "status" }, spin(), "Loading");
+}
+function navItems() {
+  if (S.mode === "loading" || !brand()) return [];
+  const it = items();
+  const counts = { planner: it.filter((i) => i.status !== "idea" && i.status !== "posted").length, ideas: it.filter((i) => i.status === "idea").length };
+  const att = attention().length;
+  return ROUTES.filter((r) => r.id !== "setup" || canEdit()).map((r) => h("a", { href: "#" + r.id, "aria-current": S.route === r.id ? "page" : null },
+    h("span", null, r.name),
+    r.id === "planner" && att ? h("small", { class: "num badge-warn", title: att + " things need attention" }, att) : counts[r.id] ? h("small", { class: "num" }, counts[r.id]) : null));
+}
+function brandSwitch(id) {
+  const brands = canEdit() ? S.settings?.brands || [] : [];
+  if (brands.length < 2) return null;
+  return h("label", null, h("span", { class: "sr" }, "Brand"),
+    h("select", { id, onchange: (e) => saveSettings(Object.assign(clone(S.settings), { activeBrand: e.target.value })) },
+      brands.map((x) => h("option", { value: x.id, selected: x.id === brand()?.id }, x.name))));
+}
+function sidebar() {
+  const b = brand();
+  const foot = [];
+  if (S.mode === "owner" && !S.demo && S.artifact && b) {
+    foot.push(S.confirmTour
+      ? h("div", { style: "display:grid;gap:6px" },
+          h("span", null, "Anyone with the link will see pillars, goals, numbers, and post titles. Draft text shows only for Ready and Posted posts."),
+          h("button", { class: "btn btn-sm", onclick: publishTour, disabled: S.publishing }, S.publishing ? "Publishing…" : "Publish read-only copy"),
+          h("button", { class: "btn btn-sm btn-ghost", onclick: () => { S.confirmTour = false; render(); } }, "Cancel"))
+      : h("button", { class: "btn btn-sm btn-ghost", onclick: () => { S.confirmTour = true; render(); } }, "Update read-only copy"));
+  }
+  if (S.demo) foot.push(h("button", { class: "btn btn-sm btn-ghost", onclick: resetDemo }, "Reset demo"));
+  if (S.mode === "tour" && KIT_URL) foot.push(h("a", { class: "btn btn-sm", href: KIT_URL, target: "_blank", rel: "noopener" }, "Build your own"));
+  foot.push(h("span", null, "Made by Angel Phommachan"));
+  return h("aside", { class: "side", "aria-label": "Workspace" },
+    h("div", { class: "ws" }, h("span", { class: "ws-icon", "aria-hidden": "true" }, (b?.name || "C").trim().charAt(0).toUpperCase()),
+      h("div", { style: "min-width:0" }, h("div", { class: "ws-name" }, b?.name || "Command center"), statusEl())),
+    brandSwitch("brand-switch"),
+    h("nav", { class: "nav", "aria-label": "Pages" }, navItems()),
+    h("div", { class: "side-foot" }, foot));
+}
+function mobileTop() {
+  const b = brand();
+  return h("div", { class: "mobile-top" },
+    h("div", { class: "bar" }, h("div", { style: "min-width:0" }, h("div", { class: "ws-name" }, b?.name || "Command center"), statusEl()), brandSwitch("brand-switch-m")),
+    h("nav", { class: "tabs", "aria-label": "Pages" }, navItems()));
+}
+function banner() {
+  if (S.demo) return h("div", { class: "banner", role: "note" },
+    h("span", null, S.demo.bannerText || "This is a demo with example data for a sample brand. Change anything. It stays in your browser."),
+    h("button", { type: "button", onclick: resetDemo }, "Reset"));
+  if (S.mode === "tour") return h("div", { class: "banner", role: "note" },
+    h("span", null, "A read-only copy of the command center I use for my own posts."),
+    KIT_URL ? h("a", { href: KIT_URL, target: "_blank", rel: "noopener" }, "Build your own") : null);
+  return null;
+}
+
+function station() {
+  if (S.mode === "loading" && !SNAP) return h("p", { class: "muted" }, spin(), " Opening the command center…");
+  if (S.mode === "owner" && !S.loaded) return h("p", { class: "muted" }, S.slow ? "Your saved data hasn't loaded yet. This page keeps trying; check your connection." : "Loading your plan…");
+  if (S.mode === "owner" && !brand()) return firstRun();
+  if (S.mode !== "owner" && !SNAP) return h("div", { class: "panel" }, h("h2", null, "Nothing to show yet"), h("p", null, "A read-only copy of this command center hasn't been published yet."));
+  if (S.route === "setup" && !canEdit()) return planner();
+  return ({ planner, ideas, repurposer, analyst, setup })[S.route]();
+}
+
+function stationHead(title, blurb, actions) {
+  return h("div", { class: "page-head" }, h("div", null, h("h1", null, title), blurb ? h("p", null, blurb) : null), actions ? h("div", { class: "row" }, actions) : null);
+}
+
+/* ---------- first run ---------- */
+function firstRun() {
+  const d = { name: "", platforms: ["instagram"] };
+  return h("form", { class: "panel narrow", onsubmit: async (e) => {
+    e.preventDefault(); if (!d.name.trim()) { toast("Add a brand name"); return; }
+    const b = newBrand(d.name.trim(), d.platforms);
+    await saveSettings({ activeBrand: b.id, brands: [b] });
+    location.hash = "#setup";
+  } },
+    h("h2", null, "Set up your command center"),
+    h("p", null, "Start with the brand you post for and where it posts. You can add pillars, your voice, goals, and more brands next."),
+    h("div", { class: "field" }, h("label", { for: "fr-name" }, "Brand or account name"), h("input", { id: "fr-name", type: "text", placeholder: "Your name or business", oninput: (e) => { d.name = e.target.value; } })),
+    platformPicker(d.platforms, "fr"),
+    h("button", { class: "btn", type: "submit" }, "Create"));
+}
+function newBrand(name, platforms) {
+  return { id: "b" + uid(), name, platforms: platforms.slice(), language: "English", postsPerWeek: 3,
+    pillars: [{ id: "p" + uid(), name: "Teach", desc: "Something your audience can use today." }],
+    voice: ["No em dashes.", "Plain words, short sentences.", "Never invent numbers or facts."], samples: "", goals: [] };
+}
+function platformPicker(list, prefix) {
+  return h("fieldset", null, h("legend", null, "Platforms"),
+    h("div", { class: "checks" }, PLATFORMS.map((p) => h("label", { class: "check" },
+      h("input", { type: "checkbox", id: prefix + "-pl-" + p.id, checked: list.includes(p.id), onchange: (e) => {
+        const i = list.indexOf(p.id); if (e.target.checked && i < 0) list.push(p.id); if (!e.target.checked && i >= 0) list.splice(i, 1);
+      } }), p.name))));
+}
+
+/* ---------- needs attention ---------- */
+function attention() {
+  const out = []; const it = items(); const t = todayISO(); const b = brand();
+  const per = Number(b?.postsPerWeek) || 0;
+  // weeks: this week and next, Monday start
+  const mon = addDays(t, -((new Date(t + "T12:00:00").getDay() + 6) % 7));
+  [0, 7].forEach((off, wi) => {
+    const s = addDays(mon, off), e = addDays(mon, off + 6);
+    const n = it.filter((i) => i.status !== "idea" && i.date >= s && i.date <= e).length;
+    if (per && n < per) {
+      const empty = []; for (let k = 0; k < 7; k++) { const d = addDays(s, k); if (d >= t && !it.some((i) => i.date === d && i.status !== "idea")) empty.push(d); }
+      out.push({ kind: "gap", text: (wi ? "Next week" : "This week") + " has " + n + " of " + per + " posts planned.", detail: empty.length ? "Open days: " + empty.map((d) => fmtDate(d, { weekday: "short" })).join(", ") : "" });
+    }
+  });
+  it.filter((i) => i.date && i.date < t && i.status !== "posted" && i.status !== "idea").forEach((i) => out.push({ kind: "overdue", text: "“" + i.title + "” was due " + fmtDate(i.date) + ". Mark it posted or move it.", item: i }));
+  it.filter((i) => i.status === "ready" && !i.date).forEach((i) => out.push({ kind: "nodate", text: "“" + i.title + "” is ready but has no date.", item: i }));
+  const week = Date.now() - 7 * 864e5;
+  it.filter((i) => i.status === "drafting" && i.updatedAt && Date.parse(i.updatedAt) < week).forEach((i) => out.push({ kind: "stale", text: "“" + i.title + "” hasn't been touched in over a week.", item: i }));
+  it.filter((i) => (i.status === "ready") && voiceIssues(i.draft).length).forEach((i) => out.push({ kind: "voice", text: "“" + i.title + "” fails the voice check.", item: i }));
+  return out;
+}
+
+/* ---------- Planner ---------- */
+function planner() {
+  const all = items(); const t = todayISO();
+  const by = (s) => all.filter((i) => i.status === s);
+  const att = attention();
+
+  // consistency: posted per week over the last 4 full weeks
+  const mon = addDays(t, -((new Date(t + "T12:00:00").getDay() + 6) % 7));
+  const per = Number(brand()?.postsPerWeek) || 0;
+  const last4 = [4, 3, 2, 1].map((w) => { const s = addDays(mon, -7 * w), e = addDays(s, 6); return all.filter((i) => i.status === "posted" && i.date >= s && i.date <= e).length; });
+  const hit = per ? last4.filter((n) => n >= per).length : null;
+
+  const summary = h("div", { class: "summary" },
+    STATUSES.map((s) => h("div", null, h("div", { class: "label" }, s.name), h("div", { class: "big num" }, by(s.id).length))),
+    h("div", null, h("div", { class: "label" }, "On target"), h("div", { class: "big num" }, hit == null ? "___" : hit + "/4"), h("div", { class: "note" }, per ? "weeks with " + per + "+ posts" : "set a weekly target")));
+
+  const attention_ = att.length ? h("section", { class: "attn", "aria-label": "Needs attention" },
+    h("div", { class: "attn-h" }, "Needs attention · " + att.length),
+    h("ul", { class: "attn-list" }, att.map((a) => h("li", { class: "attn-" + a.kind },
+      h("span", null, a.text, a.detail ? h("span", { class: "note" }, " " + a.detail) : null),
+      a.item && canEdit() ? h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(a.item) }, "Open") : null)))) :
+    h("p", { class: "ok-line" }, "Nothing needs attention this week.");
+
+  const days = []; for (let i = 0; i < 14; i++) days.push(addDays(mon, i));
+  const weeks = h("section", { class: "weeks", "aria-label": "Two-week calendar" }, h("div", { class: "days" },
+    days.map((d) => {
+      const posts = all.filter((i) => i.date === d && i.status !== "idea");
+      return h("div", { class: "day" + (d === t ? " today" : "") + (d < t ? " past" : "") },
+        h("div", { class: "day-h" }, h("span", null, fmtDate(d, { weekday: "short" })), h("span", { class: "num" }, fmtDate(d, { month: "numeric", day: "numeric" }))),
+        posts.map((p) => h("button", { class: "chip-post", onclick: () => openEditor(p), disabled: !canEdit() && !p.draft },
+          h("span", { class: "pdot", style: "background:" + pillarColor(p.pillar) }),
+          h("span", null, plat(p.platform).short + " · " + p.title, p.status === "posted" ? " ✓" : ""))));
+    })));
+
+  const board = h("section", { class: "board", "aria-label": "Pipeline" },
+    STATUSES.map((s) => {
+      const list = by(s.id).sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+      const shown = s.id === "idea" ? list.slice(0, 5) : s.id === "posted" ? list.slice(-8).reverse() : list;
+      return h("div", { class: "col" },
+        h("div", { class: "col-h" }, h("span", { class: "tag st-" + s.id }, s.name), h("span", { class: "num" }, list.length)),
+        shown.length ? shown.map(card) : h("p", { class: "empty-col" }, s.id === "idea" ? "Add ideas in the Ideas tab." : "None yet."),
+        list.length > shown.length ? h("a", { href: s.id === "idea" ? "#ideas" : "#planner", class: "more" }, (list.length - shown.length) + " more") : null);
+    }));
+
+  return [
+    stationHead("Planner", "",
+      canEdit() ? h("button", { class: "btn", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post") : null),
+    summary, attention_, weeks, board,
+  ];
+}
+
+function card(p) {
+  const pil = pillarById(p.pillar);
+  return h("button", { class: "card", onclick: () => openEditor(p), disabled: !canEdit() && !p.draft },
+    h("span", { class: "t" }, p.title),
+    h("span", { class: "meta" },
+      h("span", { class: "tag" }, plat(p.platform).name),
+      pil ? h("span", { class: "row", style: "gap:4px" }, h("span", { class: "pdot", style: "margin:0;background:" + pillarColor(p.pillar) }), pil.name) : null,
+      p.date ? h("span", { class: "num" }, fmtDate(p.date)) : null,
+      p.sentToMetricool ? h("span", { class: "tag tag-ice" }, "In Metricool") : null));
+}
+
+function openEditor(p) { S.editing = clone(p); render(); setTimeout(() => document.getElementById("ed-title")?.focus(), 0); }
+function closeEditor() { S.editing = null; render(); }
+
+function editor() {
+  const e = S.editing; const ro = !canEdit();
+  const set = (k) => (ev) => { e[k] = ev.target.value; };
+  let confirmDel = false;
+  const vc = h("div", { class: "vcheck" }, voiceCheck(e.draft || ""));
+  const count = h("span", { class: "count num" });
+  const updCount = () => { const n = [...(e.draft || "")].length, lim = plat(e.platform).limit; count.textContent = n.toLocaleString() + (lim ? " / " + lim.toLocaleString() : "") + " characters"; count.classList.toggle("over", !!lim && n > lim); };
+  updCount();
+  const body = ro ? [
+    h("h3", null, e.title),
+    h("div", { class: "meta" }, h("span", { class: "tag" }, plat(e.platform).name), h("span", { class: "tag st-" + e.status }, (STATUSES.find((s) => s.id === e.status) || {}).name), e.date ? fmtDate(e.date) : null),
+    e.draft ? h("div", { class: "panel" }, h("div", { class: "copy-text" }, e.draft)) : h("p", { class: "muted" }, "The draft isn't shared in this copy."),
+  ] : [
+    h("div", { class: "field" }, h("label", { for: "ed-title" }, "Title"), h("input", { id: "ed-title", type: "text", value: e.title || "", oninput: set("title") })),
+    h("div", { class: "fields-3" },
+      h("div", { class: "field" }, h("label", { for: "ed-status" }, "Status"), h("select", { id: "ed-status", onchange: set("status") }, STATUSES.map((s) => h("option", { value: s.id, selected: e.status === s.id }, s.name)))),
+      h("div", { class: "field" }, h("label", { for: "ed-plat" }, "Platform"), h("select", { id: "ed-plat", onchange: (ev) => { e.platform = ev.target.value; updCount(); } }, brandPlatforms().map((id) => h("option", { value: id, selected: e.platform === id }, plat(id).name)))),
+      h("div", { class: "field" }, h("label", { for: "ed-pillar" }, "Pillar"), h("select", { id: "ed-pillar", onchange: set("pillar") }, h("option", { value: "" }, "None"), pillars().map((p) => h("option", { value: p.id, selected: e.pillar === p.id }, p.name))))),
+    h("div", { class: "fields-3" },
+      h("div", { class: "field" }, h("label", { for: "ed-date" }, "Post date"), h("input", { id: "ed-date", type: "date", value: e.date || "", onchange: set("date") })),
+      h("div", { class: "field" }, h("label", { for: "ed-time" }, "Time"), h("input", { id: "ed-time", type: "time", value: e.time || "", onchange: set("time") }))),
+    h("div", { class: "field" }, h("div", { class: "panel-h" }, h("label", { for: "ed-draft" }, "Draft"), count),
+      h("textarea", { id: "ed-draft", rows: "11", value: e.draft || "", oninput: (ev) => { e.draft = ev.target.value; vc.replaceChildren(...voiceCheck(e.draft)); updCount(); } })),
+    vc,
+    e.source ? h("p", { class: "note" }, "From: ", (BLOG.find((b) => b.slug === e.source) || {}).title || e.source) : null,
+    e.sentToMetricool ? h("p", { class: "note" }, "Sent to Metricool for review " + fmtDate(e.sentToMetricool.slice(0, 10)) + ".") : null,
+    h("div", { class: "row" },
+      h("button", { class: "btn", onclick: async () => { if (await saveItem(e)) closeEditor(); } }, "Save"),
+      e.draft ? h("button", { class: "btn btn-ghost", onclick: (ev) => copyText(e.draft, ev.currentTarget) }, "Copy") : null,
+      e.draft && e.date && !e.sentToMetricool ? h("button", { class: "btn btn-ghost", onclick: async () => { if (await saveItem(e, true)) { const it = clone(e); S.editing = null; startSend(it); } } }, "Send to Metricool for review") : null,
+      e.id ? h("button", { class: "btn btn-sm btn-danger", onclick: async (ev) => {
+        if (!confirmDel) { confirmDel = true; ev.target.textContent = "Click again to delete"; return; }
+        await deleteItem(e.id); closeEditor();
+      } }, "Delete") : null),
+  ];
+  return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget) closeEditor(); }, onkeydown: (ev) => { if (ev.key === "Escape") closeEditor(); } },
+    h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ed-h" },
+      h("div", { class: "sheet-h" }, h("h2", { id: "ed-h" }, ro ? "Post" : e.id ? "Edit post" : "New post"), h("button", { class: "btn btn-sm btn-ghost", onclick: closeEditor }, "Close")),
+      body));
+}
+
+/* ---------- voice check ---------- */
+function bannedWords() {
+  const extra = (brand()?.voice || []).join(" ").match(/never use:?\s*([^.]+)/i);
+  const list = BANNED_DEFAULT.slice();
+  if (extra) extra[1].split(/,|\bor\b/).map((w) => w.replace(/["“”']/g, "").trim().toLowerCase()).filter((w) => w && w.length < 30).forEach((w) => { if (!list.includes(w)) list.push(w); });
+  return list;
+}
+function voiceIssues(text) {
+  if (!text) return [];
+  const t = text.toLowerCase(); const out = [];
+  if (/[—–]/.test(text)) out.push("dashes");
+  for (const w of bannedWords()) { const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[-\s]+/g, "[-\\s]") + "\\b"); if (re.test(t)) out.push("“" + w + "”"); }
+  return out;
+}
+function voiceCheck(text) {
+  if (!text) return [];
+  const iss = voiceIssues(text);
+  return iss.length ? [h("span", { class: "flag" }, "Voice check:"), h("span", null, "remove " + iss.join(", "))] : [h("span", { class: "ok" }, "Voice check passed"), h("span", { class: "muted" }, "no dashes or banned words")];
+}
+
+/* ---------- Ideas ---------- */
+function ideas() {
+  const list = items().filter((i) => i.status === "idea");
+  const pills = pillars();
+  const pillarCards = h("section", { class: "pillars", "aria-label": "Content pillars" },
+    pills.map((p, i) => h("div", { class: "pillar" },
+      h("div", { class: "pillar-h" }, h("span", { class: "pdot", style: "margin:0;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }), h("h3", null, p.name)),
+      h("p", { class: "muted", style: "font-size:14px" }, p.desc),
+      h("p", { class: "note num" }, items().filter((x) => x.pillar === p.id).length + " posts and ideas"))));
+
+  const draft = { title: "", pillar: pills[0]?.id || "", platform: brandPlatforms()[0] };
+  const add = canEdit() ? h("form", { class: "panel", onsubmit: async (ev) => {
+      ev.preventDefault(); if (!draft.title.trim()) return;
+      if (await saveItem(Object.assign({ status: "idea" }, draft), true)) { toast("Idea added"); ev.target.reset(); draft.title = ""; }
+    } },
+      h("h2", null, "Add an idea"),
+      h("div", { class: "field" }, h("label", { for: "idea-title" }, "Idea"), h("input", { id: "idea-title", type: "text", placeholder: "What's the post about?", oninput: (e) => { draft.title = e.target.value; } })),
+      h("div", { class: "fields-3" },
+        h("div", { class: "field" }, h("label", { for: "idea-pillar" }, "Pillar"), h("select", { id: "idea-pillar", onchange: (e) => { draft.pillar = e.target.value; } }, pills.map((p) => h("option", { value: p.id }, p.name)))),
+        h("div", { class: "field" }, h("label", { for: "idea-plat" }, "Platform"), h("select", { id: "idea-plat", onchange: (e) => { draft.platform = e.target.value; } }, brandPlatforms().map((id) => h("option", { value: id }, plat(id).name)))),
+        h("div", { class: "field end" }, h("button", { class: "btn", type: "submit" }, "Add idea")))) : null;
+
+  const suggest = canEdit() && (S.sample || S.demo) ? h("div", { class: "panel suggest" },
+    h("div", { class: "panel-h" }, h("h2", null, "Ask for ideas"),
+      h("button", { class: "btn btn-sm btn-ghost", onclick: suggestIdeas, disabled: S.ideaBusy }, S.ideaBusy ? [spin(), " Thinking"] : "Suggest 5 ideas")),
+    h("p", { class: "note" }, "Claude reads your pillars and everything already planned, then suggests what's missing."),
+    S.ideaError ? h("p", { class: "flag" }, S.ideaError) : null,
+    S.suggestions.map((s, i) => h("div", { class: "idea" },
+      h("span", { class: "pdot", style: "background:" + pillarColor(s.pillar) }),
+      h("div", { class: "body" }, h("span", { class: "t" }, s.title), h("span", { class: "meta" }, h("span", { class: "tag tag-ice" }, S.demo ? "Example suggestion" : "Suggested"), h("span", { class: "tag" }, plat(s.platform).name), pillarById(s.pillar)?.name), s.why ? h("span", { class: "note" }, s.why) : null),
+      h("button", { class: "btn btn-sm", onclick: async () => { await saveItem({ title: s.title, pillar: s.pillar, platform: s.platform, status: "idea" }, true); S.suggestions.splice(i, 1); toast("Kept"); render(); } }, "Keep")))) : null;
+
+  const grouped = h("section", { class: "panel", "aria-label": "Idea bank" },
+    h("h2", null, "Idea bank"),
+    list.length ? pills.concat([{ id: "", name: "No pillar" }]).map((p) => {
+      const mine = list.filter((x) => (x.pillar || "") === p.id);
+      if (!mine.length) return null;
+      return h("div", null, h("div", { class: "label group-label" }, p.name + " · " + mine.length),
+        mine.map((x) => h("div", { class: "idea" },
+          h("span", { class: "pdot", style: "background:" + pillarColor(x.pillar) }),
+          h("div", { class: "body" }, h("span", { class: "t" }, x.title), h("span", { class: "meta" }, h("span", { class: "tag" }, plat(x.platform).name), x.source ? "From a blog post" : null)),
+          canEdit() ? h("span", { class: "row" },
+            h("button", { class: "btn btn-sm", onclick: () => saveItem(Object.assign({}, x, { status: "drafting" })) }, "Start drafting"),
+            h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(x) }, "Edit")) : null)));
+    }) : h("p", { class: "muted" }, canEdit() ? "No ideas yet. Add one above or ask for suggestions." : "No ideas in this copy."));
+
+  return [stationHead("Ideas", ""), pillarCards, add, suggest, grouped];
+}
+
+async function suggestIdeas() {
+  S.ideaBusy = true; S.ideaError = ""; render();
+  if (S.demo) {
+    await new Promise((r) => setTimeout(r, 700));
+    const have = new Set(items().map((i) => i.title));
+    S.suggestions = (DEMO.suggestions(brand().id) || []).filter((x) => !have.has(x.title));
+    S.ideaBusy = false; render(); return;
+  }
+  const b = brand(); const A = b.analytics;
+  const top = (A?.posts || []).filter((p) => p.engagements != null).sort((x, y) => y.engagements - x.engagements).slice(0, 5);
+  const prompt = [
+    `You help plan social posts for "${b.name}" on ${brandPlatforms().map((p) => plat(p).name).join(", ")}. Write in ${b.language || "English"}.`,
+    "Content pillars (id: name, what it covers):", pillars().map((p) => `- ${p.id}: ${p.name}, ${p.desc}`).join("\n"),
+    !S.demo && b.id === S.settings.brands[0].id && BLOG.length ? "Blog posts they can draw from:\n" + BLOG.map((x) => `- ${x.title}`).join("\n") : "",
+    "Already planned or posted (do not repeat these):", items().map((i) => "- " + i.title).join("\n") || "(nothing yet)",
+    top.length ? "Their best recent posts by engagements (from Metricool):\n" + top.map((p) => `- ${p.title} (${p.engagements} engagements)`).join("\n") : "There is no performance history yet, so don't assume what works.",
+    "Suggest 5 new post ideas that fill gaps across the pillars. Each must be something they can make from their own sources or experience. Do not invent facts, numbers, clients, or events.",
+    "Writing rules for the titles:", (b.voice || []).map((v) => "- " + v).join("\n"),
+    `Reply with only a JSON array like [{"title":"...","pillar":"${pillars()[0]?.id || ""}","platform":"${brandPlatforms()[0]}","why":"one short sentence on the gap it fills"}]. platform is one of: ${brandPlatforms().join(", ")}.`,
+  ].filter(Boolean).join("\n\n");
+  try {
+    const out = await S.sample.json(prompt, { modelTier: "default" });
+    S.suggestions = (Array.isArray(out) ? out : []).filter((x) => x && typeof x.title === "string").slice(0, 5)
+      .map((x) => ({ title: String(x.title).replace(/\s*[—–]\s*/g, ", "), pillar: pillarById(String(x.pillar)) ? String(x.pillar) : "", platform: brandPlatforms().includes(x.platform) ? x.platform : brandPlatforms()[0], why: typeof x.why === "string" ? x.why : "" }));
+  } catch (e) { S.ideaError = sampleError(e); }
+  S.ideaBusy = false; render();
+}
+function sampleError(e) {
+  if (e && e.code === "not_granted") return "Claude access is off for this page. Turn it on in the page's permissions to use this.";
+  if (e && e.code === "rate_limited") return "Too many requests right now. Wait a minute and try again.";
+  if (e && e.code === "invalid_json") return "Claude's answer came back in the wrong shape. Try again.";
+  if (e && e.code === "prompt_too_large") return "That text is too long. Paste a shorter piece.";
+  return "That didn't work. Try again.";
+}
+
+/* ---------- Repurposer ---------- */
+function repurposer() {
+  const R = S.rp; const b = brand(); const owner = canEdit();
+  const plats = brandPlatforms();
+  plats.forEach((p) => { if (!(p in R.want)) R.want[p] = true; });
+  const live = !!S.sample;
+  const useBlog = owner && !S.demo && b.id === S.settings.brands[0].id && BLOG.length;
+  const form = h("form", { class: "panel", onsubmit: (ev) => { ev.preventDefault(); runRepurpose(); } },
+    h("h2", null, owner ? "Source" : "Try it with any post"),
+    owner ? null : h("p", { class: "note" }, "Paste a blog post, newsletter, or long caption. Claude writes one post per platform, following the rules on the right."),
+    useBlog ? h("div", { class: "field" }, h("label", { for: "rp-source" }, "Source"), h("select", { id: "rp-source", onchange: (e) => { R.source = e.target.value; render(); } },
+      h("option", { value: "" }, "Paste text"), BLOG.map((x) => h("option", { value: x.slug, selected: R.source === x.slug }, x.title)))) : null,
+    !R.source ? h("div", { class: "field" }, h("label", { for: "rp-paste" }, "Text"), h("textarea", { id: "rp-paste", rows: "8", value: R.paste, placeholder: "Paste the source here", oninput: (e) => { R.paste = e.target.value; } })) :
+      (() => { const x = BLOG.find((y) => y.slug === R.source); return h("p", { class: "note" }, x.excerpt, " ", h("span", { class: "num" }, "(" + x.words.toLocaleString() + " words)")); })(),
+    h("fieldset", null, h("legend", null, "Write for"),
+      h("div", { class: "checks" },
+        (owner ? plats : ["linkedin", "instagram"]).map((p) => h("label", { class: "check" }, h("input", { type: "checkbox", id: "rp-" + p, checked: R.want[p] !== false, onchange: (e) => { R.want[p] = e.target.checked; } }), plat(p).name)),
+        plats.includes("linkedin") || !owner ? h("label", { class: "check" }, h("input", { type: "checkbox", id: "rp-carousel", checked: R.carousel, onchange: (e) => { R.carousel = e.target.checked; } }), "Carousel outline") : null)),
+    live ? h("button", { class: "btn", type: "submit", disabled: R.busy }, R.busy ? [spin(), " Writing"] : "Repurpose")
+      : h("p", { class: "note" }, owner ? "Claude access is off for this page. Turn it on in the page's permissions to write drafts." : "Open this page while signed in to Claude to try it. Below is a real example from my own dashboard."),
+    R.error ? h("p", { class: "flag" }, R.error) : null);
+
+  const rules = h("div", { class: "panel" },
+    h("h2", null, "Your voice rules"),
+    (b.voice || []).length ? h("ul", { class: "rules" }, b.voice.map((v) => h("li", null, v))) : h("p", { class: "muted" }, "No rules yet."),
+    h("p", { class: "note" }, (b.samples || "").trim() ? "Plus " + b.samples.trim().split(/\n\s*\n/).length + " sample posts as a style reference." : owner ? "Add sample posts in Setup so drafts match how you really write." : ""),
+    owner ? h("a", { href: "#setup", class: "note" }, "Edit in Setup") : null);
+
+  if (S.demo) return demoRepurposer();
+  const result = R.result || b.lastRepurpose;
+  return [
+    stationHead("Repurposer", "Turn one long piece into a post for each platform."),
+    h("div", { class: "grid-2" }, h("div", { class: "stack" }, form, rules),
+      h("div", { class: "out", "aria-live": "polite" },
+        result ? [!R.result ? h("p", { class: "note" }, "Last run: ", result.title || "pasted text", result.at ? " · " + fmtDate(result.at.slice(0, 10)) : "") : null, outputs(result)] :
+          h("div", { class: "panel" }, h("h2", null, "Your posts show here"), h("p", { class: "muted" }, "Each one gets a character count, a voice check, and a button to save it to the Planner.")))),
+  ];
+}
+
+function demoRepurposer() {
+  const R = S.rp; const b = brand(); const srcs = DEMO.repurpose(b.id) || [];
+  const idx = Math.min(Number(R.source) || 0, Math.max(0, srcs.length - 1)); const src = srcs[idx];
+  const form = h("form", { class: "panel", onsubmit: async (ev) => {
+      ev.preventDefault(); R.busy = true; render();
+      await new Promise((r) => setTimeout(r, 900));
+      R.result = Object.assign({ example: true, title: src.title, at: new Date().toISOString() }, clone(src.result));
+      R.busy = false; render();
+    } },
+    h("h2", null, "Source"),
+    srcs.length > 1 ? h("div", { class: "field" }, h("label", { for: "rp-demo-src" }, "Example piece"), h("select", { id: "rp-demo-src", onchange: (e) => { R.source = e.target.value; R.result = null; render(); } }, srcs.map((x, i) => h("option", { value: String(i), selected: i === idx }, x.title)))) : null,
+    src ? h("div", { class: "field" }, h("span", { class: "label" }, src.kind || "Text"), h("div", { class: "copy-text", style: "max-height:220px;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:14px" }, src.text)) : null,
+    h("p", { class: "note" }, "In the demo, results are written ahead of time. In your own version, Claude writes them live from anything you paste."),
+    h("button", { class: "btn", type: "submit", disabled: R.busy || !src }, R.busy ? [spin(), " Writing"] : "Repurpose"));
+  const rules = h("div", { class: "panel" }, h("h2", null, "Your voice rules"), h("ul", { class: "rules" }, (b.voice || []).map((v) => h("li", null, v))), h("a", { href: "#setup", class: "note" }, "Edit in Setup"));
+  return [
+    stationHead("Repurposer", "Turn one long piece into a post for each platform."),
+    h("div", { class: "grid-2" }, h("div", { class: "stack" }, form, rules),
+      h("div", { class: "out", "aria-live": "polite" }, R.result ? outputs(R.result) :
+        h("div", { class: "panel" }, h("h2", null, "Your posts show here"), h("p", { class: "muted" }, "Each one gets a character count, a voice check, and a button to save it to the Planner.")))),
+  ];
+}
+
+function outputs(r) {
+  const exTag = r.example ? h("span", { class: "tag tag-ex" }, "Example output") : null;
+  const cards = (r.posts || []).map((p) => {
+    const text = p.text || ""; const lim = plat(p.platform).limit; const n = [...text].length;
+    return h("article", { class: "out-card" },
+      h("div", { class: "panel-h" }, h("h2", null, plat(p.platform).name), h("span", { class: "row" }, exTag ? exTag.cloneNode(true) : null, h("span", { class: "count num" + (lim && n > lim ? " over" : "") }, n.toLocaleString() + (lim ? " / " + lim.toLocaleString() : "") + " characters"))),
+      h("div", { class: "copy-text" }, text),
+      h("div", { class: "vcheck" }, voiceCheck(text)),
+      actions(text, p.platform, (r.title || "New post") + " · " + plat(p.platform).name, r));
+  });
+  if (r.carousel && r.carousel.length) {
+    const text = r.carousel.map((s, i) => `Slide ${i + 1}: ${s.headline}\n${s.body}`).join("\n\n");
+    cards.push(h("article", { class: "out-card" },
+      h("div", { class: "panel-h" }, h("h2", null, "Carousel outline"), h("span", { class: "count num" }, r.carousel.length + " slides")),
+      h("div", { class: "slides" }, r.carousel.map((s, i) => h("div", { class: "slide" }, h("span", { class: "n" }, String(i + 1).padStart(2, "0")), h("div", null, h("b", null, s.headline), h("span", { class: "muted" }, s.body))))),
+      h("div", { class: "vcheck" }, voiceCheck(text)), actions(text, brandPlatforms().includes("linkedin") ? "linkedin" : brandPlatforms()[0], "Carousel · " + (r.title || "new post"), r)));
+  }
+  return cards;
+}
+function actions(text, platform, title, r) {
+  return h("div", { class: "row" },
+    h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: (e) => copyText(text, e.currentTarget) }, "Copy"),
+    canEdit() ? h("button", { class: "btn btn-sm", type: "button", onclick: () => saveItem({ title, platform, status: "drafting", draft: text, source: r.source || "", pillar: r.pillar || "" }) }, "Save to Planner") : null);
+}
+
+async function runRepurpose() {
+  const R = S.rp; const b = brand(); R.error = "";
+  const want = (canEdit() ? brandPlatforms() : ["linkedin", "instagram"]).filter((p) => R.want[p] !== false);
+  if (!want.length && !R.carousel) { R.error = "Pick at least one thing to write."; render(); return; }
+  let title = "Pasted text", body = R.paste.trim(), url = "", slug = R.source;
+  if (slug) {
+    const x = BLOG.find((y) => y.slug === slug); title = x.title; url = x.url;
+    try { const d = await S.db.doc(S.base + "/blog").collection("posts").doc(slug).get(); body = d.exists ? String(d.data().body || "") : ""; } catch (e) { body = ""; }
+    if (!body) body = x.excerpt;
+  }
+  if (body.length < 80) { R.error = "Paste at least a paragraph so there's something to work from."; render(); return; }
+  R.busy = true; render();
+  const guide = {
+    linkedin: "LinkedIn: 120 to 220 words. The first line states the point and makes sense alone, since the feed cuts the preview after a few lines. Short paragraphs. At most 3 hashtags, at the end.",
+    instagram: "Instagram: up to 150 words. The first line carries the point. Say 'link in bio' instead of a URL. End with 3 to 5 relevant hashtags.",
+    tiktok: "TikTok: a caption under 300 characters plus 3 to 5 hashtags.",
+    facebook: "Facebook: 60 to 150 words, conversational, one link at most.",
+    youtube: "YouTube: a description of 80 to 150 words with the key takeaway first.",
+    threads: "Threads: under 500 characters, one idea.",
+    x: "X: under 280 characters, one idea.",
+    bluesky: "Bluesky: under 300 characters, one idea.",
+    pinterest: "Pinterest: a pin description under 500 characters with natural keywords.",
+  };
+  const samples = (b.samples || "").trim();
+  const prompt = [
+    canEdit() ? `Repurpose this source into social posts for "${b.name}", written in their own first-person voice, in ${b.language || "English"}.` : "Repurpose this source into social posts in the author's own first-person voice, in the source's language.",
+    "Voice rules (follow every one):", (b.voice || []).map((v) => "- " + v).join("\n"),
+    canEdit() && samples ? "Sample posts that show how they really write (match this style; never copy them):\n" + samples.slice(0, 6000) : "",
+    "Write one post for each of these platforms:\n" + want.map((p) => "- " + guide[p]).join("\n"),
+    "Each post ends with one call to action" + (url ? `, pointing to the full post at ${url} where the platform allows links` : "") + ".",
+    R.carousel ? "Also write a carousel outline: 6 to 8 slides. Slide 1 is the hook. Each slide has a headline of up to 8 words and a body of up to 25 words. The last slide is the call to action." : "",
+    canEdit() && pillars().length ? "Pick the best pillar id for this source from: " + pillars().map((p) => `${p.id} (${p.name})`).join(", ") + "." : "",
+    "Use only facts, names, and numbers that appear in the source. If the source has no number for something, don't add one.",
+    "Reply with only JSON in this shape:", JSON.stringify({ pillar: pillars()[0]?.id || "", posts: [{ platform: want[0] || "linkedin", text: "..." }], carousel: R.carousel ? [{ headline: "...", body: "..." }] : [] }),
+    "SOURCE TITLE: " + title, "SOURCE TEXT:\n" + body.slice(0, 14000),
+  ].filter(Boolean).join("\n\n");
+  try {
+    const out = await S.sample.json(prompt, { modelTier: "default" });
+    const fix = (s) => typeof s === "string" ? s.replace(/\s*—\s*/g, ", ").replace(/\s–\s/g, ", ").trim() : "";
+    const res = {
+      title, source: slug || "", at: new Date().toISOString(),
+      pillar: pillarById(String(out?.pillar)) ? String(out.pillar) : "",
+      posts: (Array.isArray(out?.posts) ? out.posts : []).filter((p) => p && want.includes(p.platform)).map((p) => ({ platform: p.platform, text: fix(p.text) })),
+      carousel: Array.isArray(out?.carousel) ? out.carousel.filter((s) => s && s.headline).map((s) => ({ headline: fix(String(s.headline)), body: fix(String(s.body || "")) })) : [],
+    };
+    R.result = res;
+    if (canEdit()) patchBrand({ lastRepurpose: res });
+  } catch (e) { R.error = sampleError(e); }
+  R.busy = false; render();
+}
+
+/* ---------- Analyst ---------- */
+function analyst() {
+  const b = brand(); const A = b.analytics; const owner = canEdit();
+  const nets = A?.networks || [];
+  const kpiFor = (n) => {
+    const m = n.metrics || {};
+    const er = m.engagements != null && m.reach ? (m.engagements / m.reach) * 100 : null;
+    return h("div", { class: "kpi-group" },
+      h("div", { class: "kpi-h" }, h("h2", null, plat(n.platform).name), n.followers != null ? h("span", { class: "num" }, fmtNum(n.followers) + " followers") : h("span", { class: "muted" }, "followers ___")),
+      h("div", { class: "kpis" },
+        [["Reach", m.reach], ["Impressions", m.impressions], ["Engagements", m.engagements], ["Posts", m.posts]].map(([l, v]) => h("div", { class: "kpi" }, h("span", { class: "label" }, l), h("span", { class: "v" + (v == null ? " blank" : "") }, fmtNum(v)))),
+        h("div", { class: "kpi" }, h("span", { class: "label" }, "Engagement rate"), h("span", { class: "v" + (er == null ? " blank" : "") }, er == null ? "___" : er.toFixed(1) + "%"), h("span", { class: "note" }, "engagements ÷ reach"))));
+  };
+
+  const source = A && A.example ? h("p", { class: "source" }, h("span", { class: "tag tag-ex" }, "Example data"), " Made-up numbers for a sample brand. In your own version, these come from your accounts through Metricool, with the time they were pulled.") : A ? h("p", { class: "source" }, "Source: Metricool, pulled " + fmtDate(A.pulledAt, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " · " + (A.period || "last 30 days") + ". ",
+      A.dropped ? h("span", { class: "flag" }, A.dropped + " values couldn't be matched to Metricool's response and show as ___.") : h("span", { class: "ok" }, "Every number matched Metricool's response.")) : null;
+
+  const refresh = owner && !S.demo ? h("div", { class: "row" },
+    h("button", { class: "btn", onclick: refreshAnalytics, disabled: S.mc.busy }, S.mc.busy ? [spin(), " " + (S.mc.step || "Pulling")] : A ? "Refresh numbers" : "Pull numbers from Metricool")) : null;
+
+  const connect = !A ? h("section", { class: "panel" },
+    h("h2", null, owner ? "Connect Metricool to see real numbers" : "Live numbers are on the way"),
+    owner ? h("ol", { class: "steps" },
+      h("li", null, "Make a free Metricool account and connect your accounts there. Instagram must be a Business or Creator account."),
+      h("li", null, "In Claude, open Settings, then Connectors, and add Metricool."),
+      h("li", null, "Press \"Pull numbers from Metricool.\" Claude reads Metricool's real data, and this page keeps only numbers it can match to Metricool's response.")) :
+      h("p", null, "Instagram and LinkedIn are being connected through Metricool. Until then, ___ stands in for numbers that haven't been pulled. Nothing here is made up."),
+    S.mc.error ? h("p", { class: "flag" }, S.mc.error) : null) : (S.mc.error ? h("p", { class: "flag" }, S.mc.error) : null);
+
+  const newAcct = A && !(A.posts || []).length ? h("section", { class: "panel" }, h("h2", null, "No post history yet"),
+    h("p", null, "That's normal for a new account. Post on a steady schedule for four weeks, then refresh. Until then, track the Planner's weekly target and your goals below.")) : null;
+
+  const insights = (A?.insights || []).length ? h("section", { class: "panel" }, h("h2", null, "What the numbers say"),
+    h("ul", { class: "insights" }, A.insights.map((i) => h("li", { class: "ins-" + (i.kind || "note") }, h("b", null, i.kind === "working" ? "Working: " : i.kind === "not" ? "Not working: " : ""), i.text)))) : null;
+
+  const best = (A?.bestTimes || []).length ? h("section", { class: "panel" }, h("h2", null, "Best times to post"),
+    h("div", { class: "best" }, A.bestTimes.map((t) => h("div", null, h("span", { class: "label" }, plat(t.platform).name), h("span", { class: "big-s" }, t.day + " " + t.hour))))) : null;
+
+  const planned = items();
+  const posts = A?.posts || [];
+  const table = posts.length ? h("section", { class: "panel" }, h("h2", null, "Recent posts"),
+    h("div", { class: "table-wrap" }, h("table", null,
+      h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Where"), h("th", null, "Date"), h("th", { class: "n" }, "Reach"), h("th", { class: "n" }, "Engagements"), h("th", null, "Planned here"))),
+      h("tbody", null, posts.map((p) => {
+        const match = planned.find((i) => i.date === p.date && i.platform === p.platform);
+        return h("tr", null, h("td", null, p.title || "Untitled"), h("td", null, plat(p.platform).name), h("td", { class: "num" }, fmtDate(p.date)), h("td", { class: "n" }, fmtNum(p.reach)), h("td", { class: "n" }, fmtNum(p.engagements)),
+          h("td", null, match ? h("span", { class: "tag tag-ice" }, pillarById(match.pillar)?.name || "Yes") : h("span", { class: "muted" }, "No")));
+      }))))) : null;
+
+  const gl = b.goals || [];
+  const goalPanel = h("section", { class: "panel", "aria-label": "Goals" },
+    h("div", { class: "panel-h" }, h("h2", null, "Goals"), owner ? h("a", { href: "#setup", class: "note" }, "Edit goals") : null),
+    gl.length ? gl.map((g) => {
+      const cur = goalValue(g);
+      const pct = cur == null || !g.target ? 0 : Math.min(100, Math.round((cur / g.target) * 100));
+      return h("div", { class: "goal" },
+        h("div", { class: "panel-h" }, h("span", { style: "font-weight:600" }, g.label), h("span", { class: "num muted" }, fmtNum(cur) + " of " + fmtNum(g.target) + (g.due ? " by " + fmtDate(g.due) : ""))),
+        h("div", { class: "bar", role: "img", "aria-label": cur == null ? "No data yet" : pct + "% of goal" }, h("i", { style: "width:" + pct + "%" })),
+        h("span", { class: "note" }, goalSourceLabel(g)));
+    }) : h("p", { class: "muted" }, "No goals yet."));
+
+  return [
+    stationHead("Analyst", "", refresh),
+    source, connect, nets.map(kpiFor), newAcct, insights, best, goalPanel, table,
+  ];
+}
+const GOAL_SOURCES = [
+  { id: "manual", name: "I'll update it myself" },
+  { id: "posted", name: "Posts marked Posted in the Planner" },
+  { id: "followers", name: "Followers (Metricool)" },
+  { id: "engagements", name: "Engagements, last 30 days (Metricool)" },
+  { id: "reach", name: "Reach, last 30 days (Metricool)" },
+];
+function goalSourceLabel(g) { const s = GOAL_SOURCES.find((x) => x.id === (g.source || "manual")); return "Counted from: " + (s ? s.name : "manual") + (g.platform ? " · " + plat(g.platform).name : ""); }
+function goalValue(g) {
+  const src = g.source || "manual";
+  if (src === "manual") return g.current == null || g.current === "" ? null : Number(g.current);
+  if (src === "posted") return items().filter((i) => i.status === "posted" && (!g.platform || i.platform === g.platform) && (!g.since || i.date >= g.since)).length;
+  const nets = brand().analytics?.networks || [];
+  const pick = nets.filter((n) => !g.platform || n.platform === g.platform);
+  if (!pick.length) return null;
+  const vals = pick.map((n) => src === "followers" ? n.followers : n.metrics?.[src]).filter((v) => v != null);
+  return vals.length ? vals.reduce((a, c) => a + c, 0) : null;
+}
+
+/* Metricool: Claude reads the real tool schemas, calls the tools through
+   this page, and every number it reports must appear in the raw responses. */
+async function mcpReady() {
+  const mcp = await window.claude.use("mcp");
+  if (!mcp) throw { friendly: "This page can't reach your connectors here. Open it in Claude while signed in." };
+  const perms = await window.claude.use("permissions");
+  if (perms) { const st = await perms.request(["mcp:" + MC]).catch(() => null); if (st && st["mcp:" + MC] === "denied") throw { friendly: "Metricool access was declined. Allow it from this page's Permissions menu to pull numbers." }; }
+  return mcp;
+}
+function mcpFriendly(e) {
+  if (e && e.friendly) return e.friendly;
+  const c = e && e.code;
+  if (c === "server_not_connected" || c === "server_not_found") return "Metricool isn't connected to your Claude yet. Add it in Settings, then Connectors.";
+  if (c === "needs_reauth") return "Metricool needs you to sign in again. Reconnect it in Claude's Settings, then Connectors.";
+  if (c === "approval_required" || c === "consent_required" || c === "not_granted") return "Metricool access needs your OK. Press the button again and allow it.";
+  if (c === "rate_limited") return "Metricool is busy. Wait a minute and try again.";
+  return "Couldn't reach Metricool. Try again in a minute.";
+}
+async function describeAll(mcp, names) {
+  const out = {};
+  for (const n of names) { try { const d = await mcp.describeTool(MC, n); out[n] = { description: d.description, inputSchema: d.inputSchema }; } catch (e) { if (e && (e.code === "server_not_connected" || e.code === "needs_reauth")) throw e; } }
+  return out;
+}
+
+async function refreshAnalytics() {
+  const b = brand(); S.mc = { busy: true, step: "Connecting", error: "" }; render();
+  try {
+    if (!S.sample) throw { friendly: "Claude access is off for this page. Turn it on in its permissions." };
+    const mcp = await mcpReady();
+    S.mc.step = "Reading Metricool"; render();
+    const schemas = await describeAll(mcp, MC_READ);
+    if (!Object.keys(schemas).length) { await mcp.callTool(MC, "getBrandSettings", {}); }
+    const raw = [];
+    const tool = {
+      name: "metricool",
+      description: "Call one read-only Metricool tool and get its raw JSON response. Tools and their input schemas are listed in the prompt.",
+      inputSchema: { type: "object", properties: { tool: { type: "string", enum: MC_READ }, input: { type: "object" } }, required: ["tool"] },
+      async execute(args) {
+        if (!MC_READ.includes(args.tool)) throw new Error("Only read tools are allowed here.");
+        S.mc.step = "Reading " + args.tool.replace(/^get/, "").replace(/([A-Z])/g, " $1").trim().toLowerCase(); render();
+        const r = await mcp.callTool(MC, args.tool, args.input || {}, { cache: false });
+        const text = typeof r.payload === "string" ? r.payload : JSON.stringify(r.payload ?? r.content);
+        raw.push(text);
+        return text.length > 24000 ? text.slice(0, 24000) + "\n[cut for length]" : text;
+      },
+    };
+    const t = todayISO(), from = addDays(t, -30);
+    const prompt = [
+      `Pull social media numbers from Metricool for the brand "${b.name}"${b.metricoolBrand ? ` (Metricool brand: ${b.metricoolBrand})` : ""}. Platforms: ${brandPlatforms().map((p) => plat(p).name).join(", ")}. Today is ${t}. Period: ${from} to ${t}.`,
+      "Use the metricool tool. Available Metricool tools and their input schemas:", JSON.stringify(schemas).slice(0, 30000),
+      "Steps: 1) getBrandSettings to find this brand and which networks are connected. 2) getAnalyticsAvailableMetrics per network to learn metric names. 3) getAnalyticsDataByMetrics for followers, reach, impressions, engagements, and post counts for the period, plus each post's reach and engagements. 4) getBestTimeToPostByNetwork per network.",
+      "STRICT: copy every number exactly as it appears in a tool response. Do not add, average, round, convert, or estimate. If Metricool gives only daily values and no total, put the daily values in daily and leave the total null. If a value isn't available, use null.",
+      "Insights: up to 4 short sentences on what is working and what is not, each quoting the exact numbers it relies on. No advice without a number behind it. If there's too little data, say so in one insight.",
+      'Reply with only JSON: {"brandFound":true,"networks":[{"platform":"instagram","followers":0,"metrics":{"reach":null,"impressions":null,"engagements":null,"posts":null},"daily":{"reach":[["YYYY-MM-DD",0]],"engagements":[]}}],"posts":[{"platform":"instagram","date":"YYYY-MM-DD","title":"first words of the caption","reach":null,"engagements":null}],"bestTimes":[{"platform":"instagram","day":"Tuesday","hour":"6 pm"}],"insights":[{"kind":"working|not|note","text":"...","numbers":[0]}]}',
+      `Platform ids must be one of: ${PLATFORMS.map((p) => p.id).join(", ")}.`,
+    ].join("\n\n");
+    S.mc.step = "Claude is reading the data"; render();
+    const out = await S.sample.json(prompt, { tools: [tool], modelTier: "default" });
+    if (!raw.length) throw { friendly: "Claude didn't get any data back from Metricool. Try again." };
+    const blob = raw.join("\n");
+    let dropped = 0;
+    const ok = (v) => { if (v == null || v === "") return null; const n = Number(v); if (!isFinite(n)) { dropped++; return null; } const s = String(v); if (blob.includes(s) || blob.includes(String(n))) return n; dropped++; return null; };
+    const sumDaily = (arr) => { if (!Array.isArray(arr) || !arr.length) return null; let total = 0, any = false; for (const row of arr) { const v = ok(Array.isArray(row) ? row[1] : row?.value); if (v != null) { total += v; any = true; } } return any ? total : null; };
+    const networks = (Array.isArray(out?.networks) ? out.networks : []).filter((n) => PLATFORMS.some((p) => p.id === n?.platform)).map((n) => {
+      const m = n.metrics || {}; const d = n.daily || {};
+      const metric = (k) => { const v = ok(m[k]); return v != null ? v : sumDaily(d[k]); };
+      return { platform: n.platform, followers: ok(n.followers), metrics: { reach: metric("reach"), impressions: metric("impressions"), engagements: metric("engagements"), posts: ok(m.posts) } };
+    });
+    const posts = (Array.isArray(out?.posts) ? out.posts : []).filter((p) => p && p.date).slice(0, 30).map((p) => ({ platform: String(p.platform || ""), date: String(p.date).slice(0, 10), title: String(p.title || "").slice(0, 90), reach: ok(p.reach), engagements: ok(p.engagements) }));
+    const insights = (Array.isArray(out?.insights) ? out.insights : []).filter((i) => i && i.text).filter((i) => {
+      const nums = (String(i.text).match(/\d[\d,]*\.?\d*/g) || []).map((s) => s.replace(/,/g, "")).filter((s) => s.length > 1);
+      const good = nums.every((s) => blob.includes(s) || networks.some((n) => [n.followers, ...Object.values(n.metrics)].some((v) => v != null && String(v) === s)));
+      if (!good) dropped++; return good;
+    }).slice(0, 4).map((i) => ({ kind: ["working", "not", "note"].includes(i.kind) ? i.kind : "note", text: String(i.text).replace(/\s*[—–]\s*/g, ", ") }));
+    const bestTimes = (Array.isArray(out?.bestTimes) ? out.bestTimes : []).filter((x) => x && x.day && x.hour).slice(0, 6).map((x) => ({ platform: String(x.platform || ""), day: String(x.day), hour: String(x.hour) }));
+    const analytics = { source: "Metricool", pulledAt: new Date().toISOString(), period: fmtDate(from) + " to " + fmtDate(t), networks, posts, insights, bestTimes, dropped };
+    await patchBrand({ analytics });
+    S.mc = { busy: false, step: "", error: out?.brandFound === false ? "Metricool didn't have a brand matching \"" + b.name + "\". Set the Metricool brand name in Setup." : "" };
+    toast("Numbers updated");
+  } catch (e) {
+    S.mc = { busy: false, step: "", error: e && e.code && !e.friendly && ["invalid_json", "rate_limited", "not_granted", "prompt_too_large"].includes(e.code) ? sampleError(e) : mcpFriendly(e) };
+  }
+  render();
+}
+
+/* ---------- Send to Metricool for review ---------- */
+async function startSend(item) {
+  if (S.demo) { S.send = { item, demo: true }; render(); return; }
+  S.send = { item, busy: true, step: "Checking Metricool", error: "", input: null };
+  render();
+  try {
+    const mcp = await mcpReady();
+    const d = await mcp.describeTool(MC, MC_WRITE).catch((e) => { throw e; });
+    const schemaText = JSON.stringify(d.inputSchema || {});
+    const reviewKey = (schemaText.match(/"([A-Za-z_]*(?:review|draft|approv)[A-Za-z_]*)"\s*:/i) || [])[1];
+    if (!reviewKey) throw { friendly: "Metricool's scheduling tool doesn't offer a review or draft option here, so nothing was sent. Copy the post and schedule it in Metricool yourself." };
+    S.send.step = "Preparing"; render();
+    const b = brand();
+    const prompt = [
+      "Prepare the input for Metricool's createScheduledPost tool. Do not call any tool. Reply with only the JSON input object.",
+      "Tool schema:", JSON.stringify({ description: d.description, inputSchema: d.inputSchema }).slice(0, 20000),
+      `It MUST go to review/draft, never publish directly: set "${reviewKey}" (or the schema's review or draft option) so a person approves it in Metricool.`,
+      `Brand: ${b.name}${b.metricoolBrand ? " (Metricool brand: " + b.metricoolBrand + ")" : ""}. Network: ${plat(item.platform).name}. Date: ${item.date}. Time: ${item.time || "10:00"}. Time zone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}.`,
+      "Post text (use exactly, no edits):", item.draft,
+      "If a required field (such as a brand id) can't be known from this, use null for it.",
+    ].join("\n\n");
+    const input = await S.sample.json(prompt, { modelTier: "default" });
+    if (!input || typeof input !== "object") throw { friendly: "Couldn't prepare the post for Metricool. Try again." };
+    const flat = JSON.stringify(input);
+    const reviewOn = new RegExp('"[A-Za-z_]*(?:review|draft|approv)[A-Za-z_]*"\\s*:\\s*(true|"[^"]+")', "i").test(flat);
+    if (!reviewOn) throw { friendly: "The prepared post wasn't marked for review, so nothing was sent. Copy it and schedule it in Metricool yourself." };
+    if (!flat.includes(item.draft.slice(0, 40).replace(/["\\]/g, "").slice(0, 20))) throw { friendly: "The prepared text didn't match your draft, so nothing was sent. Try again." };
+    if (/:\s*null/.test(flat)) S.send.warn = "Some fields came back empty. Metricool may ask you to fill them in.";
+    S.send.input = input; S.send.busy = false; S.send.step = "";
+  } catch (e) { S.send.busy = false; S.send.error = mcpFriendly(e); }
+  render();
+}
+async function confirmSend() {
+  const s = S.send; s.busy = true; s.step = "Sending"; render();
+  try {
+    const mcp = await window.claude.use("mcp");
+    await mcp.callTool(MC, MC_WRITE, s.input, { cache: false });
+    await saveItem(Object.assign({}, s.item, { status: "ready", sentToMetricool: new Date().toISOString() }), true);
+    S.send = null; toast("Sent to Metricool for review");
+  } catch (e) { s.busy = false; s.error = e && e.code === "tool_error" ? "Metricool refused it. Open Metricool to check the brand and network, or copy the post and schedule it there." : mcpFriendly(e); }
+  render();
+}
+function sendSheet() {
+  const s = S.send; const it = s.item;
+  const close = () => { S.send = null; render(); };
+  if (s.demo) return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget) close(); } },
+    h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "send-h" },
+      h("div", { class: "sheet-h" }, h("h2", { id: "send-h" }, "Send to Metricool for review"), h("button", { class: "btn btn-sm btn-ghost", onclick: close }, "Close")),
+      h("p", null, "In your own version, this puts the post in Metricool's planner as a draft. It waits there until you approve it. Nothing posts on its own."),
+      h("dl", { class: "facts" },
+        h("dt", null, "Where"), h("dd", null, plat(it.platform).name),
+        h("dt", null, "When"), h("dd", null, fmtDate(it.date, { weekday: "long", month: "long", day: "numeric" }) + (it.time ? " at " + it.time : "")),
+        h("dt", null, "Text"), h("dd", { class: "copy-text" }, it.draft)),
+      h("div", { class: "row" },
+        h("button", { class: "btn", onclick: async () => { await saveItem(Object.assign({}, it, { status: "ready", sentToMetricool: new Date().toISOString() }), true); S.send = null; toast("Marked as sent (demo)"); } }, "Mark as sent"),
+        h("button", { class: "btn btn-ghost", onclick: close }, "Cancel"))));
+  return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget && !s.busy) close(); } },
+    h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "send-h" },
+      h("div", { class: "sheet-h" }, h("h2", { id: "send-h" }, "Send to Metricool for review"), h("button", { class: "btn btn-sm btn-ghost", onclick: close, disabled: s.busy }, "Close")),
+      h("p", null, "This adds the post to Metricool's planner as a draft waiting for your approval. It won't publish until you approve it in Metricool."),
+      h("dl", { class: "facts" },
+        h("dt", null, "Where"), h("dd", null, plat(it.platform).name),
+        h("dt", null, "When"), h("dd", null, fmtDate(it.date, { weekday: "long", month: "long", day: "numeric" }) + (it.time ? " at " + it.time : "")),
+        h("dt", null, "Text"), h("dd", { class: "copy-text" }, it.draft)),
+      s.busy ? h("p", { class: "muted" }, spin(), " " + s.step) : null,
+      s.error ? h("p", { class: "flag" }, s.error) : null,
+      s.warn ? h("p", { class: "note" }, s.warn) : null,
+      s.input && !s.error ? h("div", { class: "row" },
+        h("button", { class: "btn", onclick: confirmSend, disabled: s.busy }, "Send for review"),
+        h("button", { class: "btn btn-ghost", onclick: close, disabled: s.busy }, "Cancel")) : null,
+      s.error ? h("button", { class: "btn btn-ghost", onclick: (e) => copyText(it.draft, e.currentTarget) }, "Copy the post") : null));
+}
+
+/* ---------- Setup ---------- */
+function setup() {
+  if (!S.setupDraft || S.setupDraft.id !== brand().id) S.setupDraft = clone(brand());
+  const d = S.setupDraft;
+  const save = async () => {
+    d.name = (d.name || "").trim() || "My brand";
+    d.pillars = d.pillars.filter((p) => p.name.trim());
+    d.goals = d.goals.filter((g) => g.label.trim() && Number(g.target) > 0).map((g) => Object.assign(g, { target: Number(g.target) }));
+    if (await patchBrand(clone(d))) { S.setupDraft = null; toast("Setup saved"); }
+  };
+  const field = (id, label, input, hint) => h("div", { class: "field" }, h("label", { for: id }, label), input, hint ? h("span", { class: "note" }, hint) : null);
+  const reRender = () => render();
+
+  const basics = h("section", { class: "panel" }, h("h2", null, "Brand"),
+    h("div", { class: "fields-3" },
+      field("su-name", "Name", h("input", { id: "su-name", type: "text", value: d.name, oninput: (e) => { d.name = e.target.value; } })),
+      field("su-lang", "Write in", h("input", { id: "su-lang", type: "text", value: d.language || "English", oninput: (e) => { d.language = e.target.value; } })),
+      field("su-ppw", "Posts per week (target)", h("input", { id: "su-ppw", type: "number", min: "0", max: "50", value: d.postsPerWeek ?? 3, oninput: (e) => { d.postsPerWeek = Number(e.target.value); } }))),
+    field("su-mc", "Metricool brand name", h("input", { id: "su-mc", type: "text", value: d.metricoolBrand || "", placeholder: "Leave blank if it matches the name above", oninput: (e) => { d.metricoolBrand = e.target.value; } })),
+    platformPicker(d.platforms, "su"));
+
+  const pill = h("section", { class: "panel" }, h("h2", null, "Content pillars"), h("p", { class: "note" }, "3 to 5 topics. Each gets its own color."),
+    d.pillars.map((p, i) => h("div", { class: "pillar-edit" },
+      h("span", { class: "pdot", style: "margin:0;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }),
+      h("input", { id: "su-pn-" + p.id, type: "text", value: p.name, "aria-label": "Pillar name", placeholder: "Name", oninput: (e) => { p.name = e.target.value; } }),
+      h("input", { id: "su-pd-" + p.id, type: "text", value: p.desc, "aria-label": "What it covers", placeholder: "What it covers", oninput: (e) => { p.desc = e.target.value; } }),
+      h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.pillars.splice(i, 1); reRender(); } }, "Remove"))),
+    d.pillars.length < 6 ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.pillars.push({ id: "p" + uid(), name: "", desc: "" }); reRender(); } }, "Add pillar") : null);
+
+  const voice = h("section", { class: "panel" }, h("h2", null, "Voice"),
+    field("su-rules", "Rules, one per line", h("textarea", { id: "su-rules", rows: "7", value: (d.voice || []).join("\n"), oninput: (e) => { d.voice = e.target.value.split("\n").map((s) => s.trim()).filter(Boolean); } }),
+      "Start a line with \"Never use:\" and list words, and the voice check will flag them."),
+    field("su-samples", "Sample posts", h("textarea", { id: "su-samples", rows: "8", value: d.samples || "", placeholder: "Paste 3 to 10 of your best real posts. Leave a blank line between posts.", oninput: (e) => { d.samples = e.target.value; } }),
+      "Claude matches this style and never copies it. Real examples keep the voice from drifting better than rules alone."));
+
+  const goals = h("section", { class: "panel" }, h("h2", null, "Goals"),
+    d.goals.map((g, i) => h("div", { class: "goal-edit" },
+      h("input", { id: "su-gl-" + g.id, type: "text", value: g.label, "aria-label": "Goal", placeholder: "Goal", oninput: (e) => { g.label = e.target.value; } }),
+      h("input", { id: "su-gt-" + g.id, type: "number", min: "1", value: g.target ?? "", "aria-label": "Target", placeholder: "Target", oninput: (e) => { g.target = e.target.value; } }),
+      h("input", { id: "su-gd-" + g.id, type: "date", value: g.due || "", "aria-label": "Due date", onchange: (e) => { g.due = e.target.value; } }),
+      h("select", { id: "su-gs-" + g.id, "aria-label": "Counted from", onchange: (e) => { g.source = e.target.value; reRender(); } }, GOAL_SOURCES.map((s) => h("option", { value: s.id, selected: (g.source || "manual") === s.id }, s.name))),
+      (g.source || "manual") === "manual" ? h("input", { id: "su-gc-" + g.id, type: "number", min: "0", value: g.current ?? "", "aria-label": "Current value", placeholder: "Now", oninput: (e) => { g.current = e.target.value === "" ? null : Number(e.target.value); } }) :
+        h("select", { id: "su-gp-" + g.id, "aria-label": "Platform", onchange: (e) => { g.platform = e.target.value; } }, h("option", { value: "" }, "All platforms"), d.platforms.map((p) => h("option", { value: p, selected: g.platform === p }, plat(p).name))),
+      h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.goals.splice(i, 1); reRender(); } }, "Remove"))),
+    h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.goals.push({ id: "g" + uid(), label: "", target: "", source: "manual" }); reRender(); } }, "Add goal"));
+
+  const brands = h("section", { class: "panel" }, h("h2", null, "Brands"),
+    h("p", { class: "note" }, "Each brand keeps its own pillars, voice, goals, plan, and numbers."),
+    h("div", { class: "row" },
+      h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: async () => {
+        const nb = newBrand("New brand", ["instagram"]); const next = clone(S.settings); next.brands.push(nb); next.activeBrand = nb.id;
+        if (await saveSettings(next)) { S.setupDraft = null; toast("Brand added"); }
+      } }, "Add a brand"),
+      S.settings.brands.length > 1 ? h("button", { class: "btn btn-sm btn-danger", type: "button", onclick: async (ev) => {
+        if (ev.currentTarget.dataset.armed !== "1") { ev.currentTarget.dataset.armed = "1"; ev.currentTarget.textContent = "Click again to remove " + brand().name; return; }
+        const next = clone(S.settings); next.brands = next.brands.filter((x) => x.id !== brand().id); next.activeBrand = next.brands[0].id;
+        if (await saveSettings(next)) { S.setupDraft = null; toast("Brand removed. Its posts stay saved."); }
+      } }, "Remove this brand") : null));
+
+  return [
+    stationHead("Setup", "Changes here shape every other page.", h("button", { class: "btn", onclick: save }, "Save setup")),
+    basics, pill, voice, goals, brands,
+    h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "Save setup"), h("button", { class: "btn btn-ghost", onclick: () => { S.setupDraft = null; render(); } }, "Discard changes")),
+  ];
+}
+
+/* ---------- public tour snapshot ---------- */
+async function publishTour() {
+  if (!S.artifact || !SKELETON) { toast("Tour publishing isn't set up yet."); return; }
+  S.publishing = true; render();
+  const b = clone(brand()); delete b.metricoolBrand;
+  const shareDraft = (i) => i.status === "ready" || i.status === "posted";
+  const snap = {
+    asOf: todayISO(), brand: b,
+    items: items().map((i) => ({ id: i.id, title: i.title, status: i.status, platform: i.platform, pillar: i.pillar, date: i.date, source: i.source, sentToMetricool: i.sentToMetricool ? "yes" : "", draft: shareDraft(i) ? i.draft : "" })),
+  };
+  const css = document.getElementById("cc-css").textContent;
+  const js = document.getElementById("cc-app").textContent;
+  const json = JSON.stringify(snap).replace(/</g, "\\u003c");
+  const html = SKELETON + HEAD_TAGS + '<style id="cc-css">' + css + "</style>" +
+    '<script type="application/json" id="cc-snapshot">' + json + "<\/script>" +
+    '<div id="app"></div><script id="cc-app">' + js + "<\/script>\n</body></html>";
+  try { await S.artifact.publish(html); toast("Public tour updated"); }
+  catch (e) {
+    S.publishing = false; S.confirmTour = false;
+    toast(e.code === "conflict" ? "A newer version just loaded. Try again." : e.code === "not_writer" || e.code === "not_granted" ? "This view can't publish." : "Couldn't publish the tour.");
+    render();
+  }
+}
+})();
+</script></body></html>
