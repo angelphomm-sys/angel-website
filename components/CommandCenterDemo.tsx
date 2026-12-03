@@ -38,7 +38,7 @@ export function CommandCenterDemo({ initialRole }: { initialRole?: string }) {
       <section aria-labelledby="data" className="flex flex-col gap-5">
         <div className="flex flex-col gap-2 max-w-[680px]">
           <h2 id="data" className="text-h3 font-display font-semibold tracking-[-0.015em] leading-tight">Getting your real numbers in</h2>
-          <p className="text-[17px] leading-relaxed">There are three ways. For a {role.label.toLowerCase()}, start with <strong>{routes[role.best].name.toLowerCase()}</strong>.</p>
+          <p className="text-[17px] leading-relaxed">{role.uses} There are three ways to bring your numbers in. For {role.plural}, the best starting point is <strong>{routes[role.best].name}</strong>.</p>
         </div>
         <ol className="grid gap-3 md:grid-cols-3">
           {role.order.map((id) => {

@@ -261,6 +261,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.kpi .tag { justify-self: start; margin-top: 4px; }
 </style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
 (() => {
   const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
@@ -271,42 +272,64 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   const voice = ["Plain words and short sentences.", "No em dashes.", "Never invent numbers, quotes, or facts.", "One call to action per post.", "Never use: elevate, unlock, leverage, seamless"];
 
   /* ---------- brands ---------- */
+  const RIQ = "Rival IQ 2025";
+  const bm = (rate, ppw, label, basis, source) => ({ rate, postsPerWeek: ppw, label, basis: basis || "followers", source: source || RIQ });
   const BR = {
-    cafe: { id: "cafe", name: "Corner Cup Coffee", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 3,
+    cafe: { id: "cafe", name: "Corner Cup Coffee", industry: "Food & Beverage", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 3,
       pillars: [{ id: "c1", name: "Behind the bar", desc: "How drinks and food get made." }, { id: "c2", name: "New on the menu", desc: "Seasonal drinks and specials." }, { id: "c3", name: "Regulars", desc: "Customers and neighbors, with permission." }, { id: "c4", name: "Events", desc: "Open mics, tastings, pop-ups." }],
       voice: voice.concat(["Sound like a friendly neighbor, not an ad."]),
       samples: "Fresh batch of cardamom buns just came out. They go fast on Saturdays, so come early.\n\nOur oat milk is now made in house. Same price, better foam.",
-      goals: [{ id: "cg1", label: "Instagram followers", target: 2500, due: iso(60), source: "followers", platform: "instagram" }, { id: "cg2", label: "Posts this month", target: 12, due: iso(26), source: "posted" }],
-      analytics: { example: true, networks: [{ platform: "instagram", followers: 1842, metrics: { reach: 9420, impressions: 15310, engagements: 688, posts: 9 } }, { platform: "facebook", followers: 615, metrics: { reach: 2210, impressions: 3050, engagements: 97, posts: 6 } }],
-        posts: [{ platform: "instagram", date: iso(-6), title: "Cardamom buns, Saturday batch", reach: 2140, engagements: 211 }, { platform: "instagram", date: iso(-3), title: "Meet Lou, here every morning since 2019", reach: 1630, engagements: 154 }, { platform: "facebook", date: iso(-2), title: "Open mic this Friday", reach: 540, engagements: 31 }],
-        bestTimes: [{ platform: "instagram", day: "Saturday", hour: "8 am" }, { platform: "facebook", day: "Thursday", hour: "6 pm" }],
-        insights: [{ kind: "working", text: "Food close-ups lead: the cardamom bun post reached 2,140 people, the most this month." }, { kind: "working", text: "Regulars posts get saved and shared. Lou's post earned 154 engagements from 1,630 reached." }, { kind: "not", text: "Facebook event posts reach few people: 540 for the open mic post." }] } },
-    bikes: { id: "bikes", name: "Trailside Bikes", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 2,
+      goals: [{ id: "cg1", label: "Instagram followers", target: 5000, due: iso(90), source: "followers", platform: "instagram" }, { id: "cg2", label: "Posts this month", target: 12, due: iso(26), source: "posted" }],
+      analytics: { example: true,
+        networks: [
+          { platform: "instagram", followers: 4200, metrics: { posts: 12, engagements: 202, reach: null, impressions: null }, benchmark: bm(0.40, 2.8, "Food & Beverage median") },
+          { platform: "facebook", followers: 1300, metrics: { posts: 8, engagements: 3, reach: null, impressions: null }, benchmark: bm(0.03, 1.9, "Food & Beverage median") }],
+        posts: [{ platform: "instagram", date: iso(-6), title: "Cardamom buns, Saturday batch", engagements: 31 }, { platform: "instagram", date: iso(-3), title: "Meet Lou, here every morning since 2019", engagements: 22 }, { platform: "facebook", date: iso(-2), title: "Open mic this Friday", engagements: 1 }],
+        insights: [
+          { kind: "note", text: "Instagram engagement per post is 0.40%, right at the Food & Beverage median." },
+          { kind: "working", text: "The cardamom bun post reached 0.74% of followers, nearly double the median." },
+          { kind: "note", text: "Posting is on pace with the industry: 2.8 a week on Instagram and 1.9 on Facebook, both the median." }] } },
+    bikes: { id: "bikes", name: "Trailside Bikes", industry: "Retail", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 5,
       pillars: [{ id: "b1", name: "Repair tips", desc: "Fixes riders can do at home." }, { id: "b2", name: "Local trails", desc: "Routes near the shop." }, { id: "b3", name: "Shop life", desc: "The team and the work." }],
       voice: voice.concat(["Talk like a mechanic who likes explaining things."]), samples: "",
-      goals: [{ id: "bg1", label: "TikTok posts this month", target: 8, due: iso(26), source: "posted", platform: "tiktok" }],
-      analytics: { example: true, networks: [{ platform: "instagram", followers: 3105, metrics: { reach: 12880, impressions: 20140, engagements: 905, posts: 7 } }, { platform: "tiktok", followers: 1290, metrics: { reach: 18400, impressions: null, engagements: 1210, posts: 5 } }],
-        posts: [{ platform: "tiktok", date: iso(-5), title: "Fix a slipping chain in 60 seconds", reach: 9800, engagements: 702 }, { platform: "instagram", date: iso(-4), title: "Three loops for a first gravel ride", reach: 3320, engagements: 240 }],
-        bestTimes: [{ platform: "tiktok", day: "Sunday", hour: "7 pm" }, { platform: "instagram", day: "Wednesday", hour: "12 pm" }],
-        insights: [{ kind: "working", text: "Quick repair videos lead on TikTok: the chain fix reached 9,800 people." }, { kind: "note", text: "Instagram trail posts get fewer views but steady saves. Keep them for planning-minded riders." }] } },
-    glow: { id: "glow", name: "Glow Notes", platforms: ["instagram", "tiktok", "youtube"], language: "English", postsPerWeek: 4,
+      goals: [{ id: "bg1", label: "TikTok posts this month", target: 11, due: iso(26), source: "posted", platform: "tiktok" }],
+      analytics: { example: true,
+        networks: [
+          { platform: "instagram", followers: 6500, metrics: { posts: 24, engagements: 250, reach: null, impressions: null }, benchmark: bm(0.16, 5.6, "Retail median") },
+          { platform: "tiktok", followers: 2100, metrics: { posts: 11, engagements: 296, reach: null, impressions: null }, benchmark: bm(1.28, 2.6, "Retail median") }],
+        posts: [{ platform: "tiktok", date: iso(-5), title: "Fix a slipping chain in 60 seconds", engagements: 71 }, { platform: "instagram", date: iso(-4), title: "Three loops for a first gravel ride", engagements: 14 }],
+        insights: [
+          { kind: "working", text: "TikTok earns 1.28% per video and Instagram 0.16% per post, both Retail medians. That's 8 times more engagement per post on TikTok." },
+          { kind: "working", text: "The chain fix video reached 3.38% of followers, more than double the Retail TikTok median." }] } },
+    glow: { id: "glow", name: "Glow Notes", industry: "Influencers", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 4,
       pillars: [{ id: "g1", name: "Tutorials", desc: "Step-by-step looks and routines." }, { id: "g2", name: "Honest reviews", desc: "What worked, what didn't, what it cost." }, { id: "g3", name: "Get ready with me", desc: "Casual, talk while I do my makeup." }, { id: "g4", name: "Skin myths", desc: "Claims checked against sources." }],
       voice: voice.concat(["Talk like a friend who tests everything first.", "Say when a product was gifted."]),
       samples: "I tried the viral peel pads for two weeks. Day 3 stung. Day 10, my texture was smoother. Would I rebuy? Only on sale.\n\nGRWM for a 7 am shoot. Five products, ten minutes, no primer.",
-      goals: [{ id: "gg1", label: "Instagram followers", target: 10000, due: iso(90), source: "followers", platform: "instagram" }, { id: "gg2", label: "Posts this month", target: 16, due: iso(26), source: "posted" }],
-      analytics: { example: true, networks: [{ platform: "instagram", followers: 8420, metrics: { reach: 41200, impressions: 66800, engagements: 3910, posts: 11 } }, { platform: "tiktok", followers: 12900, metrics: { reach: 88300, impressions: null, engagements: 7400, posts: 9 } }, { platform: "youtube", followers: 1120, metrics: { reach: null, impressions: 15600, engagements: 640, posts: 2 } }],
-        posts: [{ platform: "tiktok", date: iso(-6), title: "Peel pads, two-week honest review", reach: 31200, engagements: 2810 }, { platform: "instagram", date: iso(-4), title: "10-minute GRWM for an early shoot", reach: 12400, engagements: 1090 }, { platform: "instagram", date: iso(-1), title: "Do pores open and close? Myth check", reach: 6900, engagements: 520 }],
-        bestTimes: [{ platform: "tiktok", day: "Tuesday", hour: "8 pm" }, { platform: "instagram", day: "Sunday", hour: "10 am" }],
-        insights: [{ kind: "working", text: "Honest reviews lead: the peel pad review reached 31,200 people on TikTok." }, { kind: "working", text: "GRWM posts earn steady engagement on Instagram: 1,090 from 12,400 reached." }, { kind: "not", text: "YouTube is slow so far: 2 videos, 640 engagements this month." }] } },
-    lumen: { id: "lumen", name: "Lumen Skincare", platforms: ["instagram", "tiktok", "linkedin"], language: "English", postsPerWeek: 5,
+      goals: [{ id: "gg1", label: "Instagram followers", target: 25000, due: iso(90), source: "followers", platform: "instagram" }, { id: "gg2", label: "Posts this month", target: 16, due: iso(26), source: "posted" }],
+      analytics: { example: true,
+        networks: [
+          { platform: "instagram", followers: 18500, metrics: { posts: 19, engagements: 2039, reach: null, impressions: null }, benchmark: bm(0.58, 4.5, "Influencers median") },
+          { platform: "tiktok", followers: 24000, metrics: { posts: 9, engagements: 2398, reach: null, impressions: null }, benchmark: bm(1.11, 2.0, "Influencers median") }],
+        posts: [{ platform: "tiktok", date: iso(-6), title: "Peel pads, two-week honest review", engagements: 612 }, { platform: "instagram", date: iso(-4), title: "10-minute GRWM for an early shoot", engagements: 151 }, { platform: "instagram", date: iso(-1), title: "Do pores open and close? Myth check", engagements: 98 }],
+        insights: [
+          { kind: "note", text: "Instagram engagement per post is 0.58%, the Influencers median." },
+          { kind: "working", text: "The peel pad review reached 2.55% of followers on TikTok, more than double the 1.11% median." },
+          { kind: "note", text: "Posting 4.4 times a week on Instagram is on par with the 4.5 median." }] } },
+    lumen: { id: "lumen", name: "Lumen Skincare", industry: "Health & Beauty", platforms: ["instagram", "tiktok", "linkedin"], language: "English", postsPerWeek: 10,
       pillars: [{ id: "l1", name: "Product education", desc: "How to use each product well." }, { id: "l2", name: "Customer stories", desc: "Reviews and results, with consent." }, { id: "l3", name: "Behind the brand", desc: "Team, lab, and sourcing." }, { id: "l4", name: "Launches", desc: "New products and restocks." }],
       voice: voice.concat(["Follow the brand guide: warm, clear, no medical claims.", "Legal reviews any claim about results."]),
       samples: "Two pumps, damp skin, then moisturizer. That's the whole routine for our new serum.\n\nWhy we test every batch twice: a quick tour of our lab.",
-      goals: [{ id: "lg1", label: "Instagram followers", target: 60000, due: iso(120), source: "followers", platform: "instagram" }, { id: "lg2", label: "Engagements, last 30 days", target: 20000, due: iso(30), source: "engagements" }],
-      analytics: { example: true, networks: [{ platform: "instagram", followers: 48200, metrics: { reach: 210500, impressions: 365000, engagements: 12400, posts: 18 } }, { platform: "tiktok", followers: 31700, metrics: { reach: 402000, impressions: null, engagements: 26100, posts: 12 } }, { platform: "linkedin", followers: 5300, metrics: { reach: null, impressions: 41800, engagements: 1270, posts: 6 } }],
-        posts: [{ platform: "tiktok", date: iso(-5), title: "Serum routine in 15 seconds", reach: 120400, engagements: 8800 }, { platform: "instagram", date: iso(-3), title: "Customer story: six weeks with the barrier cream", reach: 38200, engagements: 2650 }, { platform: "linkedin", date: iso(-2), title: "Why we test every batch twice", reach: null, engagements: 410 }],
-        bestTimes: [{ platform: "tiktok", day: "Thursday", hour: "7 pm" }, { platform: "instagram", day: "Monday", hour: "11 am" }, { platform: "linkedin", day: "Tuesday", hour: "9 am" }],
-        insights: [{ kind: "working", text: "Short how-to videos lead: the serum routine reached 120,400 people on TikTok." }, { kind: "working", text: "Customer stories convert attention into engagement: 2,650 from 38,200 reached." }, { kind: "note", text: "LinkedIn reach isn't reported here, so judge it by engagements: 410 on the lab post." }] } },
+      goals: [{ id: "lg1", label: "Instagram followers", target: 60000, due: iso(120), source: "followers", platform: "instagram" }, { id: "lg2", label: "Engagements, last 30 days", target: 8000, due: iso(30), source: "engagements" }],
+      analytics: { example: true,
+        networks: [
+          { platform: "instagram", followers: 48200, metrics: { posts: 26, engagements: 1755, reach: null, impressions: null }, benchmark: bm(0.14, 6.0, "Health & Beauty median") },
+          { platform: "tiktok", followers: 31700, metrics: { posts: 14, engagements: 3773, reach: null, impressions: null }, benchmark: bm(0.85, 3.2, "Health & Beauty median") },
+          { platform: "linkedin", followers: 5300, metrics: { posts: 6, engagements: 1248, reach: null, impressions: 24000 }, benchmark: bm(5.20, null, "company page average", "impressions", "Socialinsider 2025") }],
+        posts: [{ platform: "tiktok", date: iso(-5), title: "Serum routine in 15 seconds", engagements: 1104 }, { platform: "instagram", date: iso(-3), title: "Customer story: six weeks with the barrier cream", engagements: 96 }, { platform: "linkedin", date: iso(-2), title: "Why we test every batch twice", engagements: 302, impressions: 4900 }],
+        insights: [
+          { kind: "working", text: "TikTok earns 0.85% per video against 0.14% per post on Instagram, both Health & Beauty medians." },
+          { kind: "working", text: "The serum routine video reached 3.48% of followers, about 4 times the TikTok median." },
+          { kind: "note", text: "LinkedIn engagement is 5.20% by impressions, matching Socialinsider's 2025 company-page average." }] } },
   };
 
   /* ---------- items ---------- */
@@ -332,7 +355,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       item("gl2", "glow", "10-minute GRWM for an early shoot", "posted", "instagram", "g3", -4, "GRWM for a 7 am shoot. Five products, ten minutes."),
       item("gl3", "glow", "Do pores open and close? Myth check", "posted", "instagram", "g4", -1, "Short answer: no. Here's what steam actually does."),
       item("gl4", "glow", "Drugstore vs. luxury mascara, same lash", "ready", "tiktok", "g2", 1, "One eye drugstore, one eye luxury. Can you tell?"),
-      item("gl5", "glow", "Soft glam tutorial, hooded eyes", "drafting", "youtube", "g1", 4, "", { updatedAt: old }),
+      item("gl5", "glow", "Soft glam tutorial, hooded eyes", "drafting", "instagram", "g1", 4, "", { updatedAt: old }),
       item("gl6", "glow", "SPF under makeup: what pills and what doesn't", "idea", "instagram", "g4"),
       item("gl7", "glow", "Empties: what I'd rebuy", "idea", "tiktok", "g2"),
     ],
@@ -362,8 +385,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     glow: [{ title: "Video script: Drugstore vs. luxury mascara", kind: "Video script", text: "Today I'm wearing a $9 drugstore mascara on my left eye and a $34 luxury mascara on my right. Same lashes, same curler, same lighting. After eight hours the drugstore one smudged a little under my eye. The luxury one held, but it was harder to remove. My pick: drugstore for everyday, luxury only for long shoot days. This was not sponsored and I bought both myself.",
       result: { pillar: "g2", posts: [
         { platform: "tiktok", text: "$9 vs $34 mascara, one on each eye, eight hours later. Which held up? Watch till the end. Not sponsored, bought both. #mascara #drugstoremakeup #beautyreview" },
-        { platform: "instagram", text: "$9 drugstore vs $34 luxury mascara. One on each eye, same lashes, same light.\n\nAfter eight hours: the drugstore one smudged a little. The luxury one held, but took longer to remove.\n\nMy pick: drugstore for everyday, luxury for long shoot days.\n\nNot sponsored. I bought both.\n\n#mascara #makeupreview #drugstorevsluxury" },
-        { platform: "youtube", text: "I wore a $9 drugstore mascara on one eye and a $34 luxury mascara on the other for eight hours. Same lashes, same curler, same lighting. Here's how each one held up, how hard each was to remove, and which one I'd actually rebuy. Not sponsored; I bought both myself." }],
+        { platform: "instagram", text: "$9 drugstore vs $34 luxury mascara. One on each eye, same lashes, same light.\n\nAfter eight hours: the drugstore one smudged a little. The luxury one held, but took longer to remove.\n\nMy pick: drugstore for everyday, luxury for long shoot days.\n\nNot sponsored. I bought both.\n\n#mascara #makeupreview #drugstorevsluxury" }],
         carousel: [] } }],
     lumen: [{ title: "Product page: How to use the barrier cream", kind: "Product page copy", text: "Use the barrier cream as the last step of your evening routine. Warm a pea-sized amount between your fingers and press it into damp skin. It's fragrance free and made for dry, sensitive skin. Patch test first if your skin reacts easily.",
       result: { pillar: "l1", posts: [
@@ -1122,16 +1144,24 @@ function analyst() {
   const b = brand(); const A = b.analytics; const owner = canEdit();
   const nets = A?.networks || [];
   const kpiFor = (n) => {
-    const m = n.metrics || {};
-    const er = m.engagements != null && m.reach ? (m.engagements / m.reach) * 100 : null;
+    const m = n.metrics || {}; const bm = n.benchmark;
+    const r = engRate(n);
+    const cards = [["Posts", m.posts], ["Engagements", m.engagements], ["Reach", m.reach], ["Impressions", m.impressions]]
+      .filter(([, v]) => !(A.example && v == null));
+    let compare = null;
+    if (r && bm) {
+      const ratio = r.value / bm.rate;
+      compare = h("span", { class: "tag " + (ratio >= 1.15 ? "st-posted" : ratio <= 0.85 ? "tag-ex" : "st-idea") }, ratio >= 1.15 ? "Above median" : ratio <= 0.85 ? "Below median" : "At median");
+    }
     return h("div", { class: "kpi-group" },
       h("div", { class: "kpi-h" }, h("h2", null, plat(n.platform).name), n.followers != null ? h("span", { class: "num" }, fmtNum(n.followers) + " followers") : h("span", { class: "muted" }, "followers ___")),
       h("div", { class: "kpis" },
-        [["Reach", m.reach], ["Impressions", m.impressions], ["Engagements", m.engagements], ["Posts", m.posts]].map(([l, v]) => h("div", { class: "kpi" }, h("span", { class: "label" }, l), h("span", { class: "v" + (v == null ? " blank" : "") }, fmtNum(v)))),
-        h("div", { class: "kpi" }, h("span", { class: "label" }, "Engagement rate"), h("span", { class: "v" + (er == null ? " blank" : "") }, er == null ? "___" : er.toFixed(1) + "%"), h("span", { class: "note" }, "engagements ÷ reach"))));
+        h("div", { class: "kpi" }, h("span", { class: "label" }, r ? r.label : "Engagement rate"), h("span", { class: "v" + (r ? "" : " blank") }, r ? fmtPct(r.value) : "___"), compare),
+        cards.map(([l, v]) => h("div", { class: "kpi" }, h("span", { class: "label" }, l), h("span", { class: "v" + (v == null ? " blank" : "") }, fmtNum(v))))),
+      bm ? h("p", { class: "source" }, "Benchmark: " + fmtPct(bm.rate) + (bm.basis === "impressions" ? " by impressions" : " per post") + (bm.postsPerWeek ? " and " + bm.postsPerWeek + " posts a week" : "") + ", " + bm.label + " (" + bm.source + ")." + (m.posts != null && bm.postsPerWeek ? " You posted " + (m.posts / 30 * 7).toFixed(1) + " a week." : "")) : null);
   };
 
-  const source = A && A.example ? h("p", { class: "source" }, h("span", { class: "tag tag-ex" }, "Example data"), " Made-up numbers for a sample brand. In your own version, these come from your accounts through a connector to your social tool, like Metricool or Buffer, with the time they were pulled.") : A ? h("p", { class: "source" }, "Source: Metricool, pulled " + fmtDate(A.pulledAt, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " · " + (A.period || "last 30 days") + ". ",
+  const source = A && A.example ? h("p", { class: "source" }, h("span", { class: "tag tag-ex" }, "Example data"), " A sample brand set to its industry's median results, from Rival IQ's 2025 benchmark report (brands with 25,000 to 1,000,000 Facebook fans) and Socialinsider's 2025 LinkedIn study. In your own version, your real numbers come in through a connector to your social tool, with the time they were pulled.") : A ? h("p", { class: "source" }, "Source: Metricool, pulled " + fmtDate(A.pulledAt, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " · " + (A.period || "last 30 days") + ". ",
       A.dropped ? h("span", { class: "flag" }, A.dropped + " values couldn't be matched to Metricool's response and show as ___.") : h("span", { class: "ok" }, "Every number matched Metricool's response.")) : null;
 
   const refresh = owner && !S.demo ? h("div", { class: "row" },
@@ -1157,14 +1187,23 @@ function analyst() {
 
   const planned = items();
   const posts = A?.posts || [];
+  const showReach = posts.some((p) => p.reach != null);
+  const postRate = (p) => {
+    const n = nets.find((x) => x.platform === p.platform);
+    if (!n || p.engagements == null) return null;
+    if (n.benchmark?.basis === "impressions") return p.impressions ? (p.engagements / p.impressions) * 100 : null;
+    return n.followers ? (p.engagements / n.followers) * 100 : null;
+  };
   const table = posts.length ? h("section", { class: "panel" }, h("h2", null, "Recent posts"),
     h("div", { class: "table-wrap" }, h("table", null,
-      h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Where"), h("th", null, "Date"), h("th", { class: "n" }, "Reach"), h("th", { class: "n" }, "Engagements"), h("th", null, "Planned here"))),
+      h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Where"), h("th", null, "Date"), showReach ? h("th", { class: "n" }, "Reach") : null, h("th", { class: "n" }, "Engagements"), h("th", { class: "n" }, "Rate"), h("th", null, "Planned here"))),
       h("tbody", null, posts.map((p) => {
         const match = planned.find((i) => i.date === p.date && i.platform === p.platform);
-        return h("tr", null, h("td", null, p.title || "Untitled"), h("td", null, plat(p.platform).name), h("td", { class: "num" }, fmtDate(p.date)), h("td", { class: "n" }, fmtNum(p.reach)), h("td", { class: "n" }, fmtNum(p.engagements)),
+        const pr = postRate(p);
+        return h("tr", null, h("td", null, p.title || "Untitled"), h("td", null, plat(p.platform).name), h("td", { class: "num" }, fmtDate(p.date)), showReach ? h("td", { class: "n" }, fmtNum(p.reach)) : null, h("td", { class: "n" }, fmtNum(p.engagements)), h("td", { class: "n" }, pr == null ? "___" : fmtPct(pr)),
           h("td", null, match ? h("span", { class: "tag tag-ice" }, pillarById(match.pillar)?.name || "Yes") : h("span", { class: "muted" }, "No")));
-      }))))) : null;
+      }))),
+      h("p", { class: "note" }, "Rate is a post's engagements divided by followers" + (nets.some((x) => x.benchmark?.basis === "impressions") ? " (by impressions on LinkedIn)" : "") + "."))) : null;
 
   const gl = b.goals || [];
   const goalPanel = h("section", { class: "panel", "aria-label": "Goals" },
@@ -1183,6 +1222,17 @@ function analyst() {
     source, connect, nets.map(kpiFor), newAcct, insights, best, goalPanel, table,
   ];
 }
+/* Engagement per post as a share of followers, the way Rival IQ benchmarks it.
+   LinkedIn benchmarks (Socialinsider) use impressions instead. Falls back to reach when followers are missing. */
+function engRate(n) {
+  const m = n.metrics || {};
+  if (m.engagements == null) return null;
+  if (n.benchmark?.basis === "impressions") return m.impressions ? { value: (m.engagements / m.impressions) * 100, label: "Engagement rate by impressions" } : null;
+  if (n.followers && m.posts) return { value: (m.engagements / m.posts / n.followers) * 100, label: "Engagement per post" };
+  if (m.reach) return { value: (m.engagements / m.reach) * 100, label: "Engagement rate by reach" };
+  return null;
+}
+function fmtPct(v) { if (v == null) return "___"; return (v >= 0.1 ? v.toFixed(2) : v.toFixed(3).replace(/0$/, "")) + "%"; }
 const GOAL_SOURCES = [
   { id: "manual", name: "I'll update it myself" },
   { id: "posted", name: "Posts marked Posted in the Planner" },

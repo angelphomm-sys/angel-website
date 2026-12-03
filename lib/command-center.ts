@@ -23,8 +23,11 @@ export const routes: Record<RouteId, { name: string; what: string; effort: strin
 export type Role = {
   id: RoleId;
   label: string;
+  plural: string;
   who: string;
   sample: string;
+  // What teams this size tend to use already, with the evidence noted in RESEARCH.md (command-center project).
+  uses: string;
   best: RouteId;
   order: RouteId[];
   notes: Record<RouteId, string>;
@@ -33,27 +36,30 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    id: "creator", label: "Creator", who: "You post for yourself.", sample: "a sample beauty creator",
+    id: "creator", label: "Creator", plural: "creators", who: "You post for yourself, usually as a team of one.", sample: "a sample beauty creator",
+    uses: "Instagram Insights and TikTok Studio show your own numbers for free. A connector puts them in one place.",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
       connector: "Pick a tool from the list below. vidIQ covers YouTube, Instagram, and TikTok. Metricool covers those and more, and has a free plan.",
-      export: "Instagram and TikTok let you download your own stats. Fine for a one-time look, but you redo it every time.",
+      export: "Meta Business Suite exports Instagram results as a file, and TikTok's desktop analytics has an export button. Fine for a monthly check, but you repeat it each time.",
       api: "Not worth it for your own accounts. It takes a developer, and Meta reviews the app first.",
     },
-    watch: ["Instagram has to be a Creator or Business account.", "Claude's free plan runs one connector at a time.", "New account? Post steadily for a few weeks before reading much into the numbers."],
+    watch: ["Instagram has to be a Creator or Business account.", "Claude's free plan uses one connector at a time.", "With a new account, post steadily for a few weeks before drawing conclusions."],
   },
   {
-    id: "business", label: "Small business owner", who: "You run the business and the social.", sample: "a sample coffee shop",
+    id: "business", label: "Small business owner", plural: "small business owners", who: "You run the business and its social accounts, often with a small team.", sample: "a sample coffee shop",
+    uses: "Meta Business Suite is free for Instagram and Facebook. Buffer and Later are low-cost schedulers built for small teams.",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
       connector: "Pick the tool that matches where you post, from the list below. Metricool has a free plan. Windsor.ai also reads Google Business Profile reviews.",
-      export: "Works if you only check numbers once a month.",
+      export: "Meta Business Suite is free and exports your Instagram and Facebook results as a file. Works well if you check numbers once a month.",
       api: "Skip it unless you already pay a developer.",
     },
     watch: ["Connect the business's own accounts, not your personal ones.", "Free plans limit how much history you see and how many posts you can schedule.", "Check which platforms a tool's free plan includes before you count on it."],
   },
   {
-    id: "inhouse", label: "In-house social team", who: "You manage a company's accounts.", sample: "a sample skincare brand's team",
+    id: "inhouse", label: "In-house social team", plural: "in-house teams", who: "You manage social for a company with a marketing team.", sample: "a sample skincare brand's team",
+    uses: "Many larger brands run on Sprout Social or Sprinklr. Sprinklr alone serves more than 1,600 enterprises.",
     best: "export", order: ["export", "connector", "api"],
     notes: {
       export: "Download a report from the tool your team already uses and upload it to Claude. No IT setup, and you choose exactly what's shared.",
@@ -63,7 +69,8 @@ export const roles: Role[] = [
     watch: ["Check your company's rules on AI tools before connecting any work account.", "Ask IT which account should own each connection, so access doesn't leave when someone does.", "Brand and legal review still apply to every draft."],
   },
   {
-    id: "agency", label: "Agency or freelancer", who: "You run accounts for clients.", sample: "two sample client brands",
+    id: "agency", label: "Agency or freelancer", plural: "agencies and freelancers", who: "You manage social accounts for several clients.", sample: "two sample client brands",
+    uses: "You need one tool that holds many brands, plus client approvals and reports.",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
       connector: "Pick a tool that holds several brands in one account. Metricool's paid plans do, and Supermetrics and Funnel pull many clients' sources together.",
