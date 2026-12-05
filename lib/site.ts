@@ -139,12 +139,12 @@ export const workLinks: Record<Discipline, string> = {
   program: "See the work →",
 };
 
-// Where a piece came from, shown on every card: paid client work, spec work, a self-initiated concept, or a class assignment.
+// Where a piece came from, shown on every card: paid client work, spec work, a self-initiated concept, or a class project.
 export const provenance = {
   client: "client work",
   spec: "spec work",
   concept: "concept, self-initiated",
-  class: "school project",
+  class: "class project",
   "class-client": "class project, real client",
 } as const;
 export type Provenance = keyof typeof provenance;

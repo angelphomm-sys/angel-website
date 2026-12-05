@@ -302,7 +302,7 @@ const allWork: WorkItem[] = [
     metric: "goal: 5 orders a day",
     channel: "Landing page · Canva",
     lane: "brand",
-    client: "Kent's Camera Castle, a class assignment for Digital Marketing 3660",
+    client: "Kent's Camera Castle, a class project for Digital Marketing 3660",
     preview: { poster: "/images/work/kents-laptop.jpg", focus: "50% 50%" },
     caseStudy: {
       brief: {

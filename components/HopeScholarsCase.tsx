@@ -40,7 +40,7 @@ const pieces: Piece[] = [
     id: "workshop",
     label: "Support scholars",
     title: "LinkedIn banner workshop",
-    made: "A 9-slide deck for a 10-minute LinkedIn banner workshop, presented by a fellow student at a monthly Hope Scholars meeting.",
+    made: "A 9-slide deck for a 10-minute LinkedIn banner workshop, presented by another Hope Scholars member at a monthly meeting.",
     cols: 2,
     shots: [
       { src: "/images/case/linkedin-banner-workshop/02-why.jpg", alt: "Slide: Your Story Starts At The Top, comparing a default LinkedIn banner with a designed one", ratio: slideRatio },
