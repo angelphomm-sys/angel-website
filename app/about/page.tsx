@@ -7,6 +7,7 @@ import { TrackLink } from "@/components/Track";
 import { Shelf } from "@/components/Shelf";
 import { shelf } from "@/lib/shelf";
 import { BrandMark } from "@/components/Logo";
+import { ResumeButton, ResumePreview } from "@/components/ResumePreview";
 
 export const metadata: Metadata = pageMeta({ title: "About Angel Phommachan · Digital Marketing Specialist in Utah", absolute: true, description: "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content.", path: "/about" });
 
@@ -24,8 +25,8 @@ function Section({ title, aside, children, id }: { title: string; aside?: React.
 }
 
 // Kept short on purpose (2026-11-29, Angel's call): the intro with two calls to action, then what I bring to a team.
-// The résumé is the download button; contact lives on /contact. Experience, certifications, stack, and the
-// résumé preview came off this page.
+// Contact lives on /contact. Experience, certifications, and stack came off this page.
+// The résumé is back as a small preview that opens a full view with the PDF download (Angel, 2026-12-04).
 
 // Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
 const bring = [
@@ -55,7 +56,7 @@ export default function About() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <TrackLink event="cta_about_contact" href="/contact" className="bg-accent text-cream rounded-full px-6 py-3.5 text-[15px] font-semibold hover:bg-accent-deep transition-colors whitespace-nowrap">Let&rsquo;s talk →</TrackLink>
-            <TrackLink event="resume_download" href="/Angel_Phommachan_Resume.pdf" download className="rounded-full px-6 py-3.5 text-[15px] font-semibold border-2 border-ink hover:bg-ink hover:text-cream transition-colors whitespace-nowrap">Download my résumé ↓</TrackLink>
+            <ResumeButton className="rounded-full px-6 py-3.5 text-[15px] font-semibold border-2 border-ink hover:bg-ink hover:text-cream transition-colors whitespace-nowrap" />
           </div>
           {/* The 60-second video, once it exists. Nothing shows until NEXT_PUBLIC_ABOUT_VIDEO_ID is set. */}
           {videoId && (
@@ -84,6 +85,10 @@ export default function About() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      <Section title="My résumé" id="resume">
+        <ResumePreview />
       </Section>
 
 
