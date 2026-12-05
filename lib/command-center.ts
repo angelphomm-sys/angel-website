@@ -3,7 +3,7 @@
 // analytics and 20 scheduled posts a month; Claude Free = one connector at a time), Supermetrics' source list
 // (includes Sprout Social and Sprinklr), Meta's App Review docs for the Instagram API, and LinkedIn's
 // Community Management API access docs (application review + verified company page).
-// Connector list checked against Claude's connector directory on 2026-12-03. No Hootsuite, Sprout Social,
+// Connector list checked against Claude's connector directory on 2026-12-03 (search tools added 2026-12-04). No Hootsuite, Sprout Social,
 // Later, or Planable connector was listed; Sprout and Sprinklr data can come through Supermetrics.
 
 export const KIT_URL = "/projects/command-center/kit";
@@ -100,7 +100,8 @@ export const connectors: Connector[] = [
   { name: "Ordinal", covers: "LinkedIn posts and their numbers, built for B2B teams.", fit: "For companies that sell to other businesses.", industries: ["b2b"] },
   { name: "Typefully", covers: "Writing and scheduling for X, LinkedIn, Substack, Threads, Bluesky, and Mastodon.", fit: "For founders, consultants, and newsletter writers.", industries: ["b2b", "creator"] },
   { name: "HubSpot", covers: "Social post numbers inside HubSpot, next to your contacts and campaigns.", fit: "For companies that already run on HubSpot.", industries: ["b2b"], roles: ["inhouse"] },
-  { name: "vidIQ", covers: "Stats and research for YouTube, Instagram, and TikTok.", fit: "For video creators.", industries: ["creator"] },
+  { name: "vidIQ", covers: "Stats for YouTube, Instagram, and TikTok, plus breakout posts and trending TikTok sounds.", fit: "For video creators, and for backing ideas with what's trending.", industries: ["creator"] },
+  { name: "Ahrefs, Semrush, or Ubersuggest", covers: "Monthly searches and keyword difficulty for your topics.", fit: "Backs idea suggestions with what people search for.", industries: ["local", "store", "b2b", "creator"] },
   { name: "Supermetrics", covers: "Ads and social numbers in one place, including data from Sprout Social and Sprinklr.", fit: "For agencies and teams pulling from many tools.", industries: [], roles: ["agency", "inhouse"] },
   { name: "Funnel", covers: "Marketing numbers from many sources at once.", fit: "For larger teams with many channels.", industries: [], roles: ["agency", "inhouse"] },
   { name: "Adspirer", covers: "Ad results across Google, Meta, TikTok, LinkedIn, and more.", fit: "For anyone running paid ads.", industries: ["store"], roles: ["agency", "inhouse"] },

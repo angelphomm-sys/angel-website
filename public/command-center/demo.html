@@ -332,6 +332,21 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .review-box { display: grid; gap: 10px; padding: 12px; border-radius: var(--r); background: var(--t-purple); color: var(--t-purple-i); }
 .review-box label { color: var(--t-purple-i); }
 .review-box .note { color: var(--t-purple-i); }
+.growth { display: grid; gap: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.growth:first-of-type { border-top: 0; }
+.growth-svg svg { width: 100%; height: auto; display: block; }
+.pv-mwrap { position: relative; }
+.pv-hook { position: absolute; left: 8px; right: 8px; top: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; font-weight: 600; padding: 4px 8px; border-radius: 6px; text-align: center; }
+.hook-line { display: grid; gap: 2px; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0; }
+
+/* Evidence chips on idea suggestions */
+.evidence { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.ev { font-size: 12px; line-height: 1.4; padding: 2px 8px; border-radius: 4px; background: var(--t-gray); color: var(--t-gray-i); max-width: 100%; }
+.ev b { font-weight: 600; }
+.ev-search { background: var(--t-green); color: var(--t-green-i); }
+.ev-trend { background: var(--t-yellow); color: var(--t-yellow-i); }
+.ev-results { background: var(--t-blue); color: var(--t-blue-i); }
+.ev-src { opacity: .8; }
 </style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
 (() => {
   const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
@@ -340,6 +355,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   const now = new Date().toISOString();
   const since = (n) => new Date(Date.now() - n * 864e5).toISOString();
   const item = (id, brand, title, status, platform, pillar, day, draft, extra) => Object.assign({ id, brand, title, status, platform, pillar, date: day == null ? "" : iso(day), time: day == null ? "" : "10:00", draft: draft || "", source: "", sentToMetricool: "", createdAt: old, updatedAt: now }, extra || {});
+  const MONTH = iso(0).slice(0, 8) + "01";
   const voice = ["Plain words and short sentences.", "No em dashes.", "Never invent numbers, quotes, or facts.", "One call to action per post.", "Never use: elevate, unlock, leverage, seamless"];
 
   /* ---------- brands ---------- */
@@ -350,7 +366,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       pillars: [{ id: "c1", name: "Behind the bar", desc: "How drinks and food get made." }, { id: "c2", name: "New on the menu", desc: "Seasonal drinks and specials." }, { id: "c3", name: "Regulars", desc: "Customers and neighbors, with permission." }, { id: "c4", name: "Events", desc: "Open mics, tastings, pop-ups." }],
       voice: voice.concat(["Sound like a friendly neighbor, not an ad."]),
       samples: "Fresh batch of cardamom buns just came out. They go fast on Saturdays, so come early.\n\nOur oat milk is now made in house. Same price, better foam.",
-      goals: [{ id: "cg1", label: "Instagram followers", target: 5000, due: iso(90), source: "followers", platform: "instagram" }, { id: "cg2", label: "Posts this month", target: 12, due: iso(26), source: "posted" }],
+      goals: [{ id: "cg1", label: "Instagram followers", target: 5000, due: iso(90), source: "followers", platform: "instagram" }, { id: "cg2", label: "Posts this month", target: 12, due: iso(26), source: "posted", since: MONTH }],
       analytics: { example: true,
         networks: [
           { platform: "instagram", followers: 4200, metrics: { posts: 12, engagements: 202, reach: null, impressions: null }, benchmark: bm(0.40, 2.8, "Food & Beverage median") },
@@ -363,7 +379,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     bikes: { id: "bikes", brief: { positioning: "A repair-first bike shop that helps riders fix things themselves.", persona: "Commuters and weekend gravel riders who would rather learn a fix than wait a week.", offers: "Free tire pressure checks. Same-day tune-ups.", avoid: "Never shame riders for skipped maintenance. No knocking other brands.", worked: "" }, name: "Trailside Bikes", industry: "Retail", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 5,
       pillars: [{ id: "b1", name: "Repair tips", desc: "Fixes riders can do at home." }, { id: "b2", name: "Local trails", desc: "Routes near the shop." }, { id: "b3", name: "Shop life", desc: "The team and the work." }],
       voice: voice.concat(["Talk like a mechanic who likes explaining things."]), samples: "",
-      goals: [{ id: "bg1", label: "TikTok posts this month", target: 11, due: iso(26), source: "posted", platform: "tiktok" }],
+      goals: [{ id: "bg1", label: "TikTok posts this month", target: 11, due: iso(26), source: "posted", platform: "tiktok", since: MONTH }],
       analytics: { example: true,
         networks: [
           { platform: "instagram", followers: 6500, metrics: { posts: 24, engagements: 250, reach: null, impressions: null }, benchmark: bm(0.16, 5.6, "Retail median") },
@@ -376,7 +392,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       pillars: [{ id: "g1", name: "Tutorials", desc: "Step-by-step looks and routines." }, { id: "g2", name: "Honest reviews", desc: "What worked, what didn't, what it cost." }, { id: "g3", name: "Get ready with me", desc: "Casual, talk while I do my makeup." }, { id: "g4", name: "Skin myths", desc: "Claims checked against sources." }],
       voice: voice.concat(["Talk like a friend who tests everything first.", "Say when a product was gifted."]),
       samples: "I tried the viral peel pads for two weeks. Day 3 stung. Day 10, my texture was smoother. Would I rebuy? Only on sale.\n\nGRWM for a 7 am shoot. Five products, ten minutes, no primer.",
-      goals: [{ id: "gg1", label: "Instagram followers", target: 25000, due: iso(90), source: "followers", platform: "instagram" }, { id: "gg2", label: "Posts this month", target: 16, due: iso(26), source: "posted" }],
+      goals: [{ id: "gg1", label: "Instagram followers", target: 25000, due: iso(90), source: "followers", platform: "instagram" }, { id: "gg2", label: "Posts this month", target: 16, due: iso(26), source: "posted", since: MONTH }],
       analytics: { example: true,
         networks: [
           { platform: "instagram", followers: 18500, metrics: { posts: 19, engagements: 2039, reach: null, impressions: null }, benchmark: bm(0.58, 4.5, "Influencers median") },
@@ -424,16 +440,16 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       item("bk5", "bikes", "Holiday tune-up special", "review", "instagram", "b1", 6, "Book a tune-up before the holidays and ride into the new year ready.", { reviewer: "Shop manager", reviewSince: since(4) }),
     ],
     glow: [
-      item("gl1", "glow", "Peel pads, two-week honest review", "posted", "tiktok", "g2", -6, "I tried the viral peel pads for two weeks. Here's what happened."),
+      item("gl1", "glow", "Peel pads, two-week honest review", "posted", "tiktok", "g2", -6, "I tried the viral peel pads for two weeks. Here's what happened.", { hook: "Day 3 stung. Day 10 surprised me." }),
       item("gl2", "glow", "10-minute GRWM for an early shoot", "posted", "instagram", "g3", -4, "GRWM for a 7 am shoot. Five products, ten minutes."),
       item("gl3", "glow", "Do pores open and close? Myth check", "posted", "instagram", "g4", -1, "Short answer: no. Here's what steam actually does."),
-      item("gl4", "glow", "Drugstore vs. luxury mascara, same lash", "ready", "tiktok", "g2", 1, "One eye drugstore, one eye luxury. Can you tell?"),
+      item("gl4", "glow", "Drugstore vs. luxury mascara, same lash", "ready", "tiktok", "g2", 1, "One eye drugstore, one eye luxury. Can you tell?", { hook: "$9 or $34? Guess before the end." }),
       item("gl5", "glow", "Soft glam tutorial, hooded eyes", "drafting", "instagram", "g1", 4, "", { updatedAt: old }),
       item("gl6", "glow", "SPF under makeup: what pills and what doesn't", "idea", "instagram", "g4"),
       item("gl7", "glow", "Empties: what I'd rebuy", "idea", "tiktok", "g2"),
     ],
     lumen: [
-      item("lm1", "lumen", "Serum routine in 15 seconds", "posted", "tiktok", "l1", -5, "Two pumps, damp skin, then moisturizer."),
+      item("lm1", "lumen", "Serum routine in 15 seconds", "posted", "tiktok", "l1", -5, "Two pumps, damp skin, then moisturizer.", { hook: "The whole routine takes 15 seconds." }),
       item("lm2", "lumen", "Customer story: six weeks with the barrier cream", "posted", "instagram", "l2", -3, "Six weeks in, Maya shares her routine. Shared with her permission."),
       item("lm3", "lumen", "Why we test every batch twice", "posted", "linkedin", "l3", -2, "A look inside our lab, and why every batch is tested twice."),
       item("lm4", "lumen", "Restock: barrier cream", "ready", "instagram", "l4", 0, "The barrier cream is back in stock."),
@@ -468,11 +484,57 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
         carousel: [{ headline: "One step, every evening", body: "The barrier cream goes last in your routine." }, { headline: "Pea-sized is enough", body: "Warm it between your fingers first." }, { headline: "Press, don't rub", body: "Damp skin helps it spread evenly." }, { headline: "Made for sensitive skin", body: "Fragrance free. Patch test if your skin reacts easily." }, { headline: "Questions about your routine?", body: "Send us a message. Our team answers every one." }] } }],
   };
 
+  /* Search numbers: Ahrefs Keywords Explorer, US, pulled 2026-12-04. Sound: vidIQ TikTok trending sounds, tracked 2026-11-20 to 2026-12-03.
+     These are real readings. The brands and their own results are examples. */
+  const AH = (label, value) => ({ kind: "search", label, value, unit: "searches a month", tool: "Ahrefs", asOf: "2026-12-04", country: "US" });
+  const MINE = (label, value) => ({ kind: "results", label, value, unit: "engagements", tool: "Metricool", example: true });
   const SUG = {
-    cafe: [{ title: "Barista picks: what we drink on our break", pillar: "c1", platform: "instagram", why: "Behind the bar has the fewest planned posts.", used: ["positioning", "worked"] }, { title: "Ask our regulars: one-word review of the new latte", pillar: "c3", platform: "instagram", why: "Regulars posts got the most engagement last month.", used: ["persona", "worked"] }, { title: "Recap video of Friday's open mic", pillar: "c4", platform: "facebook", why: "Event posts so far only announce; a recap shows what people missed.", used: ["persona"] }],
-    bikes: [{ title: "The one tool every rider should carry", pillar: "b1", platform: "tiktok", why: "Repair tips are your strongest TikTok topic.", used: ["positioning", "persona"] }, { title: "Shop dog of the month", pillar: "b3", platform: "instagram", why: "Shop life has no posts yet.", used: ["positioning"] }],
-    glow: [{ title: "Rating my followers' routines", pillar: "g1", platform: "tiktok", why: "Tutorials are underplanned this week.", used: ["persona"] }, { title: "Is micellar water enough? Myth check", pillar: "g4", platform: "instagram", why: "Myth checks are a pillar with one post so far.", used: ["avoid", "positioning"] }],
-    lumen: [{ title: "Customer story: switching from fragranced products", pillar: "l2", platform: "instagram", why: "Customer stories led engagement last month.", used: ["worked", "persona"] }, { title: "Lab tour, part two: the stability test", pillar: "l3", platform: "linkedin", why: "Behind the brand works on LinkedIn; one post so far.", used: ["positioning", "worked"] }],
+    cafe: [
+      { title: "How we make an oat milk latte, start to finish", pillar: "c1", platform: "instagram", why: "People search for it, and you make the oat milk in house.", hook: "", used: ["offers", "positioning"], evidence: [AH("oat milk latte", 1900)] },
+      { title: "Cardamom buns: the Saturday bake in 30 seconds", pillar: "c2", platform: "instagram", why: "Your best post last month, and steady search interest.", hook: "6 am, 48 buns, gone by noon.", used: ["offers", "worked"], evidence: [MINE("Cardamom buns, Saturday batch", 31), AH("cardamom bun", 1200)] },
+      { title: "What you'll learn in our latte art class", pillar: "c4", platform: "instagram", why: "Answers what people ask before they sign up.", hook: "", used: ["persona"], evidence: [AH("latte art class", 500)] },
+      { title: "Ask our regulars: one-word review of the new latte", pillar: "c3", platform: "instagram", why: "Regulars posts get saves, per your Brief.", hook: "", used: ["persona", "worked"], evidence: [MINE("Meet Lou, here every morning since 2019", 22)] },
+    ],
+    bikes: [
+      { title: "Winter tire pressure: road vs. gravel", pillar: "b1", platform: "tiktok", why: "High search demand, and it's your strongest TikTok topic.", hook: "Your tires lost air overnight. Here's why.", used: ["positioning", "persona"], evidence: [AH("bike tire pressure", 1900)] },
+      { title: "The one multi tool every rider should carry", pillar: "b1", platform: "tiktok", why: "Matches a search with low difficulty and fits fix-it-yourself riders.", hook: "One tool. Six fixes. Fits in a jersey pocket.", used: ["positioning", "persona"], evidence: [AH("bike multi tool", 700)] },
+      { title: "Shop dog of the month", pillar: "b3", platform: "instagram", why: "Shop life has no posts yet.", hook: "", used: ["positioning"], evidence: [] },
+    ],
+    glow: [
+      { title: "Micellar water: what it can and can't do", pillar: "g4", platform: "tiktok", why: "A huge search with low difficulty. Myth checks have one post so far.", hook: "Micellar water isn't a full cleanse. Here's when it is.", used: ["avoid", "positioning"], evidence: [AH("micellar water", 90000)] },
+      { title: "The $9 drugstore mascara that held up for 8 hours", pillar: "g2", platform: "tiktok", why: "Follows up your mascara test, with a sound that fits beauty reviews.", hook: "I wore this $9 mascara for 8 hours.", used: ["samples", "voice"], evidence: [AH("drugstore mascara", 900), { kind: "trend", label: "beauty finds routine", value: 75, unit: "TikToks a day using this sound", tool: "vidIQ", asOf: "2026-12-03" }] },
+      { title: "Two-week test: rating your routines", pillar: "g1", platform: "tiktok", why: "Two-week tests are your best format.", hook: "You sent me your routines. I tried three.", used: ["persona", "worked"], evidence: [MINE("Peel pads, two-week honest review", 612)] },
+    ],
+    lumen: [
+      { title: "Barrier cream: who it's for, in one minute", pillar: "l1", platform: "tiktok", why: "The product people search for most, and how-to videos lead your results.", hook: "Who actually needs a barrier cream?", used: ["offers", "worked", "avoid"], evidence: [AH("barrier cream", 11000), MINE("Serum routine in 15 seconds", 1104)] },
+      { title: "Customer story: switching to fragrance-free", pillar: "l2", platform: "instagram", why: "Customer stories work for you, and people search this exact phrase.", hook: "", used: ["worked", "persona"], evidence: [AH("fragrance free skincare", 1000)] },
+      { title: "Lab tour, part two: the stability test", pillar: "l3", platform: "linkedin", why: "Behind the brand works on LinkedIn; one post so far.", hook: "", used: ["positioning", "worked"], evidence: [MINE("Why we test every batch twice", 302)] },
+    ],
+  };
+
+  /* Plan my week: example drafts written from each brand's brief. */
+  const WEEK = {
+    cafe: [
+      { platform: "instagram", pillar: "c1", title: "Oat milk latte, start to finish", caption: "Oats, water, a pinch of salt. That's our oat milk. Here's how it becomes your latte, start to finish. Ask for a side-by-side sample next visit.", hook: "", used: ["offers"] },
+      { platform: "facebook", pillar: "c4", title: "Latte art class: seats open", caption: "Our next latte art class has seats open. One hour, behind our bar, you pour your own. Sign up at the register.", hook: "", used: ["persona"] },
+      { platform: "instagram", pillar: "c3", title: "Regulars: what's your usual?", caption: "We asked our morning regulars for their usual order in one word. Most popular answer: cortado. What's yours?", hook: "", used: ["persona", "worked"] },
+    ],
+    bikes: [
+      { platform: "tiktok", pillar: "b1", title: "Check tire pressure in 20 seconds", caption: "Cold air drops tire pressure. Check it weekly and stay inside the range on your sidewall. Free checks at the shop. #bikerepair", hook: "Your tires lost air overnight. Here's why.", used: ["offers", "positioning"] },
+      { platform: "instagram", pillar: "b2", title: "Winter loop: the river path", caption: "Our favorite winter loop starts at the river path. Flat, lit, and about 20 minutes from the shop.", hook: "", used: ["persona"] },
+      { platform: "tiktok", pillar: "b1", title: "Multi tool: six fixes", caption: "One multi tool covers most roadside fixes. Here are the six we use most. #bikerepair #gravelbike", hook: "One tool. Six fixes. Fits in a jersey pocket.", used: ["positioning"] },
+      { platform: "instagram", pillar: "b3", title: "Meet the new mechanic", caption: "Say hi to our newest mechanic. Ask for a same-day tune-up and you might meet in person.", hook: "", used: ["offers"] },
+    ],
+    glow: [
+      { platform: "tiktok", pillar: "g4", title: "Micellar water: enough on its own?", caption: "Micellar water removes light makeup well. Wearing SPF and long-wear foundation? Follow with a cleanser. Not sponsored. #skincaretips", hook: "Micellar water isn't a full cleanse. Here's when it is.", used: ["avoid", "voice"] },
+      { platform: "instagram", pillar: "g2", title: "Empties: what I'd rebuy", caption: "Five empties this month. Two I'd rebuy, three I wouldn't. Prices and reasons in the slides. Bought all five myself.", hook: "Five empties. I'd rebuy two.", used: ["offers", "voice"] },
+      { platform: "tiktok", pillar: "g1", title: "Hooded eyes: soft glam in 5 steps", caption: "Soft glam for hooded eyes in five steps. Every product is linked in my bio. Not sponsored.", hook: "Hooded eyes? Skip the crease. Do this.", used: ["persona"] },
+    ],
+    lumen: [
+      { platform: "tiktok", pillar: "l1", title: "Barrier cream: who it's for", caption: "Dry, sensitive skin that feels tight by evening? That's who our barrier cream is for. Patch test first. #sensitiveskin", hook: "Who actually needs a barrier cream?", used: ["offers", "avoid"] },
+      { platform: "instagram", pillar: "l2", title: "Customer story: going fragrance-free", caption: "Why one customer switched to a fragrance-free routine, in her words. Shared with her permission.", hook: "", used: ["worked", "avoid"] },
+      { platform: "linkedin", pillar: "l3", title: "Lab tour, part two", caption: "Part two of our lab tour: the stability test every batch goes through before it ships.", hook: "", used: ["positioning"] },
+    ],
   };
 
   const ROLES = {
@@ -509,15 +571,18 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   }
 
   window.CC_DEMO = {
-    role, version: 4, storageKey: "cc-demo-" + role, bannerText: R.banner,
+    role, version: 5, storageKey: "cc-demo-" + role, bannerText: R.banner,
     seed: () => {
       const brands = R.brands.map((k) => Object.assign(JSON.parse(JSON.stringify(BR[k])), { approvals: !!R.approvals }));
+      /* Example follower history: four monthly pulls ending today. */
+      brands.forEach((b) => { const nets = b.analytics?.networks || []; b.history = [[-90, 0.93], [-60, 0.955], [-30, 0.98], [0, 1]].map(([d, f]) => ({ date: iso(d), example: true, nets: nets.map((n) => ({ platform: n.platform, followers: Math.round(n.followers * f), engagements: null })) })); });
       const list = R.brands.flatMap((k) => ITEMS[k].map((x) => JSON.parse(JSON.stringify(x))))
         .map((x) => (x.status === "review" && !R.approvals ? Object.assign(x, { status: "drafting", reviewer: "", reviewSince: "" }) : x));
       return { settings: { activeBrand: R.brands[0], label: R.label, brands }, items: withMedia(list, brands) };
     },
     repurpose: (brandId) => REP[brandId] || [],
-    suggestions: (brandId) => SUG[brandId] || [],
+    suggestions: (brandId) => JSON.parse(JSON.stringify(SUG[brandId] || [])),
+    week: (brandId) => JSON.parse(JSON.stringify(WEEK[brandId] || [])),
   };
 })();
 </script><script id="cc-app">(() => {
@@ -534,12 +599,19 @@ const DEMO = window.CC_DEMO || null;
 const MC = "Metricool Social Media Management";
 const MC_READ = ["getBrandSettings", "getAnalyticsAvailableMetrics", "getAnalyticsDataByMetrics", "getBestTimeToPostByNetwork", "getScheduledPosts"];
 const MC_WRITE = "createScheduledPost";
+/* Research sources for idea suggestions. Server names match Claude's connector directory; tool names are each connector's own. */
+const RESEARCH = {
+  search: { server: "Ahrefs", label: "Ahrefs", kind: "Search demand", tools: ["keywords-explorer-matching-terms", "keywords-explorer-overview"],
+    guide: 'Use keywords-explorer-matching-terms with {"keywords":[seed],"country":CC,"select":["keyword","volume","difficulty"],"order_by":["volume:desc"],"limit":10}. Add "terms":"questions" for question searches. Two or three calls at most.' },
+  trend: { server: "vidIQ", label: "vidIQ", kind: "Social trends", tools: ["vidiq_instagram_tiktok_outlier_search", "vidiq_tiktok_trending_sound_search", "vidiq_keyword_research"],
+    guide: "Use vidiq_instagram_tiktok_outlier_search (query = a seed topic, audienceQuery in its required format built from the persona) for posts that beat their creator's usual views. For TikTok brands, vidiq_tiktok_trending_sound_search with query = the niche. For YouTube, vidiq_keyword_research. Two or three calls at most." },
+};
 
 const STATUSES = [
   { id: "idea", name: "Idea" },
-  { id: "drafting", name: "Drafting" },
+  { id: "drafting", name: "Draft" },
   { id: "ready", name: "Ready" },
-  { id: "posted", name: "Posted" },
+  { id: "posted", name: "Published" },
 ];
 const REVIEW = { id: "review", name: "In review" };
 const ALL_STATUSES = [STATUSES[0], STATUSES[1], REVIEW, STATUSES[2], STATUSES[3]];
@@ -566,8 +638,8 @@ const ROUTES = [
   { id: "brief", name: "Brief" },
   { id: "ideas", name: "Ideas" },
   { id: "repurposer", name: "Repurposer" },
-  { id: "analyst", name: "Analyst" },
-  { id: "setup", name: "Setup" },
+  { id: "analyst", name: "Analytics" },
+  { id: "setup", name: "Settings" },
 ];
 const BANNED_DEFAULT = ["elevate", "unlock", "leverage", "seamless", "game-changer", "delve"];
 
@@ -633,6 +705,7 @@ const S = {
   send: null,                 // {item, busy, input, preview, error}
   publishing: false, confirmTour: false,
   planView: "weeks", monthOffset: 0, gridPlatform: "", briefDraft: null,
+  report: false, reportNotes: {}, weekBusy: false, weekError: "", research: { busy: false, step: "", error: "" },
   setupDraft: null,
 };
 const canEdit = () => S.mode === "owner";
@@ -751,6 +824,8 @@ async function saveItem(item, quiet) {
     media: (item.media || []).map((m) => ({ id: m.id || "", url: m.url || "", kind: m.kind, name: m.name || "", type: m.type || "", size: m.size || 0, w: m.w || 0, h: m.h || 0, duration: m.duration || null, alt: m.alt || "", session: !!m.session })),
     sentToMetricool: item.sentToMetricool || "",
     reviewer: item.reviewer || "", reviewNote: item.reviewNote || "",
+    hook: item.hook || "", used: Array.isArray(item.used) ? item.used : [],
+    evidence: Array.isArray(item.evidence) ? item.evidence.slice(0, 4) : [],
     reviewSince: item.status === "review" ? (item.reviewSince || new Date().toISOString()) : "",
     createdAt: item.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
@@ -785,6 +860,7 @@ function render() {
       h("div", { class: "main" }, mobileTop(), h("main", { class: "page" }, banner(), station()))),
     S.editing ? editor() : null,
     S.send ? sendSheet() : null,
+    S.report ? reportSheet() : null,
   ].filter(Boolean));
   if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
   window.scrollTo(0, y);
@@ -957,13 +1033,69 @@ function overview() {
   return [
     stationHead("All " + word.toLowerCase(), "This week across every " + word.toLowerCase().replace(/s$/, "") + ". Open one to plan, write, or review its posts."),
     h("section", { class: "panel" }, h("div", { class: "table-wrap" }, h("table", null,
-      h("thead", null, h("tr", null, h("th", null, word.replace(/s$/, "")), h("th", null, "Platforms"), h("th", { class: "n" }, "This week"), h("th", { class: "n" }, "In review"), h("th", { class: "n" }, "Needs attention"), h("th", { class: "n" }, "Ready ahead"), h("th", { class: "n" }, "Brief"), h("th", null, "Numbers"))),
+      h("thead", null, h("tr", null, h("th", null, word.replace(/s$/, "")), h("th", null, "Platforms"), h("th", { class: "n" }, "This week"), h("th", { class: "n" }, "In review"), h("th", { class: "n" }, "Needs attention"), h("th", { class: "n" }, "Queue"), h("th", { class: "n" }, "Brief"), h("th", null, "Numbers"))),
       h("tbody", null, rows))),
       canEdit() ? h("a", { href: "#setup", class: "note" }, "Add " + (/^[aeiou]/.test(oneWord()) ? "an " : "a ") + oneWord() + " in Setup") : null),
     h("h2", { class: "section-h" }, "Combined calendar"),
-    h("p", { class: "note" }, "Each color is a " + word.toLowerCase().replace(/s$/, "") + ". Drag a post to another day to move it."),
+
     cal,
   ];
+}
+
+/* ---------- Plan my week ---------- */
+/* Fills open days in the next 7 with drafts written from the Brief, saved ideas, and research. Nothing is scheduled; every draft waits for review. */
+const VIDEO_PLATS = ["tiktok", "youtube", "instagram"];
+function openDaysAhead(b) {
+  const t = todayISO(); const it = itemsOf(b); const per = Number(b.postsPerWeek) || 3;
+  const days = []; for (let k = 1; k <= 7; k++) days.push(addDays(t, k));
+  const planned = it.filter((x) => x.status !== "idea" && x.date && days.includes(x.date)).length;
+  const need = Math.max(0, per - planned);
+  const open = days.filter((d) => !it.some((x) => x.date === d && x.status !== "idea"));
+  const step = open.length && need ? Math.max(1, Math.floor(open.length / need)) : 1;
+  const pick = []; for (let k = 0; k < open.length && pick.length < need; k += step) pick.push(open[k]);
+  return pick;
+}
+async function planWeek() {
+  const b = brand(); S.weekError = "";
+  const dates = openDaysAhead(b);
+  if (!dates.length) { toast("Next 7 days already meet your weekly target"); return; }
+  if (!S.demo && briefMissing(b).length) { S.weekError = "Add your positioning and audience persona in Brief first."; render(); return; }
+  S.weekBusy = true; render();
+  try {
+    let drafts;
+    if (S.demo) {
+      await new Promise((r) => setTimeout(r, 900));
+      drafts = (DEMO.week ? DEMO.week(b.id) : []).slice(0, dates.length);
+    } else {
+      const ideasList = itemsOf(b).filter((x) => x.status === "idea");
+      const prompt = [
+        `Plan ${dates.length} posts for "${b.name}" on these dates: ${dates.join(", ")}. Platforms: ${brandPlatforms().join(", ")}. Write in ${b.language || "English"}.`,
+        briefPrompt(b),
+        "Content pillars:", pillars().map((p) => `- ${p.id}: ${p.name}, ${p.desc}`).join("\n"),
+        ideasList.length ? "Saved ideas you may use (use the id in fromIdea):\n" + ideasList.map((x) => `- ${x.id}: ${x.title}`).join("\n") : "",
+        "Already planned (don't repeat):", itemsOf(b).filter((x) => x.status !== "idea").map((x) => "- " + x.title).join("\n") || "(nothing)",
+        "Spread pillars and platforms. For TikTok, YouTube, and Instagram video, add a hook: the first line said or shown, under 12 words. Use only facts in the brief.",
+        `Reply with only a JSON array: [{"date":"YYYY-MM-DD","platform":"${brandPlatforms()[0]}","pillar":"${pillars()[0]?.id || ""}","title":"...","caption":"...","hook":"","fromIdea":"","used":["persona"]}]`,
+      ].filter(Boolean).join("\n\n");
+      drafts = await S.sample.json(prompt, { modelTier: "default" });
+    }
+    const fix = (x) => String(x || "").replace(/\s*[—–]\s*/g, ", ").trim();
+    let n = 0;
+    for (const [k, d] of (Array.isArray(drafts) ? drafts : []).entries()) {
+      if (!d || !d.title) continue;
+      const date = dates.includes(d.date) ? d.date : dates[k % dates.length];
+      const base = d.fromIdea ? itemsOf(b).find((x) => x.id === d.fromIdea && x.status === "idea") : null;
+      await saveItem(Object.assign({}, base || {}, {
+        title: fix(d.title), status: "drafting", date, time: base?.time || "",
+        platform: brandPlatforms().includes(d.platform) ? d.platform : brandPlatforms()[0],
+        pillar: pillarById(d.pillar) ? d.pillar : base?.pillar || "", draft: fix(d.caption), hook: fix(d.hook),
+        used: Array.isArray(d.used) ? d.used.filter((u) => USED_KEYS.includes(u)) : [],
+      }), true);
+      n++;
+    }
+    toast(n ? n + " drafts added for review" : "No drafts came back. Try again.");
+  } catch (e) { S.weekError = sampleError(e); }
+  S.weekBusy = false; render();
 }
 
 /* ---------- Planner ---------- */
@@ -979,7 +1111,7 @@ function planner() {
 
   const summary = h("div", { class: "summary" },
     statusesFor(brand()).map((s) => h("div", null, h("div", { class: "label" }, s.name), h("div", { class: "big num" }, by(s.id).length))),
-    h("div", null, h("div", { class: "label" }, "Ready ahead"), h("div", { class: "big num" }, run.days + (run.days === 1 ? " day" : " days")), h("div", { class: "note" }, run.through ? "at " + (Number(brand()?.postsPerWeek) || 3) + " a week, through " + fmtDate(run.through, { month: "short", day: "numeric" }) : "no Ready posts coming up")),
+    h("div", null, h("div", { class: "label" }, "Queue"), h("div", { class: "big num" }, run.days + (run.days === 1 ? " day" : " days")), h("div", { class: "note" }, run.through ? "through " + fmtDate(run.through, { month: "short", day: "numeric" }) : "nothing queued")),
     h("div", null, h("div", { class: "label" }, "On target"), h("div", { class: "big num" }, hit == null ? "___" : hit + "/4"), h("div", { class: "note" }, per ? "weeks with " + per + "+ posts" : "set a weekly target")));
 
   const attention_ = att.length ? h("section", { class: "attn", "aria-label": "Needs attention" },
@@ -1006,9 +1138,12 @@ function planner() {
 
   return [
     stationHead("Planner", "",
-      canEdit() ? h("button", { class: "btn", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post") : null),
+      canEdit() ? h("div", { class: "row" },
+        S.sample || S.demo ? h("button", { class: "btn btn-ghost", type: "button", onclick: planWeek, disabled: S.weekBusy }, S.weekBusy ? [spin(), " Planning"] : "Plan my week") : null,
+        h("button", { class: "btn", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post")) : null),
+    S.weekError ? h("p", { class: "flag" }, S.weekError) : null,
     summary, attention_,
-    h("div", { class: "panel-h" }, switcher, canEdit() && S.planView !== "grid" ? h("span", { class: "note" }, "Drag a post to another day to move it.") : null),
+    h("div", { class: "panel-h" }, switcher, null),
     view, board,
   ];
 }
@@ -1112,7 +1247,7 @@ function gridView(all) {
   return h("section", { class: "grid-view", "aria-label": "Feed grid" },
     h("div", { class: "panel-h" },
       h("label", { class: "row" }, h("span", { class: "note" }, "Platform"), h("select", { id: "grid-plat", onchange: (e) => { S.gridPlatform = e.target.value; render(); } }, plats.map((id) => h("option", { value: id, selected: id === S.gridPlatform }, plat(id).name)))),
-      h("span", { class: "note" }, canEdit() ? "Planned posts sit above live ones, like your profile. Drag one onto another to swap their dates." : "Planned posts sit above live ones, like the profile.")),
+      canEdit() ? h("span", { class: "note" }, "Drag to reorder") : null),
     list.length ? h("div", { class: "feed" }, list.map(tile)) : h("p", { class: "muted" }, "No dated posts for " + plat(S.gridPlatform).name + " yet."));
 }
 
@@ -1195,13 +1330,15 @@ function preview(e) {
   const box = h("div", { class: "pv pv-" + e.platform },
     h("div", { class: "pv-top" }, h("span", { class: "pv-av" }, (b?.name || "B").charAt(0).toUpperCase()), h("span", { class: "pv-name" }, e.platform === "linkedin" || e.platform === "facebook" ? b?.name || "Your brand" : handle)),
     e.platform === "linkedin" || e.platform === "facebook" || e.platform === "x" || e.platform === "threads" || e.platform === "bluesky" ? h("p", { class: "pv-cap clamp3" }, text || "Your caption shows here.") : null,
-    m ? (m.kind === "image" ? h("img", { class: "pv-media", src: m.url, alt: m.alt || "" }) : h("video", { class: "pv-media", src: m.url, muted: true, playsinline: true, controls: true })) : h("div", { class: "pv-media pv-empty" }, "No media yet"),
+    h("div", { class: "pv-mwrap" },
+      m ? (m.kind === "image" ? h("img", { class: "pv-media", src: m.url, alt: m.alt || "" }) : h("video", { class: "pv-media", src: m.url, muted: true, playsinline: true, controls: true })) : h("div", { class: "pv-media pv-empty" }, "No media yet"),
+      e.hook && VIDEO_PLATS.includes(e.platform) ? h("span", { class: "pv-hook" }, e.hook) : null),
     e.platform === "instagram" || e.platform === "tiktok" || e.platform === "pinterest" || e.platform === "youtube" ? h("p", { class: "pv-cap clamp2" }, h("b", null, handle + " "), text || "Your caption shows here.") : null);
   const checks = specChecks(e.platform, m);
   return h("div", { class: "pv-wrap" }, box,
     h("div", { class: "pv-side" },
       h("span", { class: "label" }, "Preview, approximate"),
-      h("p", { class: "note" }, "Feeds cut long captions after the first lines, so the opening has to make sense alone."),
+
       checks.length ? h("ul", { class: "checks-list" }, checks.map(([k, t]) => h("li", { class: k === "ok" ? "ok" : k === "flag" ? "flag" : "muted" }, t))) : null));
 }
 
@@ -1241,6 +1378,8 @@ function editor() {
     h("div", { class: "fields-3" },
       h("div", { class: "field" }, h("label", { for: "ed-date" }, "Post date"), h("input", { id: "ed-date", type: "date", value: e.date || "", onchange: set("date") })),
       h("div", { class: "field" }, h("label", { for: "ed-time" }, "Time"), h("input", { id: "ed-time", type: "time", value: e.time || "", onchange: set("time") }))),
+    VIDEO_PLATS.includes(e.platform) ? h("div", { class: "field" }, h("label", { for: "ed-hook" }, "Hook"), h("input", { id: "ed-hook", type: "text", value: e.hook || "", placeholder: "First line said or shown on screen", oninput: (ev) => { e.hook = ev.target.value; refresh(); } })) : null,
+    (e.used || []).length ? usedTags(e.used) : null,
     e.status === "review" ? h("div", { class: "review-box" },
       h("div", { class: "fields-3" },
         h("div", { class: "field" }, h("label", { for: "ed-reviewer" }, "Reviewer"), h("input", { id: "ed-reviewer", type: "text", value: e.reviewer || "", placeholder: "Client contact, legal, or your manager", oninput: set("reviewer") }))),
@@ -1274,12 +1413,12 @@ function editor() {
 /* ---------- Brand brief ---------- */
 /* The marketer's own knowledge. Claude drafts only from what's written here and says which parts it used. */
 const BRIEF_FIELDS = [
-  { k: "positioning", name: "Positioning", hint: "What you offer, who it's for, and what makes it different.", ph: "The neighborhood cafe that bakes in house every morning.", required: true },
-  { k: "persona", name: "Audience persona", hint: "Who you're talking to: their situation, what they care about, what holds them back.", ph: "Remote workers, 25 to 40, who stay two hours and come back weekly.", required: true },
-  { k: "voice", name: "Voice", hint: "One guideline per line. Start a line with \"Never use:\" to have the voice check flag those words.", ph: "Friendly neighbor. Short sentences.\nNever use: elevate, unlock" },
-  { k: "offers", name: "Offers and key messages", hint: "What you want people to know, try, or buy right now.", ph: "Free refill on drip coffee. Oat milk made in house." },
-  { k: "avoid", name: "Never say or do", hint: "Claims, topics, and comparisons to stay away from. Notes from \"Off-brand\" land here too.", ph: "No health claims. Never mention other cafes by name." },
-  { k: "worked", name: "What's worked before", hint: "Your own notes from past posts and campaigns.", ph: "Behind-the-bar videos get the most saves. Weekday 8 am posts do best." },
+  { k: "positioning", name: "Positioning", hint: "", ph: "The neighborhood cafe that bakes in house every morning.", required: true },
+  { k: "persona", name: "Audience persona", hint: "", ph: "Remote workers, 25 to 40, who stay two hours and come back weekly.", required: true },
+  { k: "voice", name: "Voice", hint: "Start a line with \"Never use:\" to flag words.", ph: "Friendly neighbor. Short sentences.\nNever use: elevate, unlock" },
+  { k: "offers", name: "Offers and key messages", hint: "", ph: "Free refill on drip coffee. Oat milk made in house." },
+  { k: "avoid", name: "Never say or do", hint: "Off-brand notes land here.", ph: "No health claims. Never mention other cafes by name." },
+  { k: "worked", name: "What's worked before", hint: "", ph: "Behind-the-bar videos get the most saves. Weekday 8 am posts do best." },
 ];
 const BRIEF_LABEL = { positioning: "positioning", persona: "persona", voice: "voice", offers: "offers", avoid: "guardrails", worked: "past results", samples: "writing samples" };
 function briefOf(b) {
@@ -1326,18 +1465,18 @@ function brief() {
   const status = h("span", { class: "tag " + (filled.length === BRIEF_FIELDS.length ? "st-posted" : "tag-ex") }, filled.length + " of " + BRIEF_FIELDS.length + " filled");
   const fields = BRIEF_FIELDS.map((f) => owner
     ? h("div", { class: "field brief-f" },
-        h("div", { class: "panel-h" }, h("label", { for: "bf-" + f.k }, f.name + (f.required ? " (needed for drafts)" : "")), String(d[f.k] || "").trim() ? h("span", { class: "ok note" }, "Filled") : null),
+        h("div", { class: "panel-h" }, h("label", { for: "bf-" + f.k }, f.name), f.required ? h("span", { class: "tag tag-ex" }, "Required") : null),
         h("textarea", { id: "bf-" + f.k, rows: f.k === "voice" || f.k === "avoid" ? "5" : "3", value: d[f.k] || "", placeholder: f.ph, oninput: (e) => { d[f.k] = e.target.value; } }),
-        h("span", { class: "note" }, f.hint))
+        f.hint ? h("span", { class: "note" }, f.hint) : null)
     : String(d[f.k] || "").trim() ? h("div", { class: "brief-read" }, h("span", { class: "label" }, f.name), h("p", { class: "copy-text" }, d[f.k])) : null);
   return [
-    stationHead("Brief", "You know your brand and your audience. Claude drafts only from what you write here, and every draft shows which parts it used.", owner ? h("button", { class: "btn", onclick: save }, "Save brief") : null),
-    h("div", { class: "row" }, status, h("span", { class: "note" }, "Positioning and audience persona are needed before Claude writes anything.")),
+    stationHead("Brief", "Drafts and ideas are written only from this.", owner ? h("button", { class: "btn", onclick: save }, "Save brief") : null),
+    h("div", { class: "row" }, status),
     h("section", { class: "panel" }, fields),
     h("section", { class: "panel" },
       h("h2", null, "Writing samples"),
       owner ? [h("textarea", { id: "bf-samples", rows: "8", value: d.samples || "", placeholder: "Paste 3 to 10 of your strongest real posts. Leave a blank line between posts.", oninput: (e) => { d.samples = e.target.value; } }),
-        h("p", { class: "note" }, "Claude matches this style and never copies it. Real examples keep drafts closer to your voice than a description can.")]
+        h("p", { class: "note" }, "3 to 10 real posts. Used for style, never copied.")]
         : (d.samples || "").trim() ? h("p", { class: "copy-text" }, d.samples) : h("p", { class: "muted" }, "No samples in this copy.")),
     owner ? h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "Save brief"), h("button", { class: "btn btn-ghost", onclick: () => { S.briefDraft = null; render(); } }, "Discard changes")) : null,
   ];
@@ -1388,12 +1527,15 @@ function ideas() {
   const suggest = canEdit() && (S.sample || S.demo) ? h("div", { class: "panel suggest" },
     h("div", { class: "panel-h" }, h("h2", null, "Ask for ideas"),
       h("button", { class: "btn btn-sm btn-ghost", onclick: suggestIdeas, disabled: S.ideaBusy }, S.ideaBusy ? [spin(), " Thinking"] : "Suggest 5 ideas")),
-    h("p", { class: "note" }, "Claude reads your pillars and everything already planned, then suggests what's missing."),
+
+    sourcesLine(),
+    S.ideaBusy && S.research.step ? h("p", { class: "note" }, S.research.step) : null,
     S.ideaError ? h("p", { class: "flag" }, S.ideaError) : null,
+    S.research.error ? h("p", { class: "note" }, S.research.error) : null,
     S.suggestions.map((s, i) => h("div", { class: "idea" },
       h("span", { class: "pdot", style: "background:" + pillarColor(s.pillar) }),
-      h("div", { class: "body" }, h("span", { class: "t" }, s.title), h("span", { class: "meta" }, h("span", { class: "tag tag-ice" }, S.demo ? "Example suggestion" : "Suggested"), h("span", { class: "tag" }, plat(s.platform).name), pillarById(s.pillar)?.name), s.why ? h("span", { class: "note" }, s.why) : null, usedTags(s.used)),
-      h("button", { class: "btn btn-sm", onclick: async () => { await saveItem({ title: s.title, pillar: s.pillar, platform: s.platform, status: "idea" }, true); S.suggestions.splice(i, 1); toast("Kept"); render(); } }, "Keep")))) : null;
+      h("div", { class: "body" }, h("span", { class: "t" }, s.title), h("span", { class: "meta" }, h("span", { class: "tag tag-ice" }, S.demo ? "Example suggestion" : "Suggested"), h("span", { class: "tag" }, plat(s.platform).name), pillarById(s.pillar)?.name), s.why ? h("span", { class: "note" }, s.why) : null, s.hook ? h("span", { class: "hook-line" }, "Hook: " + s.hook) : null, evidenceChips(s.evidence), usedTags(s.used)),
+      h("button", { class: "btn btn-sm", onclick: async () => { await saveItem({ title: s.title, pillar: s.pillar, platform: s.platform, status: "idea", used: s.used, evidence: s.evidence, hook: s.hook }, true); S.suggestions.splice(i, 1); toast("Kept"); render(); } }, "Keep")))) : null;
 
   const grouped = h("section", { class: "panel", "aria-label": "Idea bank" },
     h("h2", null, "Idea bank"),
@@ -1403,13 +1545,64 @@ function ideas() {
       return h("div", null, h("div", { class: "label group-label" }, p.name + " · " + mine.length),
         mine.map((x) => h("div", { class: "idea" },
           h("span", { class: "pdot", style: "background:" + pillarColor(x.pillar) }),
-          h("div", { class: "body" }, h("span", { class: "t" }, x.title), h("span", { class: "meta" }, h("span", { class: "tag" }, plat(x.platform).name), x.source ? "From a blog post" : null)),
+          h("div", { class: "body" }, h("span", { class: "t" }, x.title), h("span", { class: "meta" }, h("span", { class: "tag" }, plat(x.platform).name), x.source ? "From a blog post" : null), evidenceChips(x.evidence)),
           canEdit() ? h("span", { class: "row" },
             h("button", { class: "btn btn-sm", onclick: () => saveItem(Object.assign({}, x, { status: "drafting" })) }, "Start drafting"),
             h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(x) }, "Edit")) : null)));
     }) : h("p", { class: "muted" }, canEdit() ? "No ideas yet. Add one above or ask for suggestions." : "No ideas in this copy."));
 
   return [stationHead("Ideas", ""), pillarCards, add, canEdit() && !S.demo ? briefGate() : null, suggest, grouped];
+}
+
+function researchOf(b) { return Object.assign({ seeds: "", country: "US", search: true, trend: true }, b.research || {}); }
+function sourcesLine() {
+  const b = brand(); const r = researchOf(b);
+  const on = ["Brief", "pillars"];
+  if (b.analytics?.posts?.length) on.push("your results");
+  if (r.search) on.push(RESEARCH.search.label + " search demand");
+  if (r.trend) on.push(RESEARCH.trend.label + " trends");
+  return h("p", { class: "note" }, "Uses " + on.join(", ") + (r.seeds ? ". Topics: " + r.seeds : "") + ". ", h("a", { href: "#setup" }, "Change sources"));
+}
+const EV_LABEL = { search: "Search", trend: "Trend", results: "Your results" };
+function evidenceChips(ev) {
+  if (!Array.isArray(ev) || !ev.length) return null;
+  return h("span", { class: "evidence" }, ev.map((e) => h("span", { class: "ev ev-" + (e.kind || "results"), title: [e.tool, e.asOf ? "pulled " + e.asOf : "", e.country].filter(Boolean).join(" · ") },
+    h("b", null, EV_LABEL[e.kind] || "Data"), " ", e.label ? "“" + e.label + "”" : "", e.value != null ? " " + fmtNum(e.value) + (e.unit ? " " + e.unit : "") : "",
+    h("span", { class: "ev-src" }, " · " + (e.tool || "") + (e.example ? " (example)" : "")))));
+}
+/* Connect one research connector for this page. Returns a sample tool, or null if it isn't available. */
+async function researchTool(mcp, key, raw, country) {
+  const R = RESEARCH[key];
+  const perms = await window.claude.use("permissions");
+  if (perms) { const st = await perms.request(["mcp:" + R.server]).catch(() => null); if (st && st["mcp:" + R.server] === "denied") return null; }
+  const schemas = {};
+  for (const n of R.tools) { try { const d = await mcp.describeTool(R.server, n); schemas[n] = d.inputSchema; } catch (e) { if (e && /not_connected|not_found|needs_reauth|not_granted/.test(e.code || "")) return null; } }
+  return {
+    name: key === "search" ? "search_demand" : "social_trends",
+    description: R.kind + " from " + R.label + ". Call one tool and get its raw JSON. " + R.guide.replace("CC", JSON.stringify(country)) + " Input schemas: " + JSON.stringify(schemas).slice(0, 9000),
+    inputSchema: { type: "object", properties: { tool: { type: "string", enum: R.tools }, input: { type: "object" } }, required: ["tool", "input"] },
+    async execute(args) {
+      if (!R.tools.includes(args.tool)) throw new Error("Not an allowed tool.");
+      if ((raw[key] || []).length >= 3) throw new Error("Call limit reached. Use what you have.");
+      S.research.step = "Reading " + R.label; render();
+      const r = await mcp.callTool(R.server, args.tool, args.input || {}, { cache: false });
+      const text = typeof r.payload === "string" ? r.payload : JSON.stringify(r.payload ?? r.content);
+      (raw[key] = raw[key] || []).push(text);
+      return text.length > 16000 ? text.slice(0, 16000) + "\n[cut for length]" : text;
+    },
+  };
+}
+/* Keep an evidence chip only if its label and number appear in what the connector returned. */
+function verifyEvidence(list, raw, A, asOf, country) {
+  const blobs = { search: (raw.search || []).join("\n").toLowerCase(), trend: (raw.trend || []).join("\n").toLowerCase(), results: JSON.stringify(A?.posts || []).toLowerCase() };
+  const tool = { search: RESEARCH.search.label, trend: RESEARCH.trend.label, results: "Metricool" };
+  return (Array.isArray(list) ? list : []).filter((e) => e && blobs[e.kind]).filter((e) => {
+    const blob = blobs[e.kind]; const label = String(e.label || "").toLowerCase().trim();
+    if (!label || !blob.includes(label)) return false;
+    if (e.value == null || e.value === "") return true;
+    const n = Number(e.value); if (!isFinite(n)) return false;
+    return blob.includes(String(n)) || blob.includes(String(e.value).toLowerCase());
+  }).slice(0, 3).map((e) => ({ kind: e.kind, label: String(e.label).slice(0, 80), value: e.value == null || e.value === "" ? null : Number(e.value), unit: typeof e.unit === "string" ? e.unit.slice(0, 30) : "", tool: tool[e.kind], asOf, country: e.kind === "search" ? country : "" }));
 }
 
 async function suggestIdeas() {
@@ -1420,24 +1613,47 @@ async function suggestIdeas() {
     S.suggestions = (DEMO.suggestions(brand().id) || []).filter((x) => !have.has(x.title));
     S.ideaBusy = false; render(); return;
   }
-  const b = brand(); const A = b.analytics;
+  const b = brand(); const A = b.analytics; const R = researchOf(b);
   if (briefMissing(b).length) { S.ideaError = "Add your positioning and audience persona in Brief first."; S.ideaBusy = false; render(); return; }
+  S.research = { busy: true, step: "", error: "" };
   const top = (A?.posts || []).filter((p) => p.engagements != null).sort((x, y) => y.engagements - x.engagements).slice(0, 5);
+  const seeds = (R.seeds || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 5);
+  const topics = seeds.length ? seeds : pillars().map((p) => p.name).slice(0, 4);
+  const raw = {}; const tools = []; const skipped = [];
+  if (R.search || R.trend) {
+    S.research.step = "Connecting research sources"; render();
+    const mcp = await window.claude.use("mcp").catch(() => null);
+    for (const key of ["search", "trend"]) {
+      if (!R[key]) continue;
+      const t = mcp ? await researchTool(mcp, key, raw, R.country || "US").catch(() => null) : null;
+      if (t) tools.push(t); else skipped.push(RESEARCH[key].label);
+    }
+  }
+  const t0 = todayISO();
   const prompt = [
-    `You help plan social posts for "${b.name}" on ${brandPlatforms().map((p) => plat(p).name).join(", ")}. Write in ${b.language || "English"}.`,
+    `You help plan social posts for "${b.name}" on ${brandPlatforms().map((p) => plat(p).name).join(", ")}. Write in ${b.language || "English"}. Today is ${t0}.`,
     "Content pillars (id: name, what it covers):", pillars().map((p) => `- ${p.id}: ${p.name}, ${p.desc}`).join("\n"),
     !S.demo && b.id === S.settings.brands[0].id && BLOG.length ? "Blog posts they can draw from:\n" + BLOG.map((x) => `- ${x.title}`).join("\n") : "",
     "Already planned or posted (do not repeat these):", items().map((i) => "- " + i.title).join("\n") || "(nothing yet)",
     top.length ? "Their best recent posts by engagements (from Metricool):\n" + top.map((p) => `- ${p.title} (${p.engagements} engagements)`).join("\n") : "There is no performance history yet, so don't assume what works.",
+    "Research topics: " + topics.join(", ") + ". Country: " + (R.country || "US") + ".",
+    tools.length ? "Before suggesting, research with the tools provided: " + tools.map((t) => t.name).join(" and ") + ". Look for what people search for and which posts are beating their creator's usual numbers on these topics. Stay inside the brand's pillars, persona, and guardrails: research decides which angle, the brief decides what fits." : "No research tools are connected, so base ideas on the brief, pillars, and results only.",
     "Suggest 5 new post ideas that fill gaps across the pillars. Each must be something they can make from their own sources or experience. Do not invent facts, numbers, clients, or events.",
+    "For each idea, list up to 3 pieces of evidence. kind is \"search\" (from search_demand), \"trend\" (from social_trends), or \"results\" (from their best posts above). label is the exact keyword, sound name, post caption words, or post title as it appears in the data. value is the number exactly as the data gives it (monthly searches, views, videos per day, engagements), or null. unit says what the number counts. Copy, never round or estimate. No evidence is fine; made-up evidence is not.",
     briefPrompt(b),
-    `Reply with only a JSON array like [{"title":"...","pillar":"${pillars()[0]?.id || ""}","platform":"${brandPlatforms()[0]}","why":"one short sentence on the gap it fills","used":["persona","offers"]}]. platform is one of: ${brandPlatforms().join(", ")}. "used" lists the brief sections the idea draws on, from: ${USED_KEYS.join(", ")}.`,
+    `Reply with only a JSON array like [{"title":"...","pillar":"${pillars()[0]?.id || ""}","platform":"${brandPlatforms()[0]}","why":"one short sentence on the gap or demand it answers","hook":"opening line for video, or empty","used":["persona","offers"],"evidence":[{"kind":"search","label":"exact keyword","value":1200,"unit":"searches a month"}]}]. platform is one of: ${brandPlatforms().join(", ")}. "used" lists the brief sections the idea draws on, from: ${USED_KEYS.join(", ")}.`,
   ].filter(Boolean).join("\n\n");
   try {
-    const out = await S.sample.json(prompt, { modelTier: "default" });
+    S.research.step = tools.length ? "Researching" : "Thinking"; render();
+    const out = await S.sample.json(prompt, tools.length ? { tools, modelTier: "default" } : { modelTier: "default" });
     S.suggestions = (Array.isArray(out) ? out : []).filter((x) => x && typeof x.title === "string").slice(0, 5)
-      .map((x) => ({ title: String(x.title).replace(/\s*[—–]\s*/g, ", "), pillar: pillarById(String(x.pillar)) ? String(x.pillar) : "", platform: brandPlatforms().includes(x.platform) ? x.platform : brandPlatforms()[0], why: typeof x.why === "string" ? x.why : "", used: Array.isArray(x.used) ? x.used.filter((k) => USED_KEYS.includes(k)) : [] }));
+      .map((x) => ({ title: String(x.title).replace(/\s*[—–]\s*/g, ", "), pillar: pillarById(String(x.pillar)) ? String(x.pillar) : "", platform: brandPlatforms().includes(x.platform) ? x.platform : brandPlatforms()[0], why: typeof x.why === "string" ? x.why.replace(/\s*[—–]\s*/g, ", ") : "", hook: VIDEO_PLATS.includes(x.platform) && typeof x.hook === "string" ? x.hook.replace(/\s*[—–]\s*/g, ", ") : "", used: Array.isArray(x.used) ? x.used.filter((k) => USED_KEYS.includes(k)) : [], evidence: verifyEvidence(x.evidence, raw, A, t0, R.country || "US") }));
+    const notes = [];
+    if (skipped.length) notes.push(skipped.join(" and ") + " isn't connected, so it was skipped. Add it in Claude's Settings, then Connectors.");
+    if (tools.length && !Object.keys(raw).length) notes.push("The research tools returned nothing this time, so ideas come from your brief only.");
+    S.research.error = notes.join(" ");
   } catch (e) { S.ideaError = sampleError(e); }
+  S.research.busy = false; S.research.step = "";
   S.ideaBusy = false; render();
 }
 function sampleError(e) {
@@ -1457,7 +1673,7 @@ function repurposer() {
   const useBlog = owner && !S.demo && b.id === S.settings.brands[0].id && BLOG.length;
   const form = h("form", { class: "panel", onsubmit: (ev) => { ev.preventDefault(); runRepurpose(); } },
     h("h2", null, owner ? "Source" : "Try it with any post"),
-    owner ? null : h("p", { class: "note" }, "Paste a blog post, newsletter, or long caption. Claude writes one post per platform, following the rules on the right."),
+    owner ? null : h("p", { class: "note" }, "Paste a blog post, newsletter, or script."),
     useBlog ? h("div", { class: "field" }, h("label", { for: "rp-source" }, "Source"), h("select", { id: "rp-source", onchange: (e) => { R.source = e.target.value; render(); } },
       h("option", { value: "" }, "Paste text"), BLOG.map((x) => h("option", { value: x.slug, selected: R.source === x.slug }, x.title)))) : null,
     !R.source ? h("div", { class: "field" }, h("label", { for: "rp-paste" }, "Text"), h("textarea", { id: "rp-paste", rows: "8", value: R.paste, placeholder: "Paste the source here", oninput: (e) => { R.paste = e.target.value; } })) :
@@ -1500,7 +1716,7 @@ function demoRepurposer() {
     h("h2", null, "Source"),
     srcs.length > 1 ? h("div", { class: "field" }, h("label", { for: "rp-demo-src" }, "Example piece"), h("select", { id: "rp-demo-src", onchange: (e) => { R.source = e.target.value; R.result = null; render(); } }, srcs.map((x, i) => h("option", { value: String(i), selected: i === idx }, x.title)))) : null,
     src ? h("div", { class: "field" }, h("span", { class: "label" }, src.kind || "Text"), h("div", { class: "copy-text", style: "max-height:220px;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:14px" }, src.text)) : null,
-    h("p", { class: "note" }, "In the demo, results are written ahead of time. In your own version, Claude writes them live from anything you paste."),
+    h("p", { class: "note" }, "Demo results are pre-written examples."),
     h("button", { class: "btn", type: "submit", disabled: R.busy || !src }, R.busy ? [spin(), " Writing"] : "Repurpose"));
   const rules = h("div", { class: "panel" }, h("h2", null, "From your Brief"), h("ul", { class: "rules" }, (b.voice || []).map((v) => h("li", null, v))), h("a", { href: "#brief", class: "note" }, "Edit in Brief"));
   return [
@@ -1517,9 +1733,10 @@ function outputs(r) {
     const text = p.text || ""; const lim = plat(p.platform).limit; const n = [...text].length;
     return h("article", { class: "out-card" },
       h("div", { class: "panel-h" }, h("h2", null, plat(p.platform).name), h("span", { class: "row" }, exTag ? exTag.cloneNode(true) : null, h("span", { class: "count num" + (lim && n > lim ? " over" : "") }, n.toLocaleString() + (lim ? " / " + lim.toLocaleString() : "") + " characters"))),
+      p.hook ? h("div", { class: "hook-line" }, h("span", { class: "label" }, "Hook"), h("b", null, p.hook)) : null,
       h("div", { class: "copy-text" }, text),
       h("div", { class: "vcheck" }, voiceCheck(text)),
-      actions(text, p.platform, (r.title || "New post") + " · " + plat(p.platform).name, r));
+      actions(text, p.platform, (r.title || "New post") + " · " + plat(p.platform).name, r, p.hook));
   })).filter(Boolean);
   if (r.carousel && r.carousel.length) {
     const text = r.carousel.map((s, i) => `Slide ${i + 1}: ${s.headline}\n${s.body}`).join("\n\n");
@@ -1530,7 +1747,7 @@ function outputs(r) {
   }
   return cards;
 }
-function actions(text, platform, title, r) {
+function actions(text, platform, title, r, hook) {
   const fb = h("div", { class: "offbrand", hidden: true },
     h("label", { class: "note" }, "What's off-brand? This is saved to Never say or do in your Brief.",
       h("input", { type: "text", placeholder: "Too salesy. We never use urgency like \"last chance.\"" })),
@@ -1539,7 +1756,7 @@ function actions(text, platform, title, r) {
       h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { fb.hidden = true; } }, "Cancel")));
   return h("div", { class: "stack-sm" }, h("div", { class: "row" },
     h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: (e) => copyText(text, e.currentTarget) }, "Copy"),
-    canEdit() ? h("button", { class: "btn btn-sm", type: "button", onclick: () => saveItem({ title, platform, status: "drafting", draft: text, source: r.source || "", pillar: r.pillar || "" }) }, "Save to Planner") : null,
+    canEdit() ? h("button", { class: "btn btn-sm", type: "button", onclick: () => saveItem({ title, platform, status: "drafting", draft: text, hook: hook || "", used: r.used || [], source: r.source || "", pillar: r.pillar || "" }) }, "Save to Planner") : null,
     canEdit() ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { fb.hidden = false; fb.querySelector("input").focus(); } }, "Off-brand") : null), fb);
 }
 
@@ -1559,9 +1776,9 @@ async function runRepurpose() {
   const guide = {
     linkedin: "LinkedIn: 120 to 220 words. The first line states the point and makes sense alone, since the feed cuts the preview after a few lines. Short paragraphs. At most 3 hashtags, at the end.",
     instagram: "Instagram: up to 150 words. The first line carries the point. Say 'link in bio' instead of a URL. End with 3 to 5 relevant hashtags.",
-    tiktok: "TikTok: a caption under 300 characters plus 3 to 5 hashtags.",
+    tiktok: "TikTok: a hook (the first line said or shown, under 12 words) and a caption under 300 characters plus 3 to 5 hashtags.",
     facebook: "Facebook: 60 to 150 words, conversational, one link at most.",
-    youtube: "YouTube: a description of 80 to 150 words with the key takeaway first.",
+    youtube: "YouTube: a hook (the first line said in the video, under 12 words) and a description of 80 to 150 words with the key takeaway first.",
     threads: "Threads: under 500 characters, one idea.",
     x: "X: under 280 characters, one idea.",
     bluesky: "Bluesky: under 300 characters, one idea.",
@@ -1577,7 +1794,7 @@ async function runRepurpose() {
     canEdit() && pillars().length ? "Pick the best pillar id for this source from: " + pillars().map((p) => `${p.id} (${p.name})`).join(", ") + "." : "",
     "Use only facts, names, and numbers that appear in the source. If the source has no number for something, don't add one.",
     canEdit() ? "In \"used\", list which brief sections you actually drew on, from: " + USED_KEYS.join(", ") + "." : "",
-    "Reply with only JSON in this shape:", JSON.stringify({ pillar: pillars()[0]?.id || "", used: ["persona", "voice"], posts: [{ platform: want[0] || "linkedin", text: "..." }], carousel: R.carousel ? [{ headline: "...", body: "..." }] : [] }),
+    "Reply with only JSON in this shape:", JSON.stringify({ pillar: pillars()[0]?.id || "", used: ["persona", "voice"], posts: [{ platform: want[0] || "linkedin", text: "...", hook: "" }], carousel: R.carousel ? [{ headline: "...", body: "..." }] : [] }),
     "SOURCE TITLE: " + title, "SOURCE TEXT:\n" + body.slice(0, 14000),
   ].filter(Boolean).join("\n\n");
   try {
@@ -1587,7 +1804,7 @@ async function runRepurpose() {
       title, source: slug || "", at: new Date().toISOString(),
       pillar: pillarById(String(out?.pillar)) ? String(out.pillar) : "",
       used: (Array.isArray(out?.used) ? out.used : []).filter((k) => USED_KEYS.includes(k)),
-      posts: (Array.isArray(out?.posts) ? out.posts : []).filter((p) => p && want.includes(p.platform)).map((p) => ({ platform: p.platform, text: fix(p.text) })),
+      posts: (Array.isArray(out?.posts) ? out.posts : []).filter((p) => p && want.includes(p.platform)).map((p) => ({ platform: p.platform, text: fix(p.text), hook: fix(p.hook) })),
       carousel: Array.isArray(out?.carousel) ? out.carousel.filter((s) => s && s.headline).map((s) => ({ headline: fix(String(s.headline)), body: fix(String(s.body || "")) })) : [],
     };
     R.result = res;
@@ -1675,8 +1892,8 @@ function analyst() {
     }) : h("p", { class: "muted" }, "No goals yet."));
 
   return [
-    stationHead("Analyst", "", refresh),
-    source, connect, nets.map(kpiFor), newAcct, insights, best, goalPanel, table,
+    stationHead("Analytics", "", h("div", { class: "row" }, refresh, A || owner ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null)),
+    source, connect, nets.map(kpiFor), newAcct, A ? growthPanel(b) : null, insights, best, goalPanel, table,
   ];
 }
 /* Engagement per post as a share of followers, the way Rival IQ benchmarks it.
@@ -1690,6 +1907,104 @@ function engRate(n) {
   return null;
 }
 function fmtPct(v) { if (v == null) return "___"; return (v >= 0.1 ? v.toFixed(2) : v.toFixed(3).replace(/0$/, "")) + "%"; }
+/* ---------- Growth over time ---------- */
+/* Each data pull is saved as a snapshot, so followers build into a trend. */
+function growthPanel(b) {
+  const hist = (b.history || []).filter((x) => x && x.date);
+  const plats = [...new Set(hist.flatMap((x) => (x.nets || []).map((n) => n.platform)))];
+  if (hist.length < 2 || !plats.length) {
+    return h("section", { class: "panel" }, h("h2", null, "Audience growth"), h("p", { class: "muted" }, b.analytics ? "Shows after your second data pull." : "Shows once numbers are connected."));
+  }
+  const series = plats.map((p, i) => {
+    const pts = hist.map((x) => ({ date: x.date, v: (x.nets || []).find((n) => n.platform === p)?.followers })).filter((x) => x.v != null);
+    return { p, i, pts };
+  }).filter((s) => s.pts.length >= 2);
+  const W = 640, H = 140, pad = 26;
+  const charts = series.map((s) => {
+    const vs = s.pts.map((x) => x.v); const lo = Math.min(...vs), hi = Math.max(...vs); const span = hi - lo || 1;
+    const xy = s.pts.map((x, k) => [pad + (k * (W - pad * 2)) / (s.pts.length - 1), H - pad - ((x.v - lo) / span) * (H - pad * 2)]);
+    const first = s.pts[0], last = s.pts[s.pts.length - 1]; const diff = last.v - first.v; const pct = first.v ? (diff / first.v) * 100 : 0;
+    const svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + plat(s.p).name + ' followers over time"><line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="var(--line)"/><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + xy.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ") + '"/><circle cx="' + xy[xy.length - 1][0].toFixed(1) + '" cy="' + xy[xy.length - 1][1].toFixed(1) + '" r="4" fill="var(--accent)"/></svg>';
+    const box = h("div", { class: "growth-svg" }); box.innerHTML = svg;
+    return h("div", { class: "growth" },
+      h("div", { class: "panel-h" }, h("span", { style: "font-weight:600" }, plat(s.p).name), h("span", { class: "num " + (diff >= 0 ? "ok" : "flag") }, (diff >= 0 ? "+" : "") + diff.toLocaleString() + " followers (" + (diff >= 0 ? "+" : "") + pct.toFixed(1) + "%)")),
+      box, h("div", { class: "panel-h note num" }, h("span", null, fmtDate(first.date) + ": " + first.v.toLocaleString()), h("span", null, fmtDate(last.date) + ": " + last.v.toLocaleString())));
+  });
+  return h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Audience growth"), b.analytics?.example ? h("span", { class: "tag tag-ex" }, "Example data") : h("span", { class: "note" }, hist.length + " pulls")), charts);
+}
+
+/* ---------- Monthly report ---------- */
+function reportModel(b) {
+  const A = b.analytics || {}; const t = todayISO(); const monthStart = t.slice(0, 8) + "01";
+  const it = itemsOf(b);
+  const published = it.filter((x) => x.status === "posted" && x.date >= monthStart && x.date <= t).length;
+  const day = new Date(t + "T12:00:00").getDate();
+  const nets = (A.networks || []).map((n) => { const r = engRate(n); const bm = n.benchmark; return { name: plat(n.platform).name, followers: n.followers, posts: n.metrics?.posts, engagements: n.metrics?.engagements, rate: r ? fmtPct(r.value) : "___", bench: bm ? fmtPct(bm.rate) + " (" + bm.label + ", " + bm.source + ")" : "" }; });
+  const hist = b.history || []; const growth = [];
+  if (hist.length >= 2) for (const n of (A.networks || [])) {
+    const pts = hist.map((x) => (x.nets || []).find((y) => y.platform === n.platform)?.followers).filter((v) => v != null);
+    if (pts.length >= 2) growth.push(plat(n.platform).name + ": " + (pts[pts.length - 1] - pts[0] >= 0 ? "+" : "") + (pts[pts.length - 1] - pts[0]).toLocaleString() + " followers since " + fmtDate(hist[0].date));
+  }
+  const top = (A.posts || []).filter((p) => p.engagements != null).sort((x, y) => y.engagements - x.engagements).slice(0, 3).map((p) => p.title + " (" + plat(p.platform).name + ", " + p.engagements.toLocaleString() + (p.engagements === 1 ? " engagement)" : " engagements)"));
+  const goals = (b.goals || []).map((g) => g.label + ": " + fmtNum(goalValue(g)) + " of " + fmtNum(g.target) + (g.due ? " by " + fmtDate(g.due) : ""));
+  return {
+    title: b.name + " social report", period: new Date(t + "T12:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }),
+    source: A.example ? "Example data for a sample brand" : A.pulledAt ? "Source: " + (A.source || "connected tool") + ", pulled " + fmtDate(A.pulledAt.slice(0, 10), { month: "short", day: "numeric", year: "numeric" }) : "No numbers pulled yet",
+    published: published + " published this month" + (b.postsPerWeek ? " (target about " + Math.max(1, Math.round(b.postsPerWeek * day / 7)) + " by today)" : ""),
+    nets, growth, top, goals, notes: S.reportNotes[b.id] || "",
+  };
+}
+function reportText(m) {
+  const L = [m.title, m.period, m.source, "", "Results"];
+  m.nets.forEach((n) => L.push("- " + n.name + ": " + fmtNum(n.followers) + " followers, " + fmtNum(n.posts) + " posts, " + fmtNum(n.engagements) + " engagements, " + n.rate + " engagement per post" + (n.bench ? " vs " + n.bench : "")));
+  L.push("", "Publishing", "- " + m.published);
+  if (m.growth.length) { L.push("", "Audience growth"); m.growth.forEach((g) => L.push("- " + g)); }
+  if (m.top.length) { L.push("", "Top posts"); m.top.forEach((x) => L.push("- " + x)); }
+  if (m.goals.length) { L.push("", "Goals"); m.goals.forEach((x) => L.push("- " + x)); }
+  if (m.notes.trim()) L.push("", "Notes and next steps", m.notes.trim());
+  return L.join("\n");
+}
+function reportHtml(m) {
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const li = (a) => "<ul>" + a.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>";
+  return "<!doctype html><html><head><meta charset=\"utf-8\"><title>" + esc(m.title) + "</title><style>body{font:15px/1.55 Inter,system-ui,sans-serif;color:#2F2E2B;max-width:760px;margin:40px auto;padding:0 20px}h1{font-size:26px;margin:0}h2{font-size:16px;margin:28px 0 8px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid #E6E5E2}th{color:#504E49;font-weight:500}.m{color:#504E49}</style></head><body>"
+    + "<h1>" + esc(m.title) + "</h1><p class=\"m\">" + esc(m.period) + " · " + esc(m.source) + "</p>"
+    + "<h2>Results</h2><table><tr><th>Platform</th><th>Followers</th><th>Posts</th><th>Engagements</th><th>Engagement per post</th><th>Benchmark</th></tr>"
+    + m.nets.map((n) => "<tr><td>" + esc(n.name) + "</td><td>" + esc(fmtNum(n.followers)) + "</td><td>" + esc(fmtNum(n.posts)) + "</td><td>" + esc(fmtNum(n.engagements)) + "</td><td>" + esc(n.rate) + "</td><td>" + esc(n.bench || "") + "</td></tr>").join("") + "</table>"
+    + "<h2>Publishing</h2><p>" + esc(m.published) + "</p>"
+    + (m.growth.length ? "<h2>Audience growth</h2>" + li(m.growth) : "") + (m.top.length ? "<h2>Top posts</h2>" + li(m.top) : "") + (m.goals.length ? "<h2>Goals</h2>" + li(m.goals) : "")
+    + (m.notes.trim() ? "<h2>Notes and next steps</h2><p>" + esc(m.notes.trim()).replace(/\n/g, "<br>") + "</p>" : "") + "</body></html>";
+}
+async function downloadReport(m) {
+  const name = m.title.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + todayISO().slice(0, 7) + ".html";
+  const html = reportHtml(m);
+  if (S.demo || !window.claude) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([html], { type: "text/html" })); a.download = name; document.body.append(a); a.click(); a.remove(); return;
+  }
+  const dl = await window.claude.use("downloads");
+  if (!dl) { toast("Downloads aren't available here. Use Copy instead."); return; }
+  try { await dl.save({ filename: name, data: html }); } catch (e) { toast(e && e.code === "rejected_extension" ? "This view won't save HTML. Use Copy instead." : "Download canceled."); }
+}
+function reportSheet() {
+  const b = brand(); const m = reportModel(b); const close = () => { S.report = false; render(); };
+  const notes = h("textarea", { id: "rep-notes", rows: "4", value: m.notes, placeholder: "What you'd tell the client: what worked, what's next.", oninput: (e) => { S.reportNotes[b.id] = e.target.value; } });
+  return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget) close(); } },
+    h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "rep-h" },
+      h("div", { class: "sheet-h" }, h("h2", { id: "rep-h" }, "Monthly report"), h("button", { class: "btn btn-sm btn-ghost", onclick: close }, "Close")),
+      h("div", null, h("div", { style: "font-weight:600;font-size:17px" }, m.title), h("div", { class: "note" }, m.period + " · " + m.source)),
+      h("div", { class: "table-wrap" }, h("table", null,
+        h("thead", null, h("tr", null, h("th", null, "Platform"), h("th", { class: "n" }, "Followers"), h("th", { class: "n" }, "Posts"), h("th", { class: "n" }, "Eng."), h("th", { class: "n" }, "Per post"))),
+        h("tbody", null, m.nets.length ? m.nets.map((n) => h("tr", null, h("td", null, n.name), h("td", { class: "n" }, fmtNum(n.followers)), h("td", { class: "n" }, fmtNum(n.posts)), h("td", { class: "n" }, fmtNum(n.engagements)), h("td", { class: "n" }, n.rate))) : h("tr", null, h("td", { colspan: "5", class: "muted" }, "No numbers yet."))))),
+      h("p", null, m.published),
+      m.growth.length ? h("div", null, h("div", { class: "label" }, "Audience growth"), h("ul", { class: "rules" }, m.growth.map((x) => h("li", null, x)))) : null,
+      m.top.length ? h("div", null, h("div", { class: "label" }, "Top posts"), h("ul", { class: "rules" }, m.top.map((x) => h("li", null, x)))) : null,
+      m.goals.length ? h("div", null, h("div", { class: "label" }, "Goals"), h("ul", { class: "rules" }, m.goals.map((x) => h("li", null, x)))) : null,
+      h("div", { class: "field" }, h("label", { for: "rep-notes" }, "Notes and next steps"), notes),
+      h("div", { class: "row" },
+        h("button", { class: "btn", type: "button", onclick: () => downloadReport(reportModel(b)) }, "Download"),
+        h("button", { class: "btn btn-ghost", type: "button", onclick: (e) => copyText(reportText(reportModel(b)), e.currentTarget) }, "Copy as text"))));
+}
+
 const GOAL_SOURCES = [
   { id: "manual", name: "I'll update it myself" },
   { id: "posted", name: "Posts marked Posted in the Planner" },
@@ -1785,7 +2100,9 @@ async function refreshAnalytics() {
     }).slice(0, 4).map((i) => ({ kind: ["working", "not", "note"].includes(i.kind) ? i.kind : "note", text: String(i.text).replace(/\s*[—–]\s*/g, ", ") }));
     const bestTimes = (Array.isArray(out?.bestTimes) ? out.bestTimes : []).filter((x) => x && x.day && x.hour).slice(0, 6).map((x) => ({ platform: String(x.platform || ""), day: String(x.day), hour: String(x.hour) }));
     const analytics = { source: "Metricool", pulledAt: new Date().toISOString(), period: fmtDate(from) + " to " + fmtDate(t), networks, posts, insights, bestTimes, dropped };
-    await patchBrand({ analytics });
+    const snap = { date: todayISO(), nets: networks.map((n) => ({ platform: n.platform, followers: n.followers, engagements: n.metrics.engagements })) };
+    const history = (b.history || []).filter((x) => x.date !== snap.date).concat([snap]).slice(-60);
+    await patchBrand({ analytics, history });
     S.mc = { busy: false, step: "", error: out?.brandFound === false ? "Metricool didn't have a brand matching \"" + b.name + "\". Set the Metricool brand name in Setup." : "" };
     toast("Numbers updated");
   } catch (e) {
@@ -1912,6 +2229,20 @@ function setup() {
       h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.goals.splice(i, 1); reRender(); } }, "Remove"))),
     h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.goals.push({ id: "g" + uid(), label: "", target: "", source: "manual" }); reRender(); } }, "Add goal"));
 
+  d.research = researchOf(d); const rs = d.research;
+  const research = h("section", { class: "panel" }, h("h2", null, "Research"),
+    h("p", { class: "note" }, "Idea suggestions check these before writing. Your Brief and pillars still decide what fits."),
+    h("div", { class: "fields-3" },
+      h("div", { class: "field", style: "grid-column:span 2" }, h("label", { for: "su-seeds" }, "Topics to research"),
+        h("input", { id: "su-seeds", type: "text", value: rs.seeds, placeholder: "Comma separated, like: cold brew, latte art. Blank uses your pillars.", oninput: (e) => { rs.seeds = e.target.value; } })),
+      h("div", { class: "field" }, h("label", { for: "su-cc" }, "Country"),
+        h("input", { id: "su-cc", type: "text", maxlength: "2", value: rs.country, placeholder: "US", oninput: (e) => { rs.country = e.target.value.toUpperCase(); } }))),
+    h("label", { class: "check" }, h("input", { type: "checkbox", id: "su-rs-search", checked: !!rs.search, onchange: (e) => { rs.search = e.target.checked; } }),
+      "Search demand from " + RESEARCH.search.label + " (monthly searches, keyword difficulty)"),
+    h("label", { class: "check" }, h("input", { type: "checkbox", id: "su-rs-trend", checked: !!rs.trend, onchange: (e) => { rs.trend = e.target.checked; } }),
+      "Social trends from " + RESEARCH.trend.label + " (breakout Reels and TikToks, trending sounds)"),
+    h("p", { class: "note" }, "Each pull uses credits on that tool's plan. Sources you haven't connected are skipped."));
+
   const brands = h("section", { class: "panel" }, h("h2", null, brandWord()),
     h("p", { class: "note" }, "Run more than one? Each keeps its own brief, pillars, goals, plan, and numbers, and All " + brandWord().toLowerCase() + " shows them side by side."),
     h("div", { class: "field", style: "max-width:280px" }, h("label", { for: "su-label" }, "Call them"),
@@ -1929,8 +2260,8 @@ function setup() {
       } }, "Remove this " + oneWord()) : null));
 
   return [
-    stationHead("Setup", "Changes here shape every other page.", h("button", { class: "btn", onclick: save }, "Save setup")),
-    basics, pill, voice, goals, brands,
+    stationHead("Settings", "", h("button", { class: "btn", onclick: save }, "Save setup")),
+    basics, pill, voice, goals, research, brands,
     h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "Save setup"), h("button", { class: "btn btn-ghost", onclick: () => { S.setupDraft = null; render(); } }, "Discard changes")),
   ];
 }
