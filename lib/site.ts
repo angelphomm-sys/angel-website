@@ -91,9 +91,8 @@ export type PostType = keyof typeof postTypes;
 export const nav = [
   { n: 1, label: "Home", href: "/" },
   { n: 2, label: "Work", href: "/work" },
-  { n: 3, label: "Photography", href: "/photography" },
-  { n: 4, label: "Blog", href: "/blog" },
-  { n: 5, label: "About", href: "/about" },
+  { n: 3, label: "Blog", href: "/blog" },
+  { n: 4, label: "About", href: "/about" },
 ] as const;
 
 export const workTypes = {

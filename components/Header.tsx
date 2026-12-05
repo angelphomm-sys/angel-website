@@ -25,7 +25,6 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-3 md:gap-4 shrink-0">
           <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hidden sm:flex items-center justify-center w-11 h-11 -m-2 hover:text-accent"><Icon name="linkedin" /></a>
-          <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hidden sm:flex items-center justify-center w-11 h-11 -m-2 hover:text-accent"><Icon name="instagram" /></a>
           <Link href="/contact" onClick={() => track("cta_header_sayhi")} className="inline-flex items-center min-h-11 bg-accent text-cream text-[14px] md:text-[15px] font-semibold rounded-full px-5 hover:bg-accent-deep transition-colors whitespace-nowrap">Say hi</Link>
         </div>
       </div>

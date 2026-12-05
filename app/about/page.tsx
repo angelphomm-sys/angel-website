@@ -91,6 +91,23 @@ export default function About() {
         <ResumePreview />
       </Section>
 
+      {/* Photography: moved off the main nav onto About (Angel, 2026-12-04). Four shots that open the full gallery. */}
+      <Section title="Photography" id="photography" aside={<TrackLink event="cta_about_photography" href="/photography" className="text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">See the photos →</TrackLink>}>
+        <p className="text-[17px] leading-relaxed max-w-[600px]">I ran my own portrait photography business for eight years.</p>
+        <TrackLink event="cta_about_photography_grid" href="/photography" className="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="See my photography">
+          {[
+            ["/images/photography/couple-veah-cade-sunset-proposal.jpg", "Proposal on the rocks at sunset as a wave breaks behind the couple"],
+            ["/images/photography/senior-pink-dress-wildflowers.jpg", "Senior in a pink maxi dress walking through tall grass and yellow wildflowers"],
+            ["/images/photography/portrait-snowy-path.jpg", "Portrait on a snow-dusted path between bare trees"],
+            ["/images/photography/senior-cowgirl-desert.jpg", "Senior in a cowboy hat and light blue sundress in red rock desert"],
+          ].map(([src, alt]) => (
+            <span key={src} className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-mist">
+              <Image src={src} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover hover:scale-[1.03] transition-transform duration-300" />
+            </span>
+          ))}
+        </TrackLink>
+      </Section>
+
 
       {/* What shapes how I think: the books on my shelf, each opening to a favorite quote and what it taught me. */}
       <Section title="What shapes how I think" id="shelf">
