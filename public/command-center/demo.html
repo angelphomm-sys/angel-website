@@ -394,9 +394,9 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .aud-row .bar i { background: var(--accent); }
 .gauge svg { width: 100%; max-width: 200px; display: block; margin: 0 auto; }
 .center { text-align: center; }
-.weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.weeks span { text-align: center; font-size: 12px; font-weight: 600; padding: 4px 0; border-radius: var(--r); background: var(--soft); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.weeks .ok { background: var(--t-green); color: var(--t-green-i); } .weeks .part { background: var(--t-yellow); color: var(--t-yellow-i); }
+.cons-weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cons-weeks span { text-align: center; font-size: 12px; font-weight: 600; padding: 4px 0; border-radius: var(--r); background: var(--soft); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.cons-weeks .ok { background: var(--t-green); color: var(--t-green-i); } .cons-weeks .part { background: var(--t-yellow); color: var(--t-yellow-i); }
 .post-cell { display: flex; gap: 10px; align-items: center; min-width: 200px; }
 .post-cell img, .hl-row img, .thumb-ph { width: 40px; height: 40px; border-radius: var(--r); object-fit: cover; flex: none; }
 .post-cell > div, .hl-row > div { display: grid; min-width: 0; }
@@ -507,6 +507,44 @@ tr.you-row td { background: var(--soft); }
 .approve-card h2 { font-size: 18px; }
 .seg-scroll { max-width: 100%; overflow-x: auto; }
 .seg-scroll .seg button { white-space: nowrap; }
+
+/* ---------- Round 7: no subtext, sectioned pages ---------- */
+.info { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--ink-2); font-size: 10px; font-weight: 700; font-style: italic; font-family: Georgia, serif; cursor: help; flex: none; vertical-align: middle; }
+.info:hover, .info:focus { border-color: var(--accent); color: var(--accent-text); }
+.sec { display: grid; gap: 12px; }
+.sec-h { display: flex; align-items: center; gap: 8px; }
+.sec-h h2 { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); font-family: var(--font); }
+.sub { font-size: 12.5px; color: var(--ink-2); }
+.link-sm { font-size: 13px; font-weight: 500; }
+.home-grid .span3 { grid-column: 1 / -1; }
+.today { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.act { appearance: none; text-align: left; font: inherit; color: inherit; text-decoration: none; display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); cursor: pointer; min-width: 0; }
+.act:hover { border-color: var(--line-strong); background: var(--hover); }
+.act-n { width: 44px; height: 44px; border-radius: var(--r); display: grid; place-items: center; background: var(--soft); font-size: 20px; font-weight: 600; flex: none; }
+.act img { width: 44px; height: 44px; border-radius: var(--r); object-fit: cover; flex: none; }
+.act.warn .act-n { background: var(--t-yellow); color: var(--t-yellow-i); }
+.act-b { display: grid; min-width: 0; }
+.act-t { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pipe-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+.pipe-strip .pipe-step { border: 1px solid var(--line); background: var(--surface); gap: 10px; padding: 5px 10px; }
+.hook-q { font-size: 14px; font-style: italic; }
+.brief-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.brief-grid .brief-f { border-bottom: 0; padding-bottom: 0; }
+@media (max-width: 760px) { .brief-grid { grid-template-columns: 1fr; } }
+.ideas-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .ideas-top { grid-template-columns: 1fr; } }
+.idea-add { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+@media (max-width: 640px) { .idea-add { grid-template-columns: 1fr 1fr; } .idea-add > :first-child { grid-column: 1 / -1; } }
+.pillar .big-s { font-size: 22px; }
+.kpi-stack { display: grid; gap: 16px; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.ideas-top { grid-template-columns: 1fr; }
+.ind .tag { white-space: normal; }
+.ind-pattern { display: flex; gap: 8px; flex-wrap: wrap; }
+.growth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.growth-grid .growth { border-top: 0; padding-top: 0; }
+@media (min-width: 900px) { .home-head > .row:last-child { flex-wrap: nowrap; } }
+.seg { justify-self: start; }
 </style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
 (() => {
   const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
@@ -960,6 +998,9 @@ async function copyText(text, btn) {
 }
 function markEl() { const s = h("span", { class: "mark", "aria-hidden": "true" }); s.innerHTML = MARK_SVG; return s; }
 const spin = () => h("span", { class: "spin", "aria-hidden": "true" });
+/* Source credits live in a small info icon (hover or focus shows the text), so pages carry no explanatory subtext. */
+const info = (t) => h("span", { class: "info", tabindex: "0", role: "img", "aria-label": t, title: t }, "i");
+const secH = (t, extra) => h("div", { class: "sec-h" }, h("h2", null, t), extra || null);
 
 /* ---------- state ---------- */
 let SNAP = null;
@@ -1211,27 +1252,24 @@ function mobileTop() {
     h("nav", { class: "tabs", "aria-label": "Pages" }, navItems()));
 }
 function banner() {
-  if (S.demo) return h("div", { class: "banner", role: "note" },
-    h("span", null, S.demo.bannerText || "This is a demo with example data for a sample brand. Change anything. It stays in your browser."),
-    h("button", { type: "button", onclick: resetDemo }, "Reset"));
   if (S.mode === "tour") return h("div", { class: "banner", role: "note" },
-    h("span", null, "A read-only copy of the command center I use for my own posts."),
+    h("span", null, "Read-only copy"),
     KIT_URL ? h("a", { href: KIT_URL, target: "_blank", rel: "noopener" }, "Build your own") : null);
   return null;
 }
 
 function station() {
   if (S.mode === "loading" && !SNAP) return h("p", { class: "muted" }, spin(), " Opening the command center…");
-  if (S.mode === "owner" && !S.loaded) return h("p", { class: "muted" }, S.slow ? "Your saved data hasn't loaded yet. This page keeps trying; check your connection." : "Loading your plan…");
+  if (S.mode === "owner" && !S.loaded) return h("p", { class: "muted" }, S.slow ? "Still loading. Check your connection." : "Loading…");
   if (S.mode === "owner" && !brand()) return firstRun();
-  if (S.mode !== "owner" && !SNAP) return h("div", { class: "panel" }, h("h2", null, "Nothing to show yet"), h("p", null, "A read-only copy of this command center hasn't been published yet."));
+  if (S.mode !== "owner" && !SNAP) return h("div", { class: "panel" }, h("h2", null, "Nothing published yet"));
   if ((S.route === "setup" || S.route === "brandkit") && !canEdit()) return home();
   if (S.route === "overview" && allBrands().length < 2) return planner();
   return ({ overview, home, planner, brief, brandkit, ideas, replies, repurposer, analyst, setup })[S.route]();
 }
 
 function stationHead(title, blurb, actions) {
-  return h("div", { class: "page-head" }, h("div", null, h("h1", null, title), blurb ? h("p", null, blurb) : null), actions ? h("div", { class: "row" }, actions) : null);
+  return h("div", { class: "page-head" }, h("h1", null, title), actions ? h("div", { class: "row" }, actions) : null);
 }
 
 /* ---------- first run ---------- */
@@ -1244,7 +1282,7 @@ function firstRun() {
     location.hash = "#setup";
   } },
     h("h2", null, "Set up your command center"),
-    h("p", null, "Start with the brand you post for and where it posts. You can add pillars, your voice, goals, and more brands next."),
+
     h("div", { class: "field" }, h("label", { for: "fr-name" }, "Brand or account name"), h("input", { id: "fr-name", type: "text", placeholder: "Your name or business", oninput: (e) => { d.name = e.target.value; } })),
     platformPicker(d.platforms, "fr"),
     h("button", { class: "btn", type: "submit" }, "Create"));
@@ -1418,16 +1456,16 @@ function colorControls(t, compact) {
       h("span", { class: "sw-strip" }, v.c.map((c) => h("i", { style: "background:" + c }))), h("span", { class: "sw-name" }, v.name));
   }));
   const shuffle = h("button", { class: "btn btn-sm", type: "button", disabled: !cols.length, title: cols.length ? "" : "Add a brand color first", onclick: () => kitSet({ shift: ((t.shift || 0) + 1) % 4, palette: t.palette || vars[0].c }) }, "Shuffle");
-  if (compact) return [h("div", { class: "field" }, h("span", { class: "label" }, "Brand colors (hex codes)"), chips), h("div", { class: "panel-h" }, h("b", null, "Combinations"), shuffle), cols.length ? null : h("p", { class: "note" }, "Add a brand color to unlock combinations."), sw,
-    h("a", { class: "note", href: "#brandkit", onclick: () => { S.quickTheme = false; } }, "Edit brand colors and fonts")];
+  if (compact) return [h("div", { class: "field" }, h("span", { class: "label" }, "Brand colors (hex codes)"), chips), h("div", { class: "panel-h" }, h("b", null, "Combinations"), shuffle), cols.length ? null : null, sw,
+    h("a", { class: "link-sm", href: "#brandkit", onclick: () => { S.quickTheme = false; } }, "Open brand kit")];
   return [
     h("div", { class: "panel-h" }, h("h2", null, "Colors"), cols.length ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => kitSet({ colors: [], palette: null, shift: 0 }) }, "Back to neutral") : null),
-    h("div", { class: "field" }, h("span", { class: "label" }, "Your brand colors, up to 5"), chips, h("span", { class: "note" }, "Type or paste a hex code from your brand guide, or pick one.")),
+    h("div", { class: "field" }, h("span", { class: "row" }, h("span", { class: "label" }, "Brand colors"), info("Up to 5 hex codes from your brand guide.")), chips),
     h("div", { class: "field", style: "max-width:220px" }, h("label", { for: "kit-base" }, "Background"), h("select", { id: "kit-base", onchange: (e) => kitSet({ base: e.target.value }) }, BASES.map((x) => h("option", { value: x.id, selected: t.base === x.id }, x.name)))),
-    h("div", { class: "panel-h" }, h("h3", null, "Try color combinations"), shuffle),
-    cols.length ? null : h("p", { class: "note" }, "Add a brand color to see combinations. Until then the workspace stays neutral."),
+    h("div", { class: "panel-h" }, h("h3", null, "Combinations"), shuffle),
+    cols.length ? null : null,
     sw,
-    h("p", { class: "note" }, "The first cards use only your colors. The rest are built from your first color. Click a card to use it, click again or press Shuffle to swap which color goes where. Button and link colors are adjusted until they pass the 4.5 to 1 contrast check for readable text."),
+    null,
   ];
 }
 /* Quick color switcher: opens from the sidebar on any page, like Canva's color panel. */
@@ -1458,13 +1496,13 @@ function brandkit() {
   const sampleImg = sample ? sample.media.find((m) => m.kind === "image") : null;
   const handle = (b.name || "brand").toLowerCase().replace(/[^a-z0-9]+/g, "");
   return [
-    stationHead("Brand kit", "Your logo, colors, and fonts. The whole workspace changes as you edit, so you can try looks the way you would in Canva. Each " + oneWord() + " keeps its own kit."),
+    stationHead("Brand kit", "", info("Logo, colors, and fonts. The whole workspace changes as you edit. Each " + oneWord() + " keeps its own kit.")),
     h("div", { class: "kit-grid" },
       h("div", { class: "kit-controls" },
         h("section", { class: "panel" }, h("h2", null, "Logo"),
           h("div", { class: "row", style: "gap:14px" }, h("div", { class: "kit-logo" }, brandMark(b, "kit-logo-mark")),
             h("div", { class: "row" }, h("button", { class: "btn btn-sm", type: "button", onclick: () => fileIn.click() }, t.logo ? "Replace" : "Upload logo"), t.logo ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => kitSet({ logo: "" }) }, "Remove") : null, fileIn)),
-          h("p", { class: "note" }, "PNG, JPG, or SVG. Square works best. It's resized to 160 pixels and shows in the sidebar and post previews.")),
+          null),
         h("section", { class: "panel" }, colorControls(t, false)),
         h("section", { class: "panel" }, h("h2", null, "Fonts"),
           h("div", { class: "font-grid" }, FONTS.map((f) => h("button", { type: "button", class: "font-card" + ((t.font || "inter") === f.id ? " on" : ""), "aria-pressed": (t.font || "inter") === f.id ? "true" : "false", onclick: () => kitSet({ font: f.id }) },
@@ -1472,16 +1510,16 @@ function brandkit() {
         h("section", { class: "panel" }, h("h2", null, "Corners"),
           h("div", { class: "seg", role: "group", "aria-label": "Corners" }, CORNERS.map((c) => h("button", { type: "button", "aria-pressed": (t.corners || "soft") === c.id ? "true" : "false", onclick: () => kitSet({ corners: c.id }) }, c.name))))),
       h("aside", { class: "kit-preview", "aria-label": "Preview" },
-        h("div", { class: "label" }, "Preview"),
+        h("div", { class: "row" }, h("span", { class: "label" }, "Preview"), h("span", { class: "tag" }, "Sample")),
         h("div", { class: "hero-bar" }, h("b", null, "Engagement is up this week."), h("span", null, "Your how-to posts lead.")),
         h("div", { class: "kpi-row mini" }, ["Engagements", "Per post", "Followers"].map((l, i) => h("div", { class: "ktile k" + (i + 1) }, h("span", { class: "label" }, l), h("span", { class: "v" }, ["1,240", "0.42%", "4,200"][i])))),
         h("div", { class: "ig-card" },
           h("div", { class: "ig-top" }, brandMark(b, "ig-av"), h("b", null, handle)),
-          sampleImg ? h("img", { src: sampleImg.url, alt: sampleImg.alt || "" }) : h("div", { class: "ig-ph" }, "Add a photo to a post to see it here"),
+          sampleImg ? h("img", { src: sampleImg.url, alt: sampleImg.alt || "" }) : h("div", { class: "ig-ph" }, "No photo yet"),
           h("p", null, h("b", null, handle + " "), sample ? (sample.draft || sample.title) : "Your caption shows here.")),
         h("div", { class: "row" }, h("button", { class: "btn", type: "button" }, "Primary button"), h("button", { class: "btn btn-ghost", type: "button" }, "Secondary")),
-        h("p", { class: "note" }, "The numbers in this preview are placeholders to show the style, not results."),
-        sampleImg && sampleImg.credit ? h("p", { class: "note" }, "Photo: ", h("a", { href: sampleImg.creditUrl, target: "_blank", rel: "noopener" }, sampleImg.credit)) : null)),
+        null,
+        sampleImg && sampleImg.credit ? h("a", { class: "link-sm", href: sampleImg.creditUrl, target: "_blank", rel: "noopener" }, sampleImg.credit) : null)),
   ];
 }
 
@@ -1502,10 +1540,10 @@ function utmField(e, ro) {
   if (ro) return null;
   return h("div", { class: "field utm" },
     h("div", { class: "fields-3" },
-      h("div", { class: "field" }, h("label", { for: "ed-link" }, "Link in this post"), h("input", { id: "ed-link", type: "url", value: e.link || "", placeholder: "yoursite.com/page", oninput: (ev) => { e.link = ev.target.value; upd(); } })),
+      h("div", { class: "field" }, h("span", { class: "row" }, h("label", { for: "ed-link" }, "Link in this post"), info("The tagged link below goes in the post or your link-in-bio tool, so Google Analytics counts the visits under social, by platform and campaign.")), h("input", { id: "ed-link", type: "url", value: e.link || "", placeholder: "yoursite.com/page", oninput: (ev) => { e.link = ev.target.value; upd(); } })),
       h("div", { class: "field" }, h("label", { for: "ed-camp" }, "Campaign"), h("input", { id: "ed-camp", type: "text", value: e.campaign || "", placeholder: pillarById(e.pillar)?.name || "always-on", oninput: (ev) => { e.campaign = ev.target.value; upd(); } }))),
     h("div", { class: "row", style: "flex-wrap:nowrap" }, out, h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: (ev) => { if (out.value) copyText(out.value, ev.currentTarget); else toast("Add a link first"); } }, "Copy")),
-    h("span", { class: "note" }, "Use this tagged link in the post or your link-in-bio tool. Google Analytics then counts the visits under social, by platform and campaign."));
+    null);
 }
 
 /* ---------- Home: the per-brand dashboard ---------- */
@@ -1590,88 +1628,87 @@ function home() {
   const ex = A?.example ? h("span", { class: "tag tag-ex" }, "Example data") : null;
 
   const head = h("div", { class: "home-head" },
-    h("div", null, h("h1", null, hello + ", " + b.name), h("p", { class: "muted" }, A ? "Here's how the last 30 days went." : "Here's where your plan stands.", " ", ex)),
-    h("div", { class: "row" }, homeSearch(), A ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null));
+    h("div", { class: "row" }, h("h1", null, hello + ", " + b.name), ex),
+    h("div", { class: "row" }, homeSearch(), A ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null,
+      S.sample || S.demo ? h("button", { class: "btn", type: "button", onclick: () => { location.hash = "#planner"; setTimeout(planWeek, 0); } }, "Plan my week") : null));
 
+  /* ----- Today: what to do first ----- */
+  const next = it.filter((i) => i.date >= t && i.status !== "idea" && i.status !== "posted").sort((a, z) => (a.date + a.time).localeCompare(z.date + z.time))[0];
+  const nextImg = next && (next.media || []).find((m) => m.kind === "image");
+  const att = attention();
+  const waiting = openComments(b); const late = lateComments(b);
+  const inReview = it.filter((i) => i.status === "review");
+  const act = (cls, href, onclick, big, label, line, img) => h(href ? "a" : "button", { class: "act " + cls, href: href || null, type: href ? null : "button", onclick: onclick || null },
+    img ? h("img", { src: img, alt: "" }) : h("span", { class: "act-n num" }, big),
+    h("span", { class: "act-b" }, h("span", { class: "label" }, label), h("span", { class: "act-t" }, line)));
+  const today = h("section", { class: "today" },
+    act(att.length ? "warn" : "", "#planner", null, att.length, "Needs attention", att.length ? att[0].text : "All clear"),
+    next ? act("", null, () => openEditor(next), "", "Next up · " + fmtDate(next.date, { weekday: "short", month: "short", day: "numeric" }), next.title, nextImg ? nextImg.url : "") : act("", "#planner", null, "0", "Next up", "Nothing scheduled"),
+    act(late.length ? "warn" : "", "#replies", null, waiting.length, "Replies waiting", late.length ? late.length + " past " + (Number(b.replyAlertHours) || 24) + " hours" : waiting.length ? "Up to date" : "Inbox clear"),
+    b.approvals ? act("", "#planner", null, inReview.length, "In review", inReview.length ? inReview[0].title : "Nothing waiting") : null);
+  const counts = statusesFor(b).map((s) => ({ s, n: it.filter((i) => i.status === s.id).length }));
+  const pipe = h("div", { class: "pipe-strip" }, counts.map((c) => h("a", { href: "#planner", class: "pipe-step" }, h("span", { class: "tag st-" + c.s.id }, c.s.name), h("b", { class: "num" }, c.n))));
+
+  /* ----- Last 30 days ----- */
   const story = [];
   if (A && posts.length) {
     story.push(fmtNum(eng) + " engagements from " + posts.length + " posts.");
     if (lead) story.push(plat(lead.n.platform).name + " is " + (lead.ratio >= 1.15 ? "above" : lead.ratio <= .85 ? "below" : "at") + " the " + lead.n.benchmark.label + ".");
     if (bd && bd.top >= 0 && bd.total >= 8) story.push(DOW[bd.top] + " posts did best.");
   }
-  const hero = h("div", { class: "hero-bar" },
-    h("div", null, h("b", null, story.length ? story[0] : (A ? "No posts in the last 30 days yet." : "Connect your accounts to see results here.")), story.length > 1 ? h("span", null, story.slice(1).join(" ")) : h("span", null, A ? "Post on a steady schedule and check back." : "Until then, Home tracks your plan and posting streak.")),
-    h("div", { class: "row" }, S.sample || S.demo ? h("button", { class: "btn btn-sm hero-btn", type: "button", onclick: () => { location.hash = "#planner"; setTimeout(planWeek, 0); } }, "Plan my week") : null, h("a", { class: "btn btn-sm hero-btn", href: A ? "#analyst" : "#analyst" }, A ? "See analytics" : "Connect")));
-
+  const hero = story.length ? h("div", { class: "hero-bar" }, h("div", null, h("b", null, story[0]), story.length > 1 ? h("span", null, story.slice(1).join(" ")) : null), h("a", { class: "btn btn-sm hero-btn", href: "#analyst" }, "Analytics")) : null;
   const firstNet = lead?.n || nets[0];
   const fr = firstNet ? engRate(firstNet) : null;
   const tiles = h("div", { class: "kpi-row" },
-    h("div", { class: "ktile k1" }, h("span", { class: "label" }, "Engagements, 30 days"), h("span", { class: "v" }, A ? fmtNum(eng) : "___"), h("span", { class: "note" }, A ? posts.length + " posts" : "after your first pull")),
-    h("div", { class: "ktile k2" }, h("span", { class: "label" }, (fr ? fr.label : "Engagement rate") + (firstNet ? ", " + plat(firstNet.platform).name : "")), h("span", { class: "v" }, fr ? fmtPct(fr.value) : "___"), firstNet ? tag(vsMedian(fr?.value, firstNet.benchmark)) : null),
-    h("div", { class: "ktile k3" }, h("span", { class: "label" }, "Followers"), h("span", { class: "v" }, A ? fmtNum(followers) : "___"), h("span", { class: "note" }, firstF != null ? (followers - firstF >= 0 ? "+" : "") + fmtNum(followers - firstF) + " since " + fmtDate(hist[0].date) : nets.length + " accounts")),
-    h("div", { class: "ktile k4" }, h("span", { class: "label" }, "This week"), h("span", { class: "v" }, thisWeek + (per ? " of " + per : "")), h("span", { class: "note" }, "posts planned or published")));
+    h("div", { class: "ktile k1" }, h("span", { class: "label" }, "Engagements"), h("span", { class: "v" }, A ? fmtNum(eng) : "___"), A ? h("span", { class: "sub num" }, posts.length + " posts") : null),
+    h("div", { class: "ktile k2" }, h("span", { class: "label" }, (fr ? fr.label : "Engagement rate") + (firstNet ? " · " + plat(firstNet.platform).name : "")), h("span", { class: "v" }, fr ? fmtPct(fr.value) : "___"), firstNet ? tag(vsMedian(fr?.value, firstNet.benchmark)) : null),
+    h("div", { class: "ktile k3" }, h("span", { class: "label" }, "Followers"), h("span", { class: "v" }, A ? fmtNum(followers) : "___"), firstF != null ? h("span", { class: "sub num" }, (followers - firstF >= 0 ? "+" : "") + fmtNum(followers - firstF) + " since " + fmtDate(hist[0].date)) : null),
+    h("div", { class: "ktile k4" }, h("span", { class: "label" }, "This week"), h("span", { class: "v" }, thisWeek + (per ? " of " + per : "")), h("span", { class: "sub" }, "posts")));
 
-  const chartPanel = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Engagements by day posted"), h("span", { class: "note" }, "Last 30 days")),
-    posts.length ? lineChart(posts, nets, 30) : h("p", { class: "muted" }, "Your chart fills in after the first data pull."));
-
-  const bestPanel = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Best day to post"), bd && bd.top >= 0 ? h("span", { class: "tag st-posted" }, DOW[bd.top]) : null),
-    bd ? [h("div", { class: "bars", role: "img", "aria-label": "Engagement by weekday compared with your average" }, bd.idx.map((v, i) => h("div", { class: "bar-col" + (i === bd.top ? " top" : "") },
-      h("span", { class: "bar-v", style: "height:" + (v == null ? 2 : Math.max(4, Math.round((v / bd.max) * 100))) + "%" , title: v == null ? "No posts" : Math.round(v * 100) + "% of your average, " + bd.n[i] + " posts" }), h("span", { class: "bar-l" }, DOW[i].charAt(0))))),
-      h("p", { class: "note" }, "Each post compared with its platform's average, from your " + bd.total + " posts" + (bd.total < 20 ? ". Treat it as a hint until you have about 20 posts." : ".") + " Buffer's research finds no single best time for everyone, so this uses your own posts.")]
-      : h("p", { class: "muted" }, "Shows up once you have posts with numbers."));
-
+  /* ----- Charts and tables ----- */
+  const chartPanel = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Engagements by day posted"), h("span", { class: "sub" }, "30 days")),
+    posts.length ? lineChart(posts, nets, 30) : h("p", { class: "muted" }, "No data yet"));
+  const bestPanel = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Best day to post"), h("span", { class: "row" }, bd && bd.top >= 0 ? h("span", { class: "tag st-posted" }, DOW[bd.top]) : null, bd ? info("Each post compared with its platform's average, from your " + bd.total + " posts. Buffer's research finds no single best time for everyone, so this uses your own posts.") : null)),
+    bd ? h("div", { class: "bars", role: "img", "aria-label": "Engagement by weekday compared with your average" }, bd.idx.map((v, i) => h("div", { class: "bar-col" + (i === bd.top ? " top" : "") },
+      h("span", { class: "bar-v", style: "height:" + (v == null ? 2 : Math.max(4, Math.round((v / bd.max) * 100))) + "%", title: v == null ? "No posts" : Math.round(v * 100) + "% of your average, " + bd.n[i] + " posts" }), h("span", { class: "bar-l" }, DOW[i].charAt(0)))))
+      : h("p", { class: "muted" }, "No data yet"));
   const audPanel = h("section", { class: "panel" }, h("h2", null, "Audience by platform"),
     nets.length ? h("div", { class: "aud" }, nets.map((n, i) => {
       const prev = hist.length > 1 ? hist[0].nets.find((x) => x.platform === n.platform)?.followers : null;
-      return h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, h("i", { class: "pdot", style: "background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }), plat(n.platform).name), h("b", { class: "num" }, fmtNum(n.followers))),
-        h("div", { class: "bar" }, h("i", { style: "width:" + (followers ? Math.round((n.followers / followers) * 100) : 0) + "%;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] })),
-        prev != null ? h("span", { class: "note num" }, (n.followers - prev >= 0 ? "+" : "") + fmtNum(n.followers - prev) + " since " + fmtDate(hist[0].date)) : null);
-    })) : h("p", { class: "muted" }, "Followers show after you connect an account."));
-
-  const conPanel = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Posting consistency"), h("span", { class: "note" }, "Last 4 weeks")),
-    per ? [gauge(onTarget / 4, onTarget + " of 4 weeks on target"), h("p", { class: "center" }, h("b", null, onTarget + " of 4"), " weeks hit " + per + " posts"),
-      h("div", { class: "weeks" }, weeks.map((w) => h("span", { class: w.n >= per ? "ok" : w.n ? "part" : "none", title: "Week of " + fmtDate(w.s) + ": " + w.n + " posts" }, w.n))),
-      h("p", { class: "note" }, "In Buffer's 2026 study of 4.8 million account-weeks, accounts that skipped a week grew slower than their own usual pace.")]
-      : h("p", { class: "muted" }, h("a", { href: "#setup" }, "Set a weekly target"), " to track your streak."));
-
-  const ranked5 = posts.map((p) => { const n = nets.find((x) => x.platform === p.platform); const r = postRateOf(p, nets); return { p, r, rel: r != null && n?.benchmark ? r / n.benchmark.rate : 0, bm: n?.benchmark }; }).sort((a, z) => (z.p.engagements || 0) - (a.p.engagements || 0));
-  const topPanel = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Top content"), h("span", { class: "note" }, "Click a post to audit it")),
+      return h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, h("i", { class: "pdot", style: "background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }), plat(n.platform).name), h("span", { class: "row" }, prev != null ? h("span", { class: "sub num" }, (n.followers - prev >= 0 ? "+" : "") + fmtNum(n.followers - prev)) : null, h("b", { class: "num" }, fmtNum(n.followers)))),
+        h("div", { class: "bar" }, h("i", { style: "width:" + (followers ? Math.round((n.followers / followers) * 100) : 0) + "%;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] })));
+    })) : h("p", { class: "muted" }, "No accounts connected"));
+  const conPanel = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Posting consistency"), info("Last 4 full weeks against your weekly target. In Buffer's 2026 study of 4.8 million account-weeks, accounts that skipped a week grew slower than their own usual pace.")),
+    per ? [gauge(onTarget / 4, onTarget + " of 4 weeks on target"), h("p", { class: "center" }, h("b", null, onTarget + " of 4"), " weeks at " + per + " posts"),
+      h("div", { class: "cons-weeks" }, weeks.map((w) => h("span", { class: w.n >= per ? "ok" : w.n ? "part" : "none", title: "Week of " + fmtDate(w.s) + ": " + w.n + " posts" }, w.n)))]
+      : h("a", { href: "#setup" }, "Set a weekly target"));
+  const ranked5 = posts.map((p) => { const n = nets.find((x) => x.platform === p.platform); const r = postRateOf(p, nets); return { p, r, bm: n?.benchmark }; }).sort((a, z) => (z.p.engagements || 0) - (a.p.engagements || 0));
+  const topPanel = h("section", { class: "panel span3" }, h("div", { class: "panel-h" }, h("h2", null, "Top content"), info("Click a post to audit it.")),
     ranked5.length ? h("div", { class: "table-wrap" }, h("table", { class: "top-table" },
       h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Platform"), h("th", null, "Format"), h("th", { class: "n" }, "Engagements"), h("th", { class: "n" }, "Rate"), h("th", null, "vs. median"))),
       h("tbody", null, ranked5.slice(0, 5).map(({ p, r, bm }) => h("tr", { class: "clickable", tabindex: "0", title: "Open the post audit", onclick: () => { S.audit = p; render(); }, onkeydown: (e) => { if (e.key === "Enter") { S.audit = p; render(); } } },
-        h("td", null, h("div", { class: "post-cell" }, p.img ? h("img", { src: p.img, alt: "", loading: "lazy" }) : h("span", { class: "thumb-ph" }, plat(p.platform).short), h("div", null, h("span", null, p.title), h("small", { class: "note" }, fmtDate(p.date))))),
-        h("td", null, plat(p.platform).name), h("td", null, p.format || "Post"), h("td", { class: "n" }, fmtNum(p.engagements)), h("td", { class: "n" }, r == null ? "___" : fmtPct(r)), h("td", null, tag(vsMedian(r, bm)))))))) : h("p", { class: "muted" }, "Your best posts will be listed here."));
-
-  const next = it.filter((i) => i.date >= t && i.status !== "idea" && i.status !== "posted").sort((a, z) => (a.date + a.time).localeCompare(z.date + z.time))[0];
-  const nextImg = next && (next.media || []).find((m) => m.kind === "image");
-  const att = attention();
-  const best = ranked5[0];
-  const hlPanel = h("section", { class: "panel" }, h("h2", null, "Highlights"),
-    h("div", { class: "hl" },
-      best ? h("div", { class: "hl-row" }, best.p.img ? h("img", { src: best.p.img, alt: "" }) : h("span", { class: "thumb-ph" }, "★"), h("div", null, h("span", { class: "label" }, "Top post, 30 days"), h("span", null, best.p.title), h("small", { class: "note" }, fmtNum(best.p.engagements) + " engagements on " + plat(best.p.platform).name))) : null,
-      next ? h("button", { type: "button", class: "hl-row hl-btn", onclick: () => openEditor(next) }, nextImg ? h("img", { src: nextImg.url, alt: "" }) : h("span", { class: "thumb-ph" }, plat(next.platform).short), h("div", null, h("span", { class: "label" }, "Next up"), h("span", null, next.title), h("small", { class: "note" }, fmtDate(next.date, { weekday: "short", month: "short", day: "numeric" }) + " · " + statusName(next.status)))) : h("p", { class: "muted" }, "Nothing scheduled yet."),
-      h("a", { class: "hl-row hl-btn", href: "#planner" }, h("span", { class: "thumb-ph" + (att.length ? " warn" : "") }, att.length), h("div", null, h("span", { class: "label" }, "Needs attention"), h("span", null, att.length ? att[0].text : "Nothing right now.")))));
-
-  const counts = statusesFor(b).map((s) => ({ s, n: it.filter((i) => i.status === s.id).length }));
-  const pipe = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Pipeline"), h("a", { class: "note", href: "#planner" }, "Planner")),
-    h("div", { class: "pipe" }, counts.map((c) => h("a", { href: "#planner", class: "pipe-step" }, h("span", { class: "tag st-" + c.s.id }, c.s.name), h("b", { class: "num" }, c.n)))));
-
+        h("td", null, h("div", { class: "post-cell" }, p.img ? h("img", { src: p.img, alt: "", loading: "lazy" }) : h("span", { class: "thumb-ph" }, plat(p.platform).short), h("div", null, h("span", null, p.title), h("small", { class: "sub" }, fmtDate(p.date))))),
+        h("td", null, plat(p.platform).name), h("td", null, p.format || "Post"), h("td", { class: "n" }, fmtNum(p.engagements)), h("td", { class: "n" }, r == null ? "___" : fmtPct(r)), h("td", null, tag(vsMedian(r, bm)))))))) : h("p", { class: "muted" }, "No posts yet"));
   const fmt = {}; posts.forEach((p) => { if (p.platform !== "instagram") return; const r = postRateOf(p, nets); if (r == null) return; (fmt[p.format || "Post"] = fmt[p.format || "Post"] || []).push(r); });
   const fmtRows = Object.entries(fmt).map(([k, v]) => ({ k, n: v.length, avg: v.reduce((a, x) => a + x, 0) / v.length })).sort((a, z) => z.avg - a.avg);
   const fmtMax = Math.max(0, ...fmtRows.map((x) => x.avg));
-  const fmtPanel = fmtRows.length > 1 ? h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Instagram formats"), h("span", { class: "note" }, "per post")),
-    fmtRows.map((x) => h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, x.k + " ", h("small", { class: "note" }, x.n + " posts")), h("b", { class: "num" }, fmtPct(x.avg))), h("div", { class: "bar" }, h("i", { style: "width:" + Math.round((x.avg / fmtMax) * 100) + "%" })))),
-    h("p", { class: "note" }, "For comparison, Buffer's 2026 analysis found carousels earn the highest median engagement on Instagram, while Reels reach more people.")) : null;
+  const fmtPanel = fmtRows.length > 1 ? h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Instagram formats"), info("Average engagement per post by format. Buffer's 2026 analysis found carousels earn the highest median engagement on Instagram, while Reels reach more people.")),
+    fmtRows.map((x) => h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, x.k + " ", h("small", { class: "sub" }, x.n)), h("b", { class: "num" }, fmtPct(x.avg))), h("div", { class: "bar" }, h("i", { style: "width:" + Math.round((x.avg / fmtMax) * 100) + "%" }))))) : null;
 
+  /* ----- Research ----- */
   const sug = (S.suggestions.length ? S.suggestions : (S.demo && DEMO.suggestions ? DEMO.suggestions(b.id) : [])).slice(0, 2);
-  const trend = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Ideas with evidence"), h("a", { class: "note", href: "#ideas" }, "All ideas")),
+  const trend = h("section", { class: "panel span3" }, h("div", { class: "panel-h" }, h("h2", null, "Ideas with evidence"), h("a", { class: "link-sm", href: "#ideas" }, "All ideas")),
     sug.length ? h("div", { class: "trend-grid" }, sug.map((s) => h("div", { class: "trend" },
       h("div", { class: "meta" }, h("span", { class: "tag" }, plat(s.platform).name), pillarById(s.pillar) ? h("span", { class: "tag" }, h("i", { class: "pdot", style: "background:" + pillarColor(s.pillar) }), pillarById(s.pillar).name) : null),
-      h("h3", null, s.title), h("p", { class: "note" }, h("b", null, "Why it fits: "), s.why), s.hook ? h("p", { class: "note" }, h("b", null, "Suggested hook: "), s.hook) : null, evidenceChips(s.evidence)))) :
-      h("p", { class: "muted" }, "Open Ideas to get suggestions backed by search demand and your own results."));
+      h("h3", null, s.title), s.hook ? h("p", { class: "hook-q" }, "“" + s.hook + "”") : null, evidenceChips(s.evidence)))) :
+      h("a", { href: "#ideas" }, "Get ideas"));
+  const pexels = posts.some((p) => p.img && /pexels/.test(p.img));
 
-  return [head, hero, tiles, h("div", { class: "home-grid" }, chartPanel, bestPanel, topPanel, hlPanel, audPanel, conPanel, fmtPanel || pipe, webPanel(true), fmtPanel ? pipe : null, trend, industryPanel(true)),
-    posts.some((p) => p.img && /pexels/.test(p.img)) ? h("p", { class: "note" }, "Sample photos from Pexels, free to use. Numbers are example data set to industry medians.") : null];
+  return [head,
+    h("div", { class: "sec" }, secH("Today"), today, pipe),
+    h("div", { class: "sec" }, secH("Last 30 days", pexels ? info("Example data set to industry medians. Sample photos from Pexels, free to use.") : null), tiles, hero),
+    h("div", { class: "sec" }, secH("Performance"), h("div", { class: "home-grid" }, chartPanel, bestPanel, topPanel, audPanel, conPanel, fmtPanel, webPanel(true))),
+    h("div", { class: "sec" }, secH("Research"), h("div", { class: "home-grid" }, trend, industryPanel(true)))];
 }
 
 /* ---------- What's working in your industry: recent outlier posts from vidIQ ---------- */
@@ -1722,20 +1759,19 @@ function industryPanel(compact) {
   const posts = (ind?.posts || []).slice(0, compact ? 3 : 8);
   const styles = {}; posts.forEach((p) => { if (p.value) styles[p.value] = (styles[p.value] || 0) + 1; });
   const lead = Object.entries(styles).sort((a, z) => z[1] - a[1])[0];
-  return h("section", { class: "panel" + (compact ? " span2" : "") },
-    h("div", { class: "panel-h" }, h("h2", null, "What's working in your industry"),
-      compact ? h("a", { class: "note", href: "#ideas" }, "More in Ideas") : canPull ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: pullIndustry, disabled: st.busy }, st.busy ? [spin(), " Pulling"] : ind ? "Refresh" : "Pull from vidIQ") : null),
-    ind ? h("p", { class: "note" }, "Recent posts that beat their creator's usual views, from " + (ind.tool || "vidIQ") + ", pulled " + fmtDate(ind.asOf, { month: "short", day: "numeric", year: "numeric" }) + ". Real public posts: study the hook and format, don't copy them." + (stale ? " Trends move fast, so refresh this weekly." : "")) :
-      h("p", { class: "muted" }, canPull ? "Pull recent standout posts in your niche. Uses your Brief's positioning, persona, and pillars as the search." : "Connect vidIQ to see standout posts in your niche."),
+  return h("section", { class: "panel" + (compact ? " span3" : "") },
+    h("div", { class: "panel-h" }, h("div", { class: "row" }, h("h2", null, "What's working in your industry"), ind ? info("Recent public posts that beat their creator's usual views, from " + (ind.tool || "vidIQ") + ". Study the hook and format, don't copy them. Trends move fast: refresh weekly.") : null),
+      h("div", { class: "row" }, ind ? h("span", { class: "tag" + (stale ? " tag-ex" : "") }, "Pulled " + fmtDate(ind.asOf)) : null,
+        compact ? h("a", { class: "link-sm", href: "#ideas" }, "More") : canPull ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: pullIndustry, disabled: st.busy }, st.busy ? [spin(), " Pulling"] : ind ? "Refresh" : "Pull from vidIQ") : null)),
+    !ind && !canPull ? h("p", { class: "muted" }, "Connect vidIQ") : null,
     st.error ? h("p", { class: "flag" }, st.error) : null,
-    lead && lead[1] >= 2 ? h("p", { class: "ind-pattern" }, h("b", null, "Pattern: "), lead[1] + " of " + posts.length + " are " + lead[0].toLowerCase() + " posts.") : null,
-    posts.length ? h("div", { class: "ind-grid" }, posts.map((p) => h("article", { class: "ind" },
-      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(p.platform).name), h("b", null, "@" + p.handle), h("span", { class: "note" }, fmtDate(p.posted))),
-      h("div", { class: "ind-num" }, h("b", { class: "num" }, p.views + " views"), h("span", { class: "tag st-posted num" }, p.multiple + "x their usual")),
-      p.hook ? h("p", null, h("span", { class: "label" }, "Hook "), "“" + p.hook + "”") : null,
-      p.concept ? h("p", { class: "note" }, p.concept) : null,
-      h("p", { class: "note" }, [p.style, p.effort ? "made " + p.effort : "", p.followers ? p.followers + " followers" : ""].filter(Boolean).join(" · ")),
-      h("a", { href: p.url, target: "_blank", rel: "noopener" }, "Open post ↗")))) : null);
+    lead && lead[1] >= 2 ? h("div", { class: "ind-pattern" }, h("b", null, "Pattern"), h("span", null, lead[1] + " of " + posts.length + " · " + lead[0])) : null,
+    posts.length ? h("div", { class: "ind-grid" }, posts.map((p) => h("article", { class: "ind", title: p.concept || "" },
+      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(p.platform).name), h("b", null, "@" + p.handle), h("span", { class: "sub" }, fmtDate(p.posted))),
+      h("div", { class: "ind-num" }, h("b", { class: "num" }, p.views + " views"), h("span", { class: "tag st-posted num" }, p.multiple + "x usual")),
+      p.hook ? h("p", { class: "hook-q" }, "“" + p.hook + "”") : null,
+      h("div", { class: "meta" }, p.style ? h("span", { class: "tag" }, p.style.replace(/\.$/, "")) : null, p.effort ? h("span", { class: "tag" }, p.effort) : null),
+      h("a", { class: "link-sm", href: p.url, target: "_blank", rel: "noopener" }, "Open post ↗")))) : null);
 }
 
 /* ---------- Post audit: one post against your usual and your industry ---------- */
@@ -1773,17 +1809,14 @@ function auditSheet() {
       h("div", { class: "panel-h" }, h("h2", null, "Post audit"), h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: close }, "Close")),
       h("div", { class: "post-cell" }, p.img ? h("img", { src: p.img, alt: "" }) : h("span", { class: "thumb-ph" }, plat(p.platform).short), h("div", null, h("b", null, p.title), h("small", { class: "note" }, plat(p.platform).name + " · " + (p.format || "Post") + " · " + fmtDate(p.date, { month: "short", day: "numeric", year: "numeric" })))),
       h("div", { class: "audit-grid" },
-        h("section", { class: "panel" }, h("h3", null, "Performance vs. typical"),
+        h("section", { class: "panel audit-fix" }, h("h3", null, "Top fix"), h("b", null, fix.t), h("p", null, fix.d),
+          fix.act && canEdit() ? h("button", { class: "btn btn-sm", type: "button", onclick: async () => { if (await saveItem({ status: "idea", title: "Follow-up: " + p.title, platform: p.platform, pillar: planned?.pillar || "" }, true)) { toast("Idea added"); close(); } } }, fix.act) : null),
+        h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h3", null, "Performance vs. typical"), info("The tick is typical, a full bar is twice typical. Typical is your median " + plat(p.platform).name + " post in the last 30 days.")),
           med != null ? bar("Engagements", fmtNum(p.engagements), med, "vs " + fmtNum(med) + " typical", med ? p.engagements / med : 0) : null,
           rate != null && bm ? bar("Rate", fmtPct(rate), bm.rate, "vs " + fmtPct(bm.rate) + " " + bm.label, rate / bm.rate) : null,
-          h("p", { class: "note" }, "The tick is typical; a full bar is twice typical. Typical = your median " + plat(p.platform).name + " post in the last 30 days."),
-          rank ? h("p", null, h("b", null, "Ranked " + rank + " of " + same.length), " " + plat(p.platform).name + " posts this month" + (vsUsual != null ? ", " + (vsUsual >= 0 ? "+" : "") + vsUsual + "% vs your usual" : "") + (vsInd != null ? ", " + (vsInd >= 0 ? "+" : "") + vsInd + "% vs industry." : ".")) : null),
-        h("section", { class: "panel audit-fix" }, h("h3", null, "Top fix"), h("b", null, fix.t), h("p", null, fix.d),
-          fix.act && canEdit() ? h("button", { class: "btn btn-sm", type: "button", onclick: async () => { if (await saveItem({ status: "idea", title: "Follow-up: " + p.title, platform: p.platform, pillar: planned?.pillar || "" }, true)) { toast("Idea added"); close(); } } }, fix.act) : null,
-          h("p", { class: "note" }, "Rules, not guesses: the fix comes from this post's numbers and caption."))),
+          rank ? h("div", { class: "meta" }, h("span", { class: "tag" }, "#" + rank + " of " + same.length), vsUsual != null ? h("span", { class: "tag " + (vsUsual >= 0 ? "st-posted" : "tag-ex") }, (vsUsual >= 0 ? "+" : "") + vsUsual + "% vs usual") : null, vsInd != null ? h("span", { class: "tag " + (vsInd >= 0 ? "st-posted" : "tag-ex") }, (vsInd >= 0 ? "+" : "") + vsInd + "% vs industry") : null) : null)),
       h("section", { class: "panel" }, h("h3", null, "Caption check"),
-        checks.length ? h("div", { class: "checks-list" }, checks.map((c) => h("div", { class: "panel-h" }, h("span", null, c.k), h("span", { class: "tag " + (c.ok == null ? "" : c.ok ? "st-posted" : "tag-ex") }, c.v)))) : h("p", { class: "muted" }, "This post wasn't planned here, so there's no caption to check."),
-        checks.length ? h("p", { class: "note" }, "Instagram cuts captions off after the first lines, so the opening has to work alone.") : null)));
+        checks.length ? h("div", { class: "checks-list" }, checks.map((c) => h("div", { class: "panel-h" }, h("span", null, c.k), h("span", { class: "tag " + (c.ok == null ? "" : c.ok ? "st-posted" : "tag-ex") }, c.v)))) : h("p", { class: "muted" }, "No caption on file"))));
 }
 
 /* ---------- Replies: a queue of comments with suggested replies written from the Brief ---------- */
@@ -1832,39 +1865,39 @@ function replies() {
         h("div", { class: "field" }, h("label", { for: "rc-author" }, "From"), h("input", { id: "rc-author", type: "text", placeholder: "@handle or name", oninput: (e) => { draft.author = e.target.value; } })),
         h("div", { class: "field" }, h("label", { for: "rc-post" }, "On which post"), h("input", { id: "rc-post", type: "text", placeholder: "Post title", oninput: (e) => { draft.post = e.target.value; } }))),
       h("div", { class: "field" }, h("label", { for: "rc-text" }, "Comment"), h("textarea", { id: "rc-text", rows: "3", placeholder: "Paste the comment or DM", oninput: (e) => { draft.text = e.target.value; } })),
-      h("div", { class: "row" }, h("button", { class: "btn", type: "submit" }, "Add to queue"), h("span", { class: "note" }, S.demo ? "In your own copy, Claude drafts a reply from your Brief as soon as you add it." : "Claude drafts a reply from your Brief. You edit it before it goes anywhere.")))) : null;
+      h("div", { class: "row" }, h("button", { class: "btn", type: "submit" }, "Add to queue")))) : null;
 
   const cardFor = (c) => {
     const late = c.status === "open" && (Date.now() - Date.parse(c.at)) / 36e5 > lim;
     const box = h("textarea", { id: "rp-" + c.id, rows: "3", value: c.reply || "", placeholder: "Write your reply", "aria-label": "Reply to " + (c.author || "comment"), oninput: (e) => { c.reply = e.target.value; vc.replaceChildren(...voiceCheck(c.reply)); conf.hidden = !CONFIRM_RE.test(c.reply); } });
     const vc = h("div", { class: "vcheck" }, voiceCheck(c.reply || ""));
-    const conf = h("p", { class: "flag", hidden: !CONFIRM_RE.test(c.reply || "") }, "Fill in the [Confirm] part before you send. The Brief didn't have that fact.");
+    const conf = h("p", { class: "flag", hidden: !CONFIRM_RE.test(c.reply || "") }, "Fill in [Confirm] before sending");
     const guard = () => { if (CONFIRM_RE.test(c.reply || "")) { toast("Fill in the [Confirm] part first"); return false; } if (!(c.reply || "").trim()) { toast("Write a reply first"); return false; } return true; };
     return h("article", { class: "reply-card" + (late ? " late" : "") },
-      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(c.platform).name), h("b", null, c.author || "Someone"), c.post ? h("span", null, "on “" + c.post + "”") : null, h("span", { class: "note" }, ago(c.at)),
+      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(c.platform).name), h("b", null, c.author || "Someone"), c.post ? h("span", null, "on “" + c.post + "”") : null, h("span", { class: "sub" }, ago(c.at)),
         h("span", { class: "tag " + (c.type === "complaint" ? "tag-ex" : c.type === "praise" ? "st-posted" : "st-ready") }, (COMMENT_TYPES.find((t) => t.id === c.type) || COMMENT_TYPES[3]).name),
         late ? h("span", { class: "tag tag-late" }, "Waiting over " + lim + "h") : null, c.example ? h("span", { class: "tag tag-ex" }, "Example") : null),
       h("blockquote", null, c.text),
       c.status === "open" ? [
-        h("div", { class: "field" }, h("label", { for: "rp-" + c.id, class: "label" }, c.reply ? "Suggested reply, edit before sending" : "Reply"), box),
+        h("div", { class: "field" }, h("label", { for: "rp-" + c.id, class: "label" }, c.reply ? "Suggested reply" : "Reply"), box),
         usedTags(c.used), vc, conf,
         h("div", { class: "row" },
           h("button", { class: "btn btn-sm", type: "button", onclick: (e) => { if (guard()) copyText(c.reply, e.currentTarget); } }, "Copy reply"),
           canEdit() ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { if (guard()) setStatus(c, "replied", c.reply); } }, "Mark replied") : null,
           canEdit() ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => setStatus(c, "skipped") }, "Skip") : null,
           canEdit() && !S.demo && S.sample ? h("button", { class: "btn btn-sm btn-ghost", type: "button", disabled: S.replyBusy === c.id, onclick: () => draftReply(c) }, S.replyBusy === c.id ? [spin(), " Drafting"] : c.reply ? "Redraft" : "Draft reply") : null),
-      ] : h("p", { class: "note" }, (c.status === "replied" ? "Replied: " : "Skipped") + (c.status === "replied" ? "“" + c.reply + "”" : ""), " ", canEdit() ? h("button", { class: "linkish", type: "button", onclick: () => setStatus(c, "open") }, "Undo") : null));
+      ] : h("p", { class: "sub" }, (c.status === "replied" ? "Replied: " : "Skipped") + (c.status === "replied" ? "“" + c.reply + "”" : ""), " ", canEdit() ? h("button", { class: "linkish", type: "button", onclick: () => setStatus(c, "open") }, "Undo") : null));
   };
   return [
-    stationHead("Replies", "Comments and messages that need an answer. Each suggested reply comes from your Brief, and nothing is sent from here: you edit it, copy it, and reply on the platform."),
+    stationHead("Replies", "", h("span", { class: "row" }, h("span", { class: "tag" + (lateComments(b).length ? " tag-late" : "") }, count("open") + " waiting"), info("Suggested replies come from your Brief. Nothing is sent from here: edit, copy, and reply on the platform."))),
     h("div", { class: "seg-scroll" }, h("div", { class: "seg", role: "group", "aria-label": "Filter comments" },
       [["open", "Needs reply"], ["question", "Questions"], ["complaint", "Complaints"], ["praise", "Praise"], ["done", "Done"]].map(([id, label]) => h("button", { type: "button", class: f === id ? "on" : "", "aria-pressed": f === id ? "true" : "false", onclick: () => { S.replyFilter = id; render(); } }, label + (id !== "done" ? " " + count(id) : ""))))),
-    shown.length ? h("div", { class: "reply-list" }, shown.map(cardFor)) : h("p", { class: "muted" }, f === "done" ? "Nothing marked done yet." : "All caught up."),
+    shown.length ? h("div", { class: "reply-list" }, shown.map(cardFor)) : h("p", { class: "muted" }, f === "done" ? "Nothing done yet" : "All caught up"),
     add,
     canEdit() ? h("section", { class: "panel" }, h("h2", null, "Alerts"),
-      h("div", { class: "row" }, h("label", { for: "rp-hours" }, "Flag a comment in Needs attention when it waits longer than"),
+      h("div", { class: "row" }, h("label", { for: "rp-hours" }, "Alert after"),
         h("input", { id: "rp-hours", type: "number", min: "1", max: "168", value: lim, style: "width:80px", onchange: (e) => { const v = Math.max(1, Math.min(168, Number(e.target.value) || 24)); brand().replyAlertHours = v; patchBrand({ replyAlertHours: v }); render(); } }), h("span", null, "hours")),
-      h("p", { class: "note" }, "Waiting comments show as a count next to Replies and in Needs attention on the Planner and Home. To bring comments in, paste them above. Some scheduling tools can share comments through a connector, so check yours before relying on it.")) : null,
+      null) : null,
   ];
 }
 
@@ -1882,13 +1915,13 @@ function competitorsPanel() {
   const d = S.compDraft || (S.compDraft = { name: "", platform: brandPlatforms()[0], followers: "", posts30: "", eng30: "", topFormat: "" });
   const save = async (next) => { b.competitors = next; render(); await patchBrand({ competitors: clone(next) }); };
   return h("section", { class: "panel", "aria-label": "Competitors" },
-    h("div", { class: "panel-h" }, h("h2", null, "You vs. competitors"), list.some((x) => x.example) ? h("span", { class: "tag tag-ex" }, "Example data") : null),
+    h("div", { class: "panel-h" }, h("div", { class: "row" }, h("h2", null, "You vs. competitors"), info("Count from each public profile once a month: followers, posts in the last 30 days, and likes plus comments on those posts. Engagement per post is engagements divided by posts and followers, the way Rival IQ measures it." + (list.some((x) => x.example) ? " These sample accounts are made up, set near the industry median." : ""))), list.some((x) => x.example) ? h("span", { class: "tag tag-ex" }, "Example data") : null),
     rows.length ? h("div", { class: "table-wrap" }, h("table", null,
       h("thead", null, h("tr", null, h("th", null, "Account"), h("th", null, "Platform"), h("th", { class: "n" }, "Followers"), h("th", { class: "n" }, "Posts, 30 days"), h("th", { class: "n" }, "Engagement per post"), h("th", null, "vs. median"), h("th", null, "Top format"), h("th", null, ""))),
       h("tbody", null, rows.map((x) => { const r = rateOf(x); const v = vsMedian(r, x.bm); return h("tr", { class: x.you ? "you-row" : "" },
         h("td", null, x.you ? h("b", null, x.name) : x.name), h("td", null, plat(x.platform).name), h("td", { class: "n" }, fmtNum(x.followers)), h("td", { class: "n" }, fmtNum(x.posts30)), h("td", { class: "n" }, r == null ? "___" : fmtPct(r)),
         h("td", null, v ? h("span", { class: "tag " + v.cls }, v.t) : null), h("td", null, x.topFormat || "___"),
-        h("td", null, !x.you && canEdit() ? h("button", { class: "linkish note", type: "button", onclick: () => save(list.filter((y) => y.id !== x.id)) }, "Remove") : null)); })))) : h("p", { class: "muted" }, "Add up to three accounts you compete with."),
+        h("td", null, !x.you && canEdit() ? h("button", { class: "linkish note", type: "button", onclick: () => save(list.filter((y) => y.id !== x.id)) }, "Remove") : null)); })))) : h("p", { class: "muted" }, "No competitors yet"),
     list.length < 3 && canEdit() ? h("details", null, h("summary", null, "Add a competitor"),
       h("form", { class: "stack-sm", style: "margin-top:10px", onsubmit: async (e) => {
         e.preventDefault(); const x = { id: "k" + uid(), name: d.name.trim(), platform: d.platform, followers: Number(d.followers), posts30: Number(d.posts30), eng30: Number(d.eng30), topFormat: d.topFormat.trim(), asOf: todayISO() };
@@ -1904,8 +1937,7 @@ function competitorsPanel() {
           h("div", { class: "field" }, h("label", { for: "cp-eng" }, "Likes + comments on those posts"), h("input", { id: "cp-eng", type: "number", min: "0", oninput: (e) => { d.eng30 = e.target.value; } })),
           h("div", { class: "field" }, h("label", { for: "cp-fmt" }, "Their top format"), h("input", { id: "cp-fmt", type: "text", placeholder: "Reel, carousel…", oninput: (e) => { d.topFormat = e.target.value; } }))),
         h("button", { class: "btn btn-sm", type: "submit" }, "Add"))) : null,
-    h("p", { class: "note" }, list.some((x) => x.example) ? "These accounts are made up, set around the industry median to show how the table works. Adding your own replaces them. " : "",
-      "Count from each public profile once a month: followers, posts in the last 30 days, and the likes plus comments on those posts. It takes about ten minutes and needs no paid tool. Engagement per post is engagements divided by posts and followers, the way Rival IQ measures it."));
+    null);
 }
 
 /* ---------- Clicks and sales: what UTM-tagged posts did on the website ---------- */
@@ -1927,12 +1959,11 @@ function webPanel(compact) {
   const tot = W ? W.rows.reduce((a, r) => ({ s: a.s + (r.sessions || 0), k: a.k + (r.keyEvents || 0), r: a.r + (r.revenue || 0) }), { s: 0, k: 0, r: 0 }) : null;
   const money = (v) => "$" + Number(v || 0).toLocaleString("en-US", { maximumFractionDigits: 0 });
   const engFor = (r) => posts.find((p) => p.title === r.title && p.platform === r.platform)?.engagements;
-  const head = h("div", { class: "panel-h" }, h("h2", null, "Clicks and sales from social"), W?.example ? h("span", { class: "tag tag-ex" }, "Example data") : W ? h("span", { class: "note" }, "From " + (W.source || "Google Analytics") + ", " + fmtDate(W.asOf)) : null);
+  const head = h("div", { class: "panel-h" }, h("h2", null, "Clicks and sales from social"), W?.example ? h("span", { class: "tag tag-ex" }, "Example data") : W ? h("span", { class: "tag" }, (W.source || "Google Analytics") + " · " + fmtDate(W.asOf)) : null, info("Visits and sales from posts with tagged links, from Google Analytics. Engagement shows who noticed a post; visits and sales show what it did for the business."));
   if (!W) return h("section", { class: "panel" + (compact ? "" : "") }, head,
-    h("p", { class: "muted" }, "See which posts sent people to your website and what they did there. Tag each post's link (the post editor builds the tag), then bring in Google Analytics."),
-    compact ? h("a", { class: "note", href: "#analyst" }, "Set it up in Analytics") : webImport());
+    compact ? h("a", { class: "link-sm", href: "#analyst" }, "Connect Google Analytics") : webImport());
   const rows = W.rows.slice().sort((a, z) => (z.keyEvents || 0) - (a.keyEvents || 0) || z.sessions - a.sessions);
-  return h("section", { class: "panel" + (compact ? " span2" : "") }, head,
+  return h("section", { class: "panel" + (compact ? " span3" : "") }, head,
     h("div", { class: "kpi-row mini3" },
       h("div", { class: "ktile k1" }, h("span", { class: "label" }, "Website visits"), h("span", { class: "v" }, fmtNum(tot.s))),
       h("div", { class: "ktile k2" }, h("span", { class: "label" }, W.metric || "Key events"), h("span", { class: "v" }, fmtNum(tot.k))),
@@ -1940,13 +1971,12 @@ function webPanel(compact) {
     h("div", { class: "table-wrap" }, h("table", null,
       h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Platform"), h("th", { class: "n" }, "Engagements"), h("th", { class: "n" }, "Visits"), h("th", { class: "n" }, W.metric || "Key events"), W.revenue !== false ? h("th", { class: "n" }, "Revenue") : null)),
       h("tbody", null, rows.slice(0, compact ? 3 : 20).map((r) => h("tr", null, h("td", null, r.title), h("td", null, plat(r.platform).name), h("td", { class: "n" }, fmtNum(engFor(r))), h("td", { class: "n" }, fmtNum(r.sessions)), h("td", { class: "n" }, fmtNum(r.keyEvents)), W.revenue !== false ? h("td", { class: "n" }, money(r.revenue)) : null))))),
-    h("p", { class: "note" }, W.example ? "Example numbers to show the layout. In your own copy they come from Google Analytics for posts with tagged links. " : "", "Engagement shows who noticed a post. Visits and " + (W.metric || "key events").toLowerCase() + " show what it did for the business."),
     compact ? null : webImport());
 }
 function webImport() {
   if (!canEdit()) return null;
   let txt = "";
-  return h("details", null, h("summary", null, S.demo ? "How to bring in your own numbers" : "Bring in Google Analytics numbers"),
+  return h("details", null, h("summary", null, "Import from Google Analytics"),
     h("div", { class: "stack-sm", style: "margin-top:10px" },
       h("ol", { class: "steps" },
         h("li", null, "Tag every link you post with the link builder in the post editor."),
@@ -1977,16 +2007,16 @@ function approveView() {
     if (ok) toast(approve ? "Approved. Thank you." : "Sent back with your note.");
   };
   return h("div", { class: "approve-page" },
-    S.demo ? h("div", { class: "banner", role: "note" }, h("span", null, "Demo: this is the page a client or manager opens from an approval link. Their answer updates the Planner."), h("a", { href: "#planner" }, "Back to the Planner")) : null,
-    h("header", { class: "approve-head" }, brandMark(b, "ap-mark"), h("div", null, h("h1", null, b.name + ": posts for your approval"), h("p", { class: "muted" }, list.length ? list.length + " waiting. Approve each one or ask for changes." : "Nothing is waiting for you. Thank you."))),
+    S.demo ? h("div", { class: "banner", role: "note" }, h("span", null, "Reviewer view"), h("a", { href: "#planner" }, "Back to Planner")) : null,
+    h("header", { class: "approve-head" }, brandMark(b, "ap-mark"), h("div", null, h("h1", null, b.name + ": posts for your approval"), h("span", { class: "tag" }, list.length ? list.length + " waiting" : "All done"))),
     h("div", { class: "field", style: "max-width:320px" }, h("label", { for: "ap-name" }, "Your name"), h("input", { id: "ap-name", type: "text", value: name, placeholder: "So the team knows who approved" })),
     list.map((x) => h("article", { class: "approve-card" },
       h("div", { class: "meta" }, h("span", { class: "tag" }, plat(x.platform).name), x.date ? h("span", null, fmtDate(x.date, { weekday: "short", month: "short", day: "numeric" }) + (x.time ? " at " + x.time : "")) : h("span", null, "No date yet"), pillarById(x.pillar) ? h("span", { class: "tag" }, pillarById(x.pillar).name) : null),
       h("h2", null, x.title), preview(x),
-      x.reviewNote ? h("p", { class: "note" }, "Earlier note: " + x.reviewNote) : null,
-      h("div", { class: "field" }, h("label", { for: "ap-note-" + x.id }, "Notes (needed if you ask for changes)"), h("textarea", { id: "ap-note-" + x.id, rows: "2", oninput: (e) => { notes[x.id] = e.target.value; } })),
+      x.reviewNote ? h("p", { class: "sub" }, "Earlier note: " + x.reviewNote) : null,
+      h("div", { class: "field" }, h("label", { for: "ap-note-" + x.id }, "Notes"), h("textarea", { id: "ap-note-" + x.id, rows: "2", oninput: (e) => { notes[x.id] = e.target.value; } })),
       h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => act(x, true) }, "Approve"), h("button", { class: "btn btn-ghost", type: "button", onclick: () => act(x, false) }, "Request changes")))),
-    h("p", { class: "note" }, "Made with a social command center by Angel Phommachan."));
+    null);
 }
 
 /* ---------- Overview: every brand or client at once ---------- */
@@ -2018,11 +2048,11 @@ function overview() {
         h("span", { class: "bdot", style: "background:" + BRAND_COLORS[o.i % BRAND_COLORS.length] }),
         h("span", null, o.b.name.split(" ")[0] + " · " + plat(o.x.platform).short + " · " + o.x.title, o.x.status === "review" ? " (in review)" : o.x.status === "posted" ? " ✓" : "")))))));
   return [
-    stationHead("All " + word.toLowerCase(), "This week across every " + word.toLowerCase().replace(/s$/, "") + ". Open one to plan, write, or review its posts."),
+    stationHead("All " + word.toLowerCase(), "", canEdit() ? h("a", { href: "#setup", class: "btn btn-ghost" }, "Add " + (/^[aeiou]/.test(oneWord()) ? "an " : "a ") + oneWord()) : null),
     h("section", { class: "panel" }, h("div", { class: "table-wrap" }, h("table", null,
       h("thead", null, h("tr", null, h("th", null, word.replace(/s$/, "")), h("th", null, "Platforms"), h("th", { class: "n" }, "This week"), h("th", { class: "n" }, "In review"), h("th", { class: "n" }, "Needs attention"), h("th", { class: "n" }, "Queue"), h("th", { class: "n" }, "Brief"), h("th", null, "Numbers"))),
       h("tbody", null, rows))),
-      canEdit() ? h("a", { href: "#setup", class: "note" }, "Add " + (/^[aeiou]/.test(oneWord()) ? "an " : "a ") + oneWord() + " in Setup") : null),
+      null),
     h("h2", { class: "section-h" }, "Combined calendar"),
 
     cal,
@@ -2098,15 +2128,15 @@ function planner() {
 
   const summary = h("div", { class: "summary" },
     statusesFor(brand()).map((s) => h("div", null, h("div", { class: "label" }, s.name), h("div", { class: "big num" }, by(s.id).length))),
-    h("div", null, h("div", { class: "label" }, "Queue"), h("div", { class: "big num" }, run.days + (run.days === 1 ? " day" : " days")), h("div", { class: "note" }, run.through ? "through " + fmtDate(run.through, { month: "short", day: "numeric" }) : "nothing queued")),
-    h("div", null, h("div", { class: "label" }, "On target"), h("div", { class: "big num" }, hit == null ? "___" : hit + "/4"), h("div", { class: "note" }, per ? "weeks with " + per + "+ posts" : "set a weekly target")));
+    h("div", null, h("div", { class: "label" }, "Queue"), h("div", { class: "big num" }, run.days + (run.days === 1 ? " day" : " days")), h("div", { class: "sub" }, run.through ? "through " + fmtDate(run.through, { month: "short", day: "numeric" }) : "empty")),
+    h("div", null, h("div", { class: "label" }, "On target"), h("div", { class: "big num" }, hit == null ? "___" : hit + "/4"), h("div", { class: "sub" }, per ? "weeks at " + per + "+" : "no target")));
 
   const attention_ = att.length ? h("section", { class: "attn", "aria-label": "Needs attention" },
     h("div", { class: "attn-h" }, "Needs attention · " + att.length),
     h("ul", { class: "attn-list" }, att.map((a) => h("li", { class: "attn-" + a.kind },
-      h("span", null, a.text, a.detail ? h("span", { class: "note" }, " " + a.detail) : null),
+      h("span", null, a.text, a.detail ? h("span", { class: "sub" }, " " + a.detail) : null),
       a.item && canEdit() ? h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(a.item) }, "Open") : a.href ? h("a", { class: "btn btn-sm btn-ghost", href: a.href }, "Open") : null)))) :
-    h("p", { class: "ok-line" }, "Nothing needs attention this week.");
+    h("p", { class: "ok-line" }, "All clear");
 
   const views = [["weeks", "Two weeks"], ["month", "Month"], ["grid", "Feed grid"]];
   const switcher = h("div", { class: "seg", role: "tablist", "aria-label": "Calendar view" },
@@ -2119,7 +2149,7 @@ function planner() {
       const shown = s.id === "idea" ? list.slice(0, 5) : s.id === "posted" ? list.slice(-8).reverse() : list;
       return h("div", { class: "col" },
         h("div", { class: "col-h" }, h("span", { class: "tag st-" + s.id }, s.name), h("span", { class: "num" }, list.length)),
-        shown.length ? shown.map(card) : h("p", { class: "empty-col" }, s.id === "idea" ? "Add ideas in the Ideas tab." : "None yet."),
+        shown.length ? shown.map(card) : h("p", { class: "empty-col" }, "None"),
         list.length > shown.length ? h("a", { href: s.id === "idea" ? "#ideas" : "#planner", class: "more" }, (list.length - shown.length) + " more") : null);
     }));
 
@@ -2129,12 +2159,12 @@ function planner() {
         S.sample || S.demo ? h("button", { class: "btn btn-ghost", type: "button", onclick: planWeek, disabled: S.weekBusy }, S.weekBusy ? [spin(), " Planning"] : "Plan my week") : null,
         h("button", { class: "btn", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post")) : null),
     S.demo && items().some((i) => i.status === "review") ? h("div", { class: "banner approve-banner", role: "note" },
-      h("span", null, items().filter((i) => i.status === "review").length + " in review. Send the reviewer one link: they approve or ask for changes on one simple page, and their answer lands here."),
+      h("span", null, h("b", null, items().filter((i) => i.status === "review").length + " in review")),
       h("span", { class: "row" }, h("button", { type: "button", onclick: (e) => copyText(approvalLink(), e.currentTarget) }, "Copy approval link"), h("a", { href: "#approve" }, "Preview it"))) : null,
     S.weekError ? h("p", { class: "flag" }, S.weekError) : null,
-    summary, attention_,
-    h("div", { class: "panel-h" }, switcher, null),
-    view, board,
+    attention_,
+    h("div", { class: "sec" }, h("div", { class: "panel-h" }, secH("Calendar"), switcher), view),
+    h("div", { class: "sec" }, secH("Pipeline"), summary, board),
   ];
 }
 
@@ -2237,8 +2267,8 @@ function gridView(all) {
   return h("section", { class: "grid-view", "aria-label": "Feed grid" },
     h("div", { class: "panel-h" },
       h("label", { class: "row" }, h("span", { class: "note" }, "Platform"), h("select", { id: "grid-plat", onchange: (e) => { S.gridPlatform = e.target.value; render(); } }, plats.map((id) => h("option", { value: id, selected: id === S.gridPlatform }, plat(id).name)))),
-      canEdit() ? h("span", { class: "note" }, "Drag to reorder") : null),
-    list.length ? h("div", { class: "feed" }, list.map(tile)) : h("p", { class: "muted" }, "No dated posts for " + plat(S.gridPlatform).name + " yet."));
+      null),
+    list.length ? h("div", { class: "feed" }, list.map(tile)) : h("p", { class: "muted" }, "No posts yet"));
 }
 
 function card(p) {
@@ -2358,7 +2388,7 @@ function editor() {
   const body = ro ? [
     h("h3", null, e.title),
     h("div", { class: "meta" }, h("span", { class: "tag" }, plat(e.platform).name), h("span", { class: "tag st-" + e.status }, statusName(e.status)), e.date ? fmtDate(e.date) : null),
-    e.draft || (e.media || []).length ? pvHost : h("p", { class: "muted" }, "The draft isn't shared in this copy."),
+    e.draft || (e.media || []).length ? pvHost : h("p", { class: "muted" }, "Draft not shared"),
   ] : [
     h("div", { class: "field" }, h("label", { for: "ed-title" }, "Title"), h("input", { id: "ed-title", type: "text", value: e.title || "", oninput: set("title") })),
     h("div", { class: "fields-3" },
@@ -2377,17 +2407,17 @@ function editor() {
       h("div", { class: "row" },
         h("button", { class: "btn btn-sm", type: "button", onclick: async () => { if (await saveItem(Object.assign({}, e, { status: "ready" }), true)) { toast("Approved and moved to Ready"); closeEditor(); } } }, "Approve"),
         h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: async () => { if (await saveItem(Object.assign({}, e, { status: "drafting" }), true)) { toast("Sent back to Drafting"); closeEditor(); } } }, "Request changes")),
-      e.reviewSince ? h("span", { class: "note" }, "In review since " + fmtDate(e.reviewSince.slice(0, 10))) : null,
+      e.reviewSince ? h("span", { class: "sub" }, "In review since " + fmtDate(e.reviewSince.slice(0, 10))) : null,
       S.demo ? h("div", { class: "row" }, h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: async (ev) => { await saveItem(e, true); copyText(approvalLink(), ev.currentTarget); } }, "Copy approval link"),
-        h("a", { class: "note", href: "#approve", onclick: () => { saveItem(e, true); S.editing = null; } }, "See what the reviewer sees")) : null) : null,
+        h("a", { class: "link-sm", href: "#approve", onclick: () => { saveItem(e, true); S.editing = null; } }, "Reviewer view")) : null) : null,
     h("div", { class: "field" }, h("div", { class: "panel-h" }, h("label", { for: "ed-draft" }, "Caption"), count),
       h("textarea", { id: "ed-draft", rows: "8", value: e.draft || "", oninput: (ev) => { e.draft = ev.target.value; vc.replaceChildren(...voiceCheck(e.draft)); updCount(); refresh(); } })),
     vc,
     utmField(e, ro),
     h("div", { class: "field" }, h("div", { class: "panel-h" }, h("span", { class: "label" }, "Photos and videos"), h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => fileIn.click() }, "Add photo or video")), fileIn, mediaList),
     pvHost,
-    e.source ? h("p", { class: "note" }, "From: ", (BLOG.find((b) => b.slug === e.source) || {}).title || e.source) : null,
-    e.sentToMetricool ? h("p", { class: "note" }, (S.demo ? "Sent for review " : "Sent to Metricool for review ") + fmtDate(e.sentToMetricool.slice(0, 10)) + ".") : null,
+    e.source ? h("p", { class: "sub" }, "From: ", (BLOG.find((b) => b.slug === e.source) || {}).title || e.source) : null,
+    e.sentToMetricool ? h("p", { class: "sub" }, (S.demo ? "Sent for review " : "Sent to Metricool for review ") + fmtDate(e.sentToMetricool.slice(0, 10)) + ".") : null,
     h("div", { class: "row" },
       h("button", { class: "btn", onclick: async () => { if (await saveItem(e)) closeEditor(); } }, "Save"),
       e.draft ? h("button", { class: "btn btn-ghost", onclick: (ev) => copyText(e.draft, ev.currentTarget) }, "Copy caption") : null,
@@ -2458,19 +2488,19 @@ function brief() {
   const status = h("span", { class: "tag " + (filled.length === BRIEF_FIELDS.length ? "st-posted" : "tag-ex") }, filled.length + " of " + BRIEF_FIELDS.length + " filled");
   const fields = BRIEF_FIELDS.map((f) => owner
     ? h("div", { class: "field brief-f" },
-        h("div", { class: "panel-h" }, h("label", { for: "bf-" + f.k }, f.name), f.required ? h("span", { class: "tag tag-ex" }, "Required") : null),
+        h("div", { class: "panel-h" }, h("span", { class: "row" }, h("label", { for: "bf-" + f.k }, f.name), f.hint ? info(f.hint) : null), f.required ? h("span", { class: "tag tag-ex" }, "Required") : null),
         h("textarea", { id: "bf-" + f.k, rows: f.k === "voice" || f.k === "avoid" ? "5" : "3", value: d[f.k] || "", placeholder: f.ph, oninput: (e) => { d[f.k] = e.target.value; } }),
-        f.hint ? h("span", { class: "note" }, f.hint) : null)
+        null)
     : String(d[f.k] || "").trim() ? h("div", { class: "brief-read" }, h("span", { class: "label" }, f.name), h("p", { class: "copy-text" }, d[f.k])) : null);
   return [
-    stationHead("Brief", "Drafts and ideas are written only from this.", owner ? h("button", { class: "btn", onclick: save }, "Save brief") : null),
-    h("div", { class: "row" }, status),
-    h("section", { class: "panel" }, fields),
+    stationHead("Brief", "", h("span", { class: "row" }, status, info("Ideas, drafts, and replies are written only from this."), owner ? h("button", { class: "btn", onclick: save }, "Save brief") : null)),
+    h("div", { class: "sec" }, secH("Who you are"), h("section", { class: "panel brief-grid" }, fields.slice(0, 2))),
+    h("div", { class: "sec" }, secH("How you sound"), h("section", { class: "panel brief-grid" }, fields.slice(2))),
     h("section", { class: "panel" },
-      h("h2", null, "Writing samples"),
+      h("div", { class: "row" }, h("h2", null, "Writing samples"), info("3 to 10 real posts. Used for style, never copied.")),
       owner ? [h("textarea", { id: "bf-samples", rows: "8", value: d.samples || "", placeholder: "Paste 3 to 10 of your strongest real posts. Leave a blank line between posts.", oninput: (e) => { d.samples = e.target.value; } }),
-        h("p", { class: "note" }, "3 to 10 real posts. Used for style, never copied.")]
-        : (d.samples || "").trim() ? h("p", { class: "copy-text" }, d.samples) : h("p", { class: "muted" }, "No samples in this copy.")),
+        null]
+        : (d.samples || "").trim() ? h("p", { class: "copy-text" }, d.samples) : h("p", { class: "muted" }, "No samples")),
     owner ? h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "Save brief"), h("button", { class: "btn btn-ghost", onclick: () => { S.briefDraft = null; render(); } }, "Discard changes")) : null,
   ];
 }
@@ -2492,7 +2522,7 @@ function voiceIssues(text) {
 function voiceCheck(text) {
   if (!text) return [];
   const iss = voiceIssues(text);
-  return iss.length ? [h("span", { class: "flag" }, "Voice check:"), h("span", null, "remove " + iss.join(", "))] : [h("span", { class: "ok" }, "Voice check passed"), h("span", { class: "muted" }, "no dashes or banned words")];
+  return iss.length ? [h("span", { class: "flag" }, "Voice check:"), h("span", null, "remove " + iss.join(", "))] : [h("span", { class: "ok" }, "Voice check passed")];
 }
 
 /* ---------- Ideas ---------- */
@@ -2500,10 +2530,9 @@ function ideas() {
   const list = items().filter((i) => i.status === "idea");
   const pills = pillars();
   const pillarCards = h("section", { class: "pillars", "aria-label": "Content pillars" },
-    pills.map((p, i) => h("div", { class: "pillar" },
+    pills.map((p, i) => h("div", { class: "pillar", title: p.desc || "" },
       h("div", { class: "pillar-h" }, h("span", { class: "pdot", style: "margin:0;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }), h("h3", null, p.name)),
-      h("p", { class: "muted", style: "font-size:14px" }, p.desc),
-      h("p", { class: "note num" }, items().filter((x) => x.pillar === p.id).length + " posts and ideas"))));
+      h("span", { class: "big-s num" }, items().filter((x) => x.pillar === p.id).length), h("span", { class: "sub" }, "posts and ideas"))));
 
   const draft = { title: "", pillar: pills[0]?.id || "", platform: brandPlatforms()[0] };
   const add = canEdit() ? h("form", { class: "panel", onsubmit: async (ev) => {
@@ -2511,27 +2540,25 @@ function ideas() {
       if (await saveItem(Object.assign({ status: "idea" }, draft), true)) { toast("Idea added"); ev.target.reset(); draft.title = ""; }
     } },
       h("h2", null, "Add an idea"),
-      h("div", { class: "field" }, h("label", { for: "idea-title" }, "Idea"), h("input", { id: "idea-title", type: "text", placeholder: "What's the post about?", oninput: (e) => { draft.title = e.target.value; } })),
-      h("div", { class: "fields-3" },
+      h("div", { class: "idea-add" },
+        h("div", { class: "field" }, h("label", { for: "idea-title" }, "Idea"), h("input", { id: "idea-title", type: "text", placeholder: "What's the post about?", oninput: (e) => { draft.title = e.target.value; } })),
         h("div", { class: "field" }, h("label", { for: "idea-pillar" }, "Pillar"), h("select", { id: "idea-pillar", onchange: (e) => { draft.pillar = e.target.value; } }, pills.map((p) => h("option", { value: p.id }, p.name)))),
         h("div", { class: "field" }, h("label", { for: "idea-plat" }, "Platform"), h("select", { id: "idea-plat", onchange: (e) => { draft.platform = e.target.value; } }, brandPlatforms().map((id) => h("option", { value: id }, plat(id).name)))),
         h("div", { class: "field end" }, h("button", { class: "btn", type: "submit" }, "Add idea")))) : null;
 
   const suggest = canEdit() && (S.sample || S.demo) ? h("div", { class: "panel suggest" },
-    h("div", { class: "panel-h" }, h("h2", null, "Ask for ideas"),
-      h("button", { class: "btn btn-sm btn-ghost", onclick: suggestIdeas, disabled: S.ideaBusy }, S.ideaBusy ? [spin(), " Thinking"] : "Suggest 5 ideas")),
+    h("div", { class: "panel-h" }, h("h2", null, "Suggestions"), S.suggestions.length ? h("span", { class: "tag" }, String(S.suggestions.length)) : null),
 
     sourcesLine(),
-    S.ideaBusy && S.research.step ? h("p", { class: "note" }, S.research.step) : null,
+    S.ideaBusy && S.research.step ? h("p", { class: "sub" }, S.research.step) : null,
     S.ideaError ? h("p", { class: "flag" }, S.ideaError) : null,
-    S.research.error ? h("p", { class: "note" }, S.research.error) : null,
+    S.research.error ? h("p", { class: "flag" }, S.research.error) : null,
     S.suggestions.map((s, i) => h("div", { class: "idea" },
       h("span", { class: "pdot", style: "background:" + pillarColor(s.pillar) }),
       h("div", { class: "body" }, h("span", { class: "t" }, s.title), h("span", { class: "meta" }, h("span", { class: "tag tag-ice" }, S.demo ? "Example suggestion" : "Suggested"), h("span", { class: "tag" }, plat(s.platform).name), pillarById(s.pillar)?.name), s.why ? h("span", { class: "note" }, s.why) : null, s.hook ? h("span", { class: "hook-line" }, "Hook: " + s.hook) : null, evidenceChips(s.evidence), usedTags(s.used)),
       h("button", { class: "btn btn-sm", onclick: async () => { await saveItem({ title: s.title, pillar: s.pillar, platform: s.platform, status: "idea", used: s.used, evidence: s.evidence, hook: s.hook }, true); S.suggestions.splice(i, 1); toast("Kept"); render(); } }, "Keep")))) : null;
 
   const grouped = h("section", { class: "panel", "aria-label": "Idea bank" },
-    h("h2", null, "Idea bank"),
     list.length ? pills.concat([{ id: "", name: "No pillar" }]).map((p) => {
       const mine = list.filter((x) => (x.pillar || "") === p.id);
       if (!mine.length) return null;
@@ -2542,9 +2569,14 @@ function ideas() {
           canEdit() ? h("span", { class: "row" },
             h("button", { class: "btn btn-sm", onclick: () => saveItem(Object.assign({}, x, { status: "drafting" })) }, "Start drafting"),
             h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(x) }, "Edit")) : null)));
-    }) : h("p", { class: "muted" }, canEdit() ? "No ideas yet. Add one above or ask for suggestions." : "No ideas in this copy."));
+    }) : h("p", { class: "muted" }, "No ideas yet"));
 
-  return [stationHead("Ideas", ""), industryPanel(false), pillarCards, add, canEdit() && !S.demo ? briefGate() : null, suggest, grouped];
+  return [stationHead("Ideas", "", canEdit() && (S.sample || S.demo) ? h("button", { class: "btn", type: "button", onclick: suggestIdeas, disabled: S.ideaBusy }, S.ideaBusy ? [spin(), " Thinking"] : "Suggest 5 ideas") : null),
+    canEdit() && !S.demo ? briefGate() : null,
+    h("div", { class: "sec" }, secH("New"), h("div", { class: "ideas-top" }, add, suggest)),
+    h("div", { class: "sec" }, secH("Idea bank", h("span", { class: "tag" }, String(list.length))), grouped),
+    h("div", { class: "sec" }, secH("Research"), industryPanel(false)),
+    h("div", { class: "sec" }, secH("Pillars"), pillarCards)];
 }
 
 function researchOf(b) { return Object.assign({ seeds: "", country: "US", search: true, trend: true }, b.research || {}); }
@@ -2554,7 +2586,7 @@ function sourcesLine() {
   if (b.analytics?.posts?.length) on.push("your results");
   if (r.search) on.push(RESEARCH.search.label + " search demand");
   if (r.trend) on.push(RESEARCH.trend.label + " trends");
-  return h("p", { class: "note" }, "Uses " + on.join(", ") + (r.seeds ? ". Topics: " + r.seeds : "") + ". ", h("a", { href: "#setup" }, "Change sources"));
+  return h("div", { class: "meta" }, on.map((x) => h("span", { class: "tag" }, x)), r.seeds ? h("span", { class: "tag", title: "Topics" }, r.seeds) : null, canEdit() ? h("a", { class: "link-sm", href: "#setup" }, "Sources") : null);
 }
 const EV_LABEL = { search: "Search", trend: "Trend", results: "Your results" };
 function evidenceChips(ev) {
@@ -2666,34 +2698,34 @@ function repurposer() {
   const useBlog = owner && !S.demo && b.id === S.settings.brands[0].id && BLOG.length;
   const form = h("form", { class: "panel", onsubmit: (ev) => { ev.preventDefault(); runRepurpose(); } },
     h("h2", null, owner ? "Source" : "Try it with any post"),
-    owner ? null : h("p", { class: "note" }, "Paste a blog post, newsletter, or script."),
+    owner ? null : null,
     useBlog ? h("div", { class: "field" }, h("label", { for: "rp-source" }, "Source"), h("select", { id: "rp-source", onchange: (e) => { R.source = e.target.value; render(); } },
       h("option", { value: "" }, "Paste text"), BLOG.map((x) => h("option", { value: x.slug, selected: R.source === x.slug }, x.title)))) : null,
     !R.source ? h("div", { class: "field" }, h("label", { for: "rp-paste" }, "Text"), h("textarea", { id: "rp-paste", rows: "8", value: R.paste, placeholder: "Paste the source here", oninput: (e) => { R.paste = e.target.value; } })) :
-      (() => { const x = BLOG.find((y) => y.slug === R.source); return h("p", { class: "note" }, x.excerpt, " ", h("span", { class: "num" }, "(" + x.words.toLocaleString() + " words)")); })(),
+      (() => { const x = BLOG.find((y) => y.slug === R.source); return h("p", { class: "sub num", title: x.excerpt }, x.words.toLocaleString() + " words"); })(),
     h("fieldset", null, h("legend", null, "Write for"),
       h("div", { class: "checks" },
         (owner ? plats : ["linkedin", "instagram"]).map((p) => h("label", { class: "check" }, h("input", { type: "checkbox", id: "rp-" + p, checked: R.want[p] !== false, onchange: (e) => { R.want[p] = e.target.checked; } }), plat(p).name)),
         plats.includes("linkedin") || !owner ? h("label", { class: "check" }, h("input", { type: "checkbox", id: "rp-carousel", checked: R.carousel, onchange: (e) => { R.carousel = e.target.checked; } }), "Carousel outline") : null)),
     live ? h("button", { class: "btn", type: "submit", disabled: R.busy }, R.busy ? [spin(), " Writing"] : "Repurpose")
-      : h("p", { class: "note" }, owner ? "Claude access is off for this page. Turn it on in the page's permissions to write drafts." : "Open this page while signed in to Claude to try it. Below is a real example from my own dashboard."),
+      : h("p", { class: "flag" }, owner ? "Claude access is off" : "Sign in to Claude to try it"),
     R.error ? h("p", { class: "flag" }, R.error) : null);
 
   const rules = h("div", { class: "panel" },
     h("h2", null, "From your Brief"),
-    (b.voice || []).length ? h("ul", { class: "rules" }, b.voice.map((v) => h("li", null, v))) : h("p", { class: "muted" }, "No rules yet."),
-    h("p", { class: "note" }, (b.samples || "").trim() ? "Plus " + b.samples.trim().split(/\n\s*\n/).length + " sample posts as a style reference." : owner ? "Add sample posts in Setup so drafts match how you really write." : ""),
-    owner ? h("a", { href: "#brief", class: "note" }, "Edit in Brief") : null);
+    (b.voice || []).length ? h("ul", { class: "rules" }, b.voice.map((v) => h("li", null, v))) : h("p", { class: "muted" }, "No rules yet"),
+    (b.samples || "").trim() ? h("span", { class: "tag" }, b.samples.trim().split(/\n\s*\n/).length + " samples") : null,
+    owner ? h("a", { href: "#brief", class: "link-sm" }, "Edit in Brief") : null);
 
   if (S.demo) return demoRepurposer();
   const gate = owner ? briefGate() : null;
   const result = R.result || b.lastRepurpose;
   return [
-    stationHead("Repurposer", "Turn one long piece into a post for each platform."), gate,
+    stationHead("Repurposer", "", info("Turn one long piece into a post for each platform.")), gate,
     h("div", { class: "grid-2" }, h("div", { class: "stack" }, form, rules),
       h("div", { class: "out", "aria-live": "polite" },
-        result ? [!R.result ? h("p", { class: "note" }, "Last run: ", result.title || "pasted text", result.at ? " · " + fmtDate(result.at.slice(0, 10)) : "") : null, outputs(result)] :
-          h("div", { class: "panel" }, h("h2", null, "Your posts show here"), h("p", { class: "muted" }, "Each one gets a character count, a voice check, and a button to save it to the Planner.")))),
+        result ? [!R.result ? h("p", { class: "sub" }, "Last run: ", result.title || "pasted text", result.at ? " · " + fmtDate(result.at.slice(0, 10)) : "") : null, outputs(result)] :
+          h("div", { class: "panel empty-out" }, h("h2", null, "Posts"), h("p", { class: "muted" }, "Nothing yet")))),
   ];
 }
 
@@ -2709,14 +2741,14 @@ function demoRepurposer() {
     h("h2", null, "Source"),
     srcs.length > 1 ? h("div", { class: "field" }, h("label", { for: "rp-demo-src" }, "Example piece"), h("select", { id: "rp-demo-src", onchange: (e) => { R.source = e.target.value; R.result = null; render(); } }, srcs.map((x, i) => h("option", { value: String(i), selected: i === idx }, x.title)))) : null,
     src ? h("div", { class: "field" }, h("span", { class: "label" }, src.kind || "Text"), h("div", { class: "copy-text", style: "max-height:220px;overflow:auto;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-size:14px" }, src.text)) : null,
-    h("p", { class: "note" }, "Demo results are pre-written examples."),
+    null,
     h("button", { class: "btn", type: "submit", disabled: R.busy || !src }, R.busy ? [spin(), " Writing"] : "Repurpose"));
-  const rules = h("div", { class: "panel" }, h("h2", null, "From your Brief"), h("ul", { class: "rules" }, (b.voice || []).map((v) => h("li", null, v))), h("a", { href: "#brief", class: "note" }, "Edit in Brief"));
+  const rules = h("div", { class: "panel" }, h("h2", null, "From your Brief"), h("ul", { class: "rules" }, (b.voice || []).map((v) => h("li", null, v))), h("a", { href: "#brief", class: "link-sm" }, "Edit in Brief"));
   return [
-    stationHead("Repurposer", "Turn one long piece into a post for each platform."),
+    stationHead("Repurposer", "", info("Turn one long piece into a post for each platform.")),
     h("div", { class: "grid-2" }, h("div", { class: "stack" }, form, rules),
       h("div", { class: "out", "aria-live": "polite" }, R.result ? outputs(R.result) :
-        h("div", { class: "panel" }, h("h2", null, "Your posts show here"), h("p", { class: "muted" }, "Each one gets a character count, a voice check, and a button to save it to the Planner.")))),
+        h("div", { class: "panel empty-out" }, h("h2", null, "Posts"), h("p", { class: "muted" }, "Nothing yet")))),
   ];
 }
 
@@ -2742,7 +2774,7 @@ function outputs(r) {
 }
 function actions(text, platform, title, r, hook) {
   const fb = h("div", { class: "offbrand", hidden: true },
-    h("label", { class: "note" }, "What's off-brand? This is saved to Never say or do in your Brief.",
+    h("label", { class: "label" }, "What's off-brand?",
       h("input", { type: "text", placeholder: "Too salesy. We never use urgency like \"last chance.\"" })),
     h("div", { class: "row" },
       h("button", { class: "btn btn-sm", type: "button", onclick: async (e) => { const v = fb.querySelector("input").value; if (!v.trim()) { fb.querySelector("input").focus(); return; } await offBrand(v); fb.hidden = true; } }, "Save note"),
@@ -2825,28 +2857,27 @@ function analyst() {
       h("div", { class: "kpis" },
         h("div", { class: "kpi" }, h("span", { class: "label" }, r ? r.label : "Engagement rate"), h("span", { class: "v" + (r ? "" : " blank") }, r ? fmtPct(r.value) : "___"), compare),
         cards.map(([l, v]) => h("div", { class: "kpi" }, h("span", { class: "label" }, l), h("span", { class: "v" + (v == null ? " blank" : "") }, fmtNum(v))))),
-      bm ? h("p", { class: "source" }, "Benchmark: " + fmtPct(bm.rate) + (bm.basis === "impressions" ? " by impressions" : " per post") + (bm.postsPerWeek ? " and " + bm.postsPerWeek + " posts a week" : "") + ", " + bm.label + " (" + bm.source + ")." + (m.posts != null && bm.postsPerWeek ? " You posted " + (m.posts / 30 * 7).toFixed(1) + " a week." : "")) : null);
+      bm ? h("div", { class: "meta" }, h("span", { class: "tag" }, "Median " + fmtPct(bm.rate)), info("Benchmark: " + fmtPct(bm.rate) + (bm.basis === "impressions" ? " by impressions" : " per post") + (bm.postsPerWeek ? " and " + bm.postsPerWeek + " posts a week" : "") + ", " + bm.label + " (" + bm.source + ")." + (m.posts != null && bm.postsPerWeek ? " You posted " + (m.posts / 30 * 7).toFixed(1) + " a week." : ""))) : null);
   };
 
-  const source = A && A.example ? h("p", { class: "source" }, h("span", { class: "tag tag-ex" }, "Example data"), " A sample brand set to its industry's median results, from Rival IQ's 2025 benchmark report (brands with 25,000 to 1,000,000 Facebook fans) and Socialinsider's 2025 LinkedIn study. In your own version, your real numbers come in through a connector to your social tool, with the time they were pulled.") : A ? h("p", { class: "source" }, "Source: Metricool, pulled " + fmtDate(A.pulledAt, { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " · " + (A.period || "last 30 days") + ". ",
-      A.dropped ? h("span", { class: "flag" }, A.dropped + " values couldn't be matched to Metricool's response and show as ___.") : h("span", { class: "ok" }, "Every number matched Metricool's response.")) : null;
+  const source = A && A.example ? h("span", { class: "row" }, h("span", { class: "tag tag-ex" }, "Example data"), info("A sample brand set to its industry's median results, from Rival IQ's 2025 benchmark report (brands with 25,000 to 1,000,000 Facebook fans) and Socialinsider's 2025 LinkedIn study.")) : A ? h("span", { class: "row" },
+      h("span", { class: "tag" }, "Metricool · " + fmtDate(A.pulledAt, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })),
+      A.dropped ? h("span", { class: "tag tag-ex", title: "Values not found in Metricool's response show as ___." }, A.dropped + " unmatched") : h("span", { class: "tag st-posted", title: "Every number matched Metricool's response." }, "Verified")) : null;
 
   const refresh = owner && !S.demo ? h("div", { class: "row" },
     h("button", { class: "btn", onclick: refreshAnalytics, disabled: S.mc.busy }, S.mc.busy ? [spin(), " " + (S.mc.step || "Pulling")] : A ? "Refresh numbers" : "Pull numbers from Metricool")) : null;
 
   const connect = !A ? h("section", { class: "panel" },
-    h("h2", null, owner ? "Connect Metricool to see real numbers" : "Live numbers are on the way"),
+    h("h2", null, owner ? "Connect Metricool" : "Numbers coming soon"),
     owner ? h("ol", { class: "steps" },
-      h("li", null, "Make a free Metricool account and connect your accounts there. Instagram must be a Business or Creator account."),
-      h("li", null, "In Claude, open Settings, then Connectors, and add Metricool."),
-      h("li", null, "Press \"Pull numbers from Metricool.\" Claude reads Metricool's real data, and this page keeps only numbers it can match to Metricool's response.")) :
-      h("p", null, "Instagram and LinkedIn are being connected through Metricool. Until then, ___ stands in for numbers that haven't been pulled. Nothing here is made up."),
+      h("li", null, "Create a free Metricool account and link your social accounts"),
+      h("li", null, "In Claude: Settings, Connectors, add Metricool"),
+      h("li", null, "Press Pull numbers")) : null,
     S.mc.error ? h("p", { class: "flag" }, S.mc.error) : null) : (S.mc.error ? h("p", { class: "flag" }, S.mc.error) : null);
 
-  const newAcct = A && !(A.posts || []).length ? h("section", { class: "panel" }, h("h2", null, "No post history yet"),
-    h("p", null, "That's normal for a new account. Post on a steady schedule for four weeks, then refresh. Until then, track the Planner's weekly target and your goals below.")) : null;
+  const newAcct = A && !(A.posts || []).length ? h("section", { class: "panel" }, h("h2", null, "No posts yet")) : null;
 
-  const insights = (A?.insights || []).length ? h("section", { class: "panel" }, h("h2", null, "What the numbers say"),
+  const insights = (A?.insights || []).length ? h("section", { class: "panel" }, h("h2", null, "Insights"),
     h("ul", { class: "insights" }, A.insights.map((i) => h("li", { class: "ins-" + (i.kind || "note") }, h("b", null, i.kind === "working" ? "Working: " : i.kind === "not" ? "Not working: " : ""), i.text)))) : null;
 
   const best = (A?.bestTimes || []).length ? h("section", { class: "panel" }, h("h2", null, "Best times to post"),
@@ -2861,7 +2892,7 @@ function analyst() {
     if (n.benchmark?.basis === "impressions") return p.impressions ? (p.engagements / p.impressions) * 100 : null;
     return n.followers ? (p.engagements / n.followers) * 100 : null;
   };
-  const table = posts.length ? h("section", { class: "panel" }, h("h2", null, "Recent posts"),
+  const table = posts.length ? h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "All posts"), info("Rate is a post's engagements divided by followers" + (nets.some((x) => x.benchmark?.basis === "impressions") ? " (by impressions on LinkedIn)" : "") + ".")),
     h("div", { class: "table-wrap" }, h("table", null,
       h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Where"), h("th", null, "Date"), showReach ? h("th", { class: "n" }, "Reach") : null, h("th", { class: "n" }, "Engagements"), h("th", { class: "n" }, "Rate"), h("th", null, "Planned here"))),
       h("tbody", null, posts.map((p) => {
@@ -2869,24 +2900,28 @@ function analyst() {
         const pr = postRate(p);
         return h("tr", null, h("td", null, p.title || "Untitled"), h("td", null, plat(p.platform).name), h("td", { class: "num" }, fmtDate(p.date)), showReach ? h("td", { class: "n" }, fmtNum(p.reach)) : null, h("td", { class: "n" }, fmtNum(p.engagements)), h("td", { class: "n" }, pr == null ? "___" : fmtPct(pr)),
           h("td", null, match ? h("span", { class: "tag tag-ice" }, pillarById(match.pillar)?.name || "Yes") : h("span", { class: "muted" }, "No")));
-      }))),
-      h("p", { class: "note" }, "Rate is a post's engagements divided by followers" + (nets.some((x) => x.benchmark?.basis === "impressions") ? " (by impressions on LinkedIn)" : "") + "."))) : null;
+      }))))) : null;
 
   const gl = b.goals || [];
   const goalPanel = h("section", { class: "panel", "aria-label": "Goals" },
-    h("div", { class: "panel-h" }, h("h2", null, "Goals"), owner ? h("a", { href: "#setup", class: "note" }, "Edit goals") : null),
+    h("div", { class: "panel-h" }, h("h2", null, "Goals"), owner ? h("a", { href: "#setup", class: "link-sm" }, "Edit") : null),
     gl.length ? gl.map((g) => {
       const cur = goalValue(g);
       const pct = cur == null || !g.target ? 0 : Math.min(100, Math.round((cur / g.target) * 100));
       return h("div", { class: "goal" },
-        h("div", { class: "panel-h" }, h("span", { style: "font-weight:600" }, g.label), h("span", { class: "num muted" }, fmtNum(cur) + " of " + fmtNum(g.target) + (g.due ? " by " + fmtDate(g.due) : ""))),
+        h("div", { class: "panel-h" }, h("span", { style: "font-weight:600", title: goalSourceLabel(g) }, g.label), h("span", { class: "num sub" }, fmtNum(cur) + " of " + fmtNum(g.target) + (g.due ? " by " + fmtDate(g.due) : ""))),
         h("div", { class: "bar", role: "img", "aria-label": cur == null ? "No data yet" : pct + "% of goal" }, h("i", { style: "width:" + pct + "%" })),
-        h("span", { class: "note" }, goalSourceLabel(g)));
-    }) : h("p", { class: "muted" }, "No goals yet."));
+        null);
+    }) : h("p", { class: "muted" }, "No goals yet"));
 
   return [
     stationHead("Analytics", "", h("div", { class: "row" }, refresh, A || owner ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null)),
-    source, connect, nets.map(kpiFor), newAcct, webPanel(false), A ? competitorsPanel() : null, A ? growthPanel(b) : null, insights, best, goalPanel, table,
+    source ? h("div", { class: "row" }, source) : null, connect,
+    nets.length ? h("div", { class: "sec" }, secH("Accounts"), h("div", { class: "kpi-stack" }, nets.map(kpiFor))) : null, newAcct,
+    h("div", { class: "sec" }, secH("Goals and insights"), h("div", { class: "two-col" }, goalPanel, insights)),
+    h("div", { class: "sec" }, secH("Business results"), webPanel(false)),
+    A ? h("div", { class: "sec" }, secH("Growth and competitors"), growthPanel(b), competitorsPanel()) : null,
+    best, table ? h("div", { class: "sec" }, secH("Post data"), table) : null,
   ];
 }
 /* Engagement per post as a share of followers, the way Rival IQ benchmarks it.
@@ -2906,7 +2941,7 @@ function growthPanel(b) {
   const hist = (b.history || []).filter((x) => x && x.date);
   const plats = [...new Set(hist.flatMap((x) => (x.nets || []).map((n) => n.platform)))];
   if (hist.length < 2 || !plats.length) {
-    return h("section", { class: "panel" }, h("h2", null, "Audience growth"), h("p", { class: "muted" }, b.analytics ? "Shows after your second data pull." : "Shows once numbers are connected."));
+    return h("section", { class: "panel" }, h("h2", null, "Audience growth"), h("p", { class: "muted" }, "Needs two data pulls"));
   }
   const series = plats.map((p, i) => {
     const pts = hist.map((x) => ({ date: x.date, v: (x.nets || []).find((n) => n.platform === p)?.followers })).filter((x) => x.v != null);
@@ -2921,9 +2956,9 @@ function growthPanel(b) {
     const box = h("div", { class: "growth-svg" }); box.innerHTML = svg;
     return h("div", { class: "growth" },
       h("div", { class: "panel-h" }, h("span", { style: "font-weight:600" }, plat(s.p).name), h("span", { class: "num " + (diff >= 0 ? "ok" : "flag") }, (diff >= 0 ? "+" : "") + diff.toLocaleString() + " followers (" + (diff >= 0 ? "+" : "") + pct.toFixed(1) + "%)")),
-      box, h("div", { class: "panel-h note num" }, h("span", null, fmtDate(first.date) + ": " + first.v.toLocaleString()), h("span", null, fmtDate(last.date) + ": " + last.v.toLocaleString())));
+      box, h("div", { class: "panel-h sub num" }, h("span", null, fmtDate(first.date) + ": " + first.v.toLocaleString()), h("span", null, fmtDate(last.date) + ": " + last.v.toLocaleString())));
   });
-  return h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Audience growth"), b.analytics?.example ? h("span", { class: "tag tag-ex" }, "Example data") : h("span", { class: "note" }, hist.length + " pulls")), charts);
+  return h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Audience growth"), b.analytics?.example ? h("span", { class: "tag tag-ex" }, "Example data") : h("span", { class: "tag" }, hist.length + " pulls")), h("div", { class: "growth-grid" }, charts));
 }
 
 /* ---------- Monthly report ---------- */
@@ -2984,7 +3019,7 @@ function reportSheet() {
   return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget) close(); } },
     h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "rep-h" },
       h("div", { class: "sheet-h" }, h("h2", { id: "rep-h" }, "Monthly report"), h("button", { class: "btn btn-sm btn-ghost", onclick: close }, "Close")),
-      h("div", null, h("div", { style: "font-weight:600;font-size:17px" }, m.title), h("div", { class: "note" }, m.period + " · " + m.source)),
+      h("div", null, h("div", { style: "font-weight:600;font-size:17px" }, m.title), h("div", { class: "sub" }, m.period + " · " + m.source)),
       h("div", { class: "table-wrap" }, h("table", null,
         h("thead", null, h("tr", null, h("th", null, "Platform"), h("th", { class: "n" }, "Followers"), h("th", { class: "n" }, "Posts"), h("th", { class: "n" }, "Eng."), h("th", { class: "n" }, "Per post"))),
         h("tbody", null, m.nets.length ? m.nets.map((n) => h("tr", null, h("td", null, n.name), h("td", { class: "n" }, fmtNum(n.followers)), h("td", { class: "n" }, fmtNum(n.posts)), h("td", { class: "n" }, fmtNum(n.engagements)), h("td", { class: "n" }, n.rate))) : h("tr", null, h("td", { colspan: "5", class: "muted" }, "No numbers yet."))))),
@@ -3152,7 +3187,7 @@ function sendSheet() {
   if (s.demo) return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget) close(); } },
     h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "send-h" },
       h("div", { class: "sheet-h" }, h("h2", { id: "send-h" }, "Send for review"), h("button", { class: "btn btn-sm btn-ghost", onclick: close }, "Close")),
-      h("p", null, "In your own version, this puts the post in your scheduling tool, like Metricool or Buffer, as a draft. It waits there until you approve it. Nothing posts on its own."),
+      h("p", null, "Goes to your scheduler as a draft. Nothing posts on its own."),
       h("dl", { class: "facts" },
         h("dt", null, "Where"), h("dd", null, plat(it.platform).name),
         h("dt", null, "When"), h("dd", null, fmtDate(it.date, { weekday: "long", month: "long", day: "numeric" }) + (it.time ? " at " + it.time : "")),
@@ -3163,14 +3198,14 @@ function sendSheet() {
   return h("div", { class: "scrim", onclick: (ev) => { if (ev.target === ev.currentTarget && !s.busy) close(); } },
     h("div", { class: "sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "send-h" },
       h("div", { class: "sheet-h" }, h("h2", { id: "send-h" }, "Send to Metricool for review"), h("button", { class: "btn btn-sm btn-ghost", onclick: close, disabled: s.busy }, "Close")),
-      h("p", null, "This adds the post to Metricool's planner as a draft waiting for your approval. It won't publish until you approve it in Metricool."),
+      h("p", null, "Goes to Metricool as a draft. Nothing posts until you approve it there."),
       h("dl", { class: "facts" },
         h("dt", null, "Where"), h("dd", null, plat(it.platform).name),
         h("dt", null, "When"), h("dd", null, fmtDate(it.date, { weekday: "long", month: "long", day: "numeric" }) + (it.time ? " at " + it.time : "")),
         h("dt", null, "Text"), h("dd", { class: "copy-text" }, it.draft)),
       s.busy ? h("p", { class: "muted" }, spin(), " " + s.step) : null,
       s.error ? h("p", { class: "flag" }, s.error) : null,
-      s.warn ? h("p", { class: "note" }, s.warn) : null,
+      s.warn ? h("p", { class: "flag" }, s.warn) : null,
       s.input && !s.error ? h("div", { class: "row" },
         h("button", { class: "btn", onclick: confirmSend, disabled: s.busy }, "Send for review"),
         h("button", { class: "btn btn-ghost", onclick: close, disabled: s.busy }, "Cancel")) : null,
@@ -3187,7 +3222,7 @@ function setup() {
     d.goals = d.goals.filter((g) => g.label.trim() && Number(g.target) > 0).map((g) => Object.assign(g, { target: Number(g.target) }));
     if (await patchBrand(clone(d))) { S.setupDraft = null; toast("Setup saved"); }
   };
-  const field = (id, label, input, hint) => h("div", { class: "field" }, h("label", { for: id }, label), input, hint ? h("span", { class: "note" }, hint) : null);
+  const field = (id, label, input, hint) => h("div", { class: "field" }, h("span", { class: "row" }, h("label", { for: id }, label), hint ? info(hint) : null), input);
   const reRender = () => render();
 
   const basics = h("section", { class: "panel" }, h("h2", null, "Brand"),
@@ -3198,9 +3233,9 @@ function setup() {
     field("su-mc", "Metricool brand name", h("input", { id: "su-mc", type: "text", value: d.metricoolBrand || "", placeholder: "Leave blank if it matches the name above", oninput: (e) => { d.metricoolBrand = e.target.value; } })),
     platformPicker(d.platforms, "su"),
     h("label", { class: "check" }, h("input", { type: "checkbox", id: "su-appr", checked: !!d.approvals, onchange: (e) => { d.approvals = e.target.checked; } }),
-      "Require approval before posts are Ready (adds an In review step)"));
+      "Require approval (adds In review)"));
 
-  const pill = h("section", { class: "panel" }, h("h2", null, "Content pillars"), h("p", { class: "note" }, "3 to 5 topics. Each gets its own color."),
+  const pill = h("section", { class: "panel" }, h("h2", null, "Content pillars"), null,
     d.pillars.map((p, i) => h("div", { class: "pillar-edit" },
       h("span", { class: "pdot", style: "margin:0;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }),
       h("input", { id: "su-pn-" + p.id, type: "text", value: p.name, "aria-label": "Pillar name", placeholder: "Name", oninput: (e) => { p.name = e.target.value; } }),
@@ -3209,7 +3244,7 @@ function setup() {
     d.pillars.length < 6 ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => { d.pillars.push({ id: "p" + uid(), name: "", desc: "" }); reRender(); } }, "Add pillar") : null);
 
   const voice = h("section", { class: "panel" }, h("h2", null, "Voice and audience"),
-    h("p", null, "Positioning, audience persona, voice, offers, guardrails, and writing samples now live in the Brief. ", h("a", { href: "#brief" }, "Open Brief")));
+    h("a", { class: "link-sm", href: "#brief" }, "Open Brief"));
 
   const goals = h("section", { class: "panel" }, h("h2", null, "Goals"),
     d.goals.map((g, i) => h("div", { class: "goal-edit" },
@@ -3224,20 +3259,20 @@ function setup() {
 
   d.research = researchOf(d); const rs = d.research;
   const research = h("section", { class: "panel" }, h("h2", null, "Research"),
-    h("p", { class: "note" }, "Idea suggestions check these before writing. Your Brief and pillars still decide what fits."),
+    null,
     h("div", { class: "fields-3" },
       h("div", { class: "field", style: "grid-column:span 2" }, h("label", { for: "su-seeds" }, "Topics to research"),
-        h("input", { id: "su-seeds", type: "text", value: rs.seeds, placeholder: "Comma separated, like: cold brew, latte art. Blank uses your pillars.", oninput: (e) => { rs.seeds = e.target.value; } })),
+        h("input", { id: "su-seeds", type: "text", value: rs.seeds, placeholder: "cold brew, latte art", oninput: (e) => { rs.seeds = e.target.value; } })),
       h("div", { class: "field" }, h("label", { for: "su-cc" }, "Country"),
         h("input", { id: "su-cc", type: "text", maxlength: "2", value: rs.country, placeholder: "US", oninput: (e) => { rs.country = e.target.value.toUpperCase(); } }))),
     h("label", { class: "check" }, h("input", { type: "checkbox", id: "su-rs-search", checked: !!rs.search, onchange: (e) => { rs.search = e.target.checked; } }),
-      "Search demand from " + RESEARCH.search.label + " (monthly searches, keyword difficulty)"),
+      "Search demand · " + RESEARCH.search.label),
     h("label", { class: "check" }, h("input", { type: "checkbox", id: "su-rs-trend", checked: !!rs.trend, onchange: (e) => { rs.trend = e.target.checked; } }),
-      "Social trends from " + RESEARCH.trend.label + " (breakout Reels and TikToks, trending sounds)"),
-    h("p", { class: "note" }, "Each pull uses credits on that tool's plan. Sources you haven't connected are skipped."));
+      "Social trends · " + RESEARCH.trend.label),
+    null);
 
   const brands = h("section", { class: "panel" }, h("h2", null, brandWord()),
-    h("p", { class: "note" }, "Run more than one? Each keeps its own brief, pillars, goals, plan, and numbers, and All " + brandWord().toLowerCase() + " shows them side by side."),
+
     h("div", { class: "field", style: "max-width:280px" }, h("label", { for: "su-label" }, "Call them"),
       h("select", { id: "su-label", onchange: (e) => saveSettings(Object.assign(clone(S.settings), { label: e.target.value })) },
         ["Brands", "Clients", "Accounts", "Locations"].map((w) => h("option", { value: w, selected: brandWord() === w }, w)))),
@@ -3254,7 +3289,9 @@ function setup() {
 
   return [
     stationHead("Settings", "", h("button", { class: "btn", onclick: save }, "Save setup")),
-    basics, pill, voice, goals, research, brands,
+    h("div", { class: "sec" }, secH("Brand"), basics),
+    h("div", { class: "sec" }, secH("Content"), pill, goals),
+    h("div", { class: "sec" }, secH("Research and workspace"), h("div", { class: "two-col" }, research, brands)),
     h("div", { class: "row" }, h("button", { class: "btn", onclick: save }, "Save setup"), h("button", { class: "btn btn-ghost", onclick: () => { S.setupDraft = null; render(); } }, "Discard changes")),
   ];
 }
