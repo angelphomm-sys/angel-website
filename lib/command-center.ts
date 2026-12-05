@@ -36,7 +36,7 @@ export type Role = {
 
 export const roles: Role[] = [
   {
-    id: "creator", label: "Creator", plural: "creators", who: "You post for yourself, usually as a team of one.", sample: "a sample beauty creator",
+    id: "creator", label: "Creator", plural: "creators", who: "You post for yourself, usually as a team of one.", sample: "a sample fitness creator",
     uses: "Instagram Insights and TikTok Studio show your own numbers for free. A connector puts them in one place.",
     best: "connector", order: ["connector", "export", "api"],
     notes: {
@@ -58,7 +58,7 @@ export const roles: Role[] = [
     watch: ["Connect the business's own accounts, not your personal ones.", "Free plans limit how much history you see and how many posts you can schedule.", "Check which platforms a tool's free plan includes before you count on it."],
   },
   {
-    id: "inhouse", label: "In-house social team", plural: "in-house teams", who: "You manage social for a company with a marketing team.", sample: "a sample skincare brand's team",
+    id: "inhouse", label: "In-house social team", plural: "in-house teams", who: "You manage social for a company with a marketing team.", sample: "a sample outdoor gear brand's team",
     uses: "Many larger brands run on Sprout Social or Sprinklr. Sprinklr alone serves more than 1,600 enterprises.",
     best: "export", order: ["export", "connector", "api"],
     notes: {
@@ -69,7 +69,7 @@ export const roles: Role[] = [
     watch: ["Check your company's rules on AI tools before connecting any work account.", "Ask IT which account should own each connection, so access doesn't leave when someone does.", "Brand and legal review still apply to every draft."],
   },
   {
-    id: "agency", label: "Agency or freelancer", plural: "agencies and freelancers", who: "You manage social accounts for several clients.", sample: "two sample client brands",
+    id: "agency", label: "Agency or freelancer", plural: "agencies and freelancers", who: "You manage social accounts for several clients.", sample: "three sample clients",
     uses: "You need one tool that holds many brands, plus client approvals and reports.",
     best: "connector", order: ["connector", "export", "api"],
     notes: {

@@ -21,7 +21,10 @@
   --t-purple: #ECE3F3; --t-purple-i: #4E2F68;
   --p1: #E0675A; --p2: #3E8ED0; --p3: #4DA36B; --p4: #D69A2C; --p5: #9A6BC8; --p6: #D26C9C;
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r: 6px;
+  --r: 6px; --r2: 10px;
+  --font-head: var(--font);
+  --hero: #2F2E2B; --hero-ink: #FFFFFF;
+  --k1: #F4F3F0; --k2: #F4F3F0; --k3: #F4F3F0; --k4: #F4F3F0;
   --shadow: 0 1px 2px rgba(15, 15, 15, .06), 0 2px 8px rgba(15, 15, 15, .05);
 }
 @media (prefers-color-scheme: dark) {
@@ -33,6 +36,7 @@
     --t-gray: #33322F; --t-gray-i: #E2E0DC; --t-blue: #1F3448; --t-blue-i: #BFDCF5; --t-green: #1F3A2A; --t-green-i: #BFE5CC;
     --t-yellow: #3C3220; --t-yellow-i: #F2DCA6; --t-red: #44241F; --t-red-i: #F5C4BB; --t-purple: #33263F; --t-purple-i: #DCC7EE;
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 2px 10px rgba(0,0,0,.3);
+    --hero: #2C2B29; --k1: #232322; --k2: #232322; --k3: #232322; --k4: #232322;
     color-scheme: dark;
   }
 }
@@ -44,6 +48,7 @@
   --t-gray: #33322F; --t-gray-i: #E2E0DC; --t-blue: #1F3448; --t-blue-i: #BFDCF5; --t-green: #1F3A2A; --t-green-i: #BFE5CC;
   --t-yellow: #3C3220; --t-yellow-i: #F2DCA6; --t-red: #44241F; --t-red-i: #F5C4BB; --t-purple: #33263F; --t-purple-i: #DCC7EE;
   --shadow: 0 1px 2px rgba(0,0,0,.4), 0 2px 10px rgba(0,0,0,.3);
+  --hero: #2C2B29; --k1: #232322; --k2: #232322; --k3: #232322; --k4: #232322;
   color-scheme: dark;
 }
 
@@ -51,7 +56,7 @@
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-h1, h2, h3 { margin: 0; font-weight: 600; text-wrap: balance; line-height: 1.25; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; font-weight: 600; text-wrap: balance; line-height: 1.25; letter-spacing: -.01em; }
 p { margin: 0; }
 a { color: var(--accent-text); }
 .num { font-variant-numeric: tabular-nums; }
@@ -164,7 +169,7 @@ a { color: var(--accent-text); }
 .tag-ex { background: var(--t-yellow); color: var(--t-yellow-i); }
 
 /* Panels */
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: 16px; display: grid; gap: 12px; min-width: 0; }
 .panel h2 { font-size: 16px; }
 .panel-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
 .grid-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
@@ -347,6 +352,119 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .ev-trend { background: var(--t-yellow); color: var(--t-yellow-i); }
 .ev-results { background: var(--t-blue); color: var(--t-blue-i); }
 .ev-src { opacity: .8; }
+
+/* ---------- Home dashboard ---------- */
+.nav-group { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); padding: 12px 8px 4px; }
+.tabs .nav-group { display: none; }
+.ws-logo { object-fit: contain; background: var(--surface); border: 1px solid var(--line); }
+.home-head { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; justify-content: space-between; }
+.home-head h1 { font-size: 30px; letter-spacing: -.02em; }
+.home-head p { margin-top: 4px; }
+.home-search { position: relative; width: min(280px, 100%); }
+.home-search input { width: 100%; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); }
+.hs-results { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; right: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 4px; display: grid; }
+.hs-results button { text-align: left; background: none; border: 0; padding: 8px; border-radius: var(--r); cursor: pointer; display: grid; }
+.hs-results button:hover { background: var(--hover); }
+.hs-results small { color: var(--ink-2); font-size: 12px; }
+.hs-results .note { padding: 8px; }
+.hero-bar { background: var(--hero); color: var(--hero-ink); border-radius: var(--r2); padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; }
+.hero-bar > div:first-child, .kit-preview .hero-bar { display: grid; gap: 2px; }
+.hero-bar span { opacity: .85; font-size: 14px; }
+.hero-btn { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3); text-decoration: none; }
+.hero-btn:hover { background: rgba(255,255,255,.24); }
+.kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.ktile { border-radius: var(--r2); padding: 14px 16px; display: grid; gap: 2px; align-content: start; border: 1px solid var(--line); }
+.ktile .v { font-size: 28px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; font-family: var(--font-head); }
+.ktile .tag { justify-self: start; margin-top: 2px; }
+.k1 { background: var(--k1); } .k2 { background: var(--k2); } .k3 { background: var(--k3); } .k4 { background: var(--k4); }
+.home-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.home-grid .span2 { grid-column: span 2; }
+@media (max-width: 980px) { .home-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .home-grid { grid-template-columns: 1fr; } .home-grid .span2 { grid-column: auto; } }
+.chart svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); }
+.legend i, .pdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; height: 140px; align-items: end; }
+.bar-col { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 4px; justify-items: center; }
+.bar-v { align-self: end; width: 100%; max-width: 30px; background: var(--line-strong); border-radius: 4px 4px 2px 2px; }
+.bar-col.top .bar-v { background: var(--accent); }
+.bar-l { font-size: 11px; color: var(--ink-2); }
+.aud { display: grid; gap: 12px; }
+.aud-row { display: grid; gap: 4px; }
+.aud-row .bar i { background: var(--accent); }
+.gauge svg { width: 100%; max-width: 200px; display: block; margin: 0 auto; }
+.center { text-align: center; }
+.weeks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.weeks span { text-align: center; font-size: 12px; font-weight: 600; padding: 4px 0; border-radius: var(--r); background: var(--soft); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.weeks .ok { background: var(--t-green); color: var(--t-green-i); } .weeks .part { background: var(--t-yellow); color: var(--t-yellow-i); }
+.post-cell { display: flex; gap: 10px; align-items: center; min-width: 200px; }
+.post-cell img, .hl-row img, .thumb-ph { width: 40px; height: 40px; border-radius: var(--r); object-fit: cover; flex: none; }
+.post-cell > div, .hl-row > div { display: grid; min-width: 0; }
+.thumb-ph { display: grid; place-items: center; background: var(--soft); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.thumb-ph.warn { background: var(--t-yellow); color: var(--t-yellow-i); border-color: transparent; }
+.hl { display: grid; gap: 10px; }
+.hl-row { display: flex; gap: 10px; align-items: center; text-align: left; padding: 6px; margin: -6px; border-radius: var(--r); color: inherit; text-decoration: none; }
+.hl-btn { background: none; border: 0; cursor: pointer; font: inherit; }
+.hl-btn:hover { background: var(--hover); }
+.hl-row .label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+.pipe { display: grid; gap: 6px; }
+.pipe-step { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-radius: var(--r); color: inherit; text-decoration: none; }
+.pipe-step:hover { background: var(--hover); }
+.trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.trend { border: 1px solid var(--line); border-radius: var(--r2); padding: 12px; display: grid; gap: 6px; align-content: start; }
+.trend h3 { font-size: 15px; }
+/* ---------- Brand kit ---------- */
+.kit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; align-items: start; }
+@media (max-width: 980px) { .kit-grid { grid-template-columns: 1fr; } }
+.kit-controls { display: grid; gap: 14px; }
+.kit-preview { position: sticky; top: 20px; display: grid; gap: 12px; border: 1px solid var(--line); border-radius: var(--r2); padding: 14px; background: var(--bg); }
+.kit-preview .kpi-row.mini { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kit-preview .ktile { padding: 10px; } .kit-preview .ktile .v { font-size: 18px; }
+.kit-logo { width: 72px; height: 72px; border-radius: var(--r2); border: 1px dashed var(--line-strong); display: grid; place-items: center; overflow: hidden; }
+.kit-logo-mark { width: 100%; height: 100%; display: grid; place-items: center; font-size: 28px; font-weight: 700; object-fit: contain; border: 0; }
+.kit-color input[type=color] { width: 44px; height: 36px; padding: 2px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--surface); cursor: pointer; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.swatch { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: 6px; display: grid; gap: 6px; cursor: pointer; text-align: left; }
+.swatch:disabled { cursor: not-allowed; opacity: .45; }
+.swatch.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.sw-strip { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; height: 34px; border-radius: calc(var(--r2) - 4px); overflow: hidden; }
+.sw-name { font-size: 12px; font-weight: 500; }
+.font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.font-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r2); padding: 12px; display: grid; gap: 2px; text-align: left; cursor: pointer; }
+.font-card.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.fc-head { font-size: 19px; font-weight: 600; }
+.fc-body { font-size: 12px; color: var(--ink-2); }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: var(--r); overflow: hidden; }
+.seg button { background: var(--surface); border: 0; padding: 7px 14px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+.ig-card { border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; background: var(--surface); }
+.ig-top { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 13px; }
+.ig-av { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-size: 12px; font-weight: 700; object-fit: cover; }
+.ig-card > img, .ig-ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.ig-ph { display: grid; place-items: center; background: var(--soft); color: var(--ink-2); font-size: 13px; padding: 16px; text-align: center; }
+.ig-card p { padding: 8px 10px 12px; font-size: 13px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.utm input[readonly] { flex: 1; min-width: 0; color: var(--ink-2); background: var(--soft); }
+.hs-results[hidden] { display: none; }
+.home-grid > .panel, .kit-controls > .panel { align-content: start; }
+/* ---------- Industry posts and post audit ---------- */
+.ind-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.ind { border: 1px solid var(--line); border-radius: var(--r2); padding: 12px; display: grid; gap: 6px; align-content: start; }
+.ind .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.ind-num { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ind p { font-size: 14px; }
+.ind .label { text-transform: uppercase; letter-spacing: .05em; font-size: 11px; }
+.ind-pattern { background: var(--soft); border-radius: var(--r); padding: 8px 10px; font-size: 14px; }
+tr.clickable { cursor: pointer; }
+tr.clickable:hover td, tr.clickable:focus td { background: var(--hover); }
+.sheet.audit { width: min(760px, 100%); }
+.audit-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; }
+@media (max-width: 680px) { .audit-grid { grid-template-columns: 1fr; } }
+.audit-bar { position: relative; overflow: visible; }
+.audit-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.audit-fix { background: var(--hero); color: var(--hero-ink); border-color: transparent; }
+.audit-fix .note { color: inherit; opacity: .75; }
+.checks-list { display: grid; gap: 8px; }
 </style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
 (() => {
   const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
@@ -359,6 +477,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   const voice = ["Plain words and short sentences.", "No em dashes.", "Never invent numbers, quotes, or facts.", "One call to action per post.", "Never use: elevate, unlock, leverage, seamless"];
 
   /* ---------- brands ---------- */
+  const px = (id, w, h) => "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&fit=crop&w=" + w + (h ? "&h=" + h : "");
   const RIQ = "Rival IQ 2025";
   const bm = (rate, ppw, label, basis, source) => ({ rate, postsPerWeek: ppw, label, basis: basis || "followers", source: source || RIQ });
   const BR = {
@@ -388,34 +507,34 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
         insights: [
           { kind: "working", text: "TikTok earns 1.28% per video and Instagram 0.16% per post, both Retail medians. That's 8 times more engagement per post on TikTok." },
           { kind: "working", text: "The chain fix video reached 3.38% of followers, more than double the Retail TikTok median." }] } },
-    glow: { id: "glow", brief: { positioning: "Honest beauty reviews from someone who buys most of what she tests.", persona: "Women 20 to 35 on a budget who are tired of sponsored hype.", offers: "A weekly honest review. A monthly empties roundup.", avoid: "No medical or skin-condition claims. Always disclose gifted products.", worked: "Side-by-side tests and two-week reviews do better than hauls." }, name: "Glow Notes", industry: "Influencers", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 4,
-      pillars: [{ id: "g1", name: "Tutorials", desc: "Step-by-step looks and routines." }, { id: "g2", name: "Honest reviews", desc: "What worked, what didn't, what it cost." }, { id: "g3", name: "Get ready with me", desc: "Casual, talk while I do my makeup." }, { id: "g4", name: "Skin myths", desc: "Claims checked against sources." }],
-      voice: voice.concat(["Talk like a friend who tests everything first.", "Say when a product was gifted."]),
-      samples: "I tried the viral peel pads for two weeks. Day 3 stung. Day 10, my texture was smoother. Would I rebuy? Only on sale.\n\nGRWM for a 7 am shoot. Five products, ten minutes, no primer.",
-      goals: [{ id: "gg1", label: "Instagram followers", target: 25000, due: iso(90), source: "followers", platform: "instagram" }, { id: "gg2", label: "Posts this month", target: 16, due: iso(26), source: "posted", since: MONTH }],
+    fuel: { id: "fuel", brief: { positioning: "Strength training and simple meal prep for busy beginners, from a certified trainer who films real sessions.", persona: "Adults 25 to 40 who are new to lifting, have about 30 minutes a day, and feel out of place in the weight room.", offers: "A free 4-week beginner plan. A new meal prep every Sunday.", avoid: "No body shaming and no before-and-after photos. No medical or supplement claims. Always disclose sponsors.", worked: "Form fixes and full meal preps get the most saves." }, name: "Form & Fuel", industry: "Influencers", platforms: ["instagram", "tiktok"], language: "English", postsPerWeek: 4,
+      pillars: [{ id: "f1", name: "Lift basics", desc: "Form, setup, and first programs." }, { id: "f2", name: "Meal prep", desc: "Simple, high-protein food for the week." }, { id: "f3", name: "Real-life training", desc: "Short sessions that fit a busy day." }, { id: "f4", name: "Myth checks", desc: "Fitness claims checked against sources." }],
+      voice: voice.concat(["Encouraging. Never shame a body or a starting point.", "Say when a post is sponsored."]),
+      samples: "Bar over midfoot. Push the floor away. That's most of a good deadlift.\n\nFive lunches, one hour, one sheet pan. Grocery list in the last slide.",
+      goals: [{ id: "fg1", label: "Instagram followers", target: 25000, due: iso(90), source: "followers", platform: "instagram" }, { id: "fg2", label: "Posts this month", target: 16, due: iso(26), source: "posted", since: MONTH }],
       analytics: { example: true,
         networks: [
-          { platform: "instagram", followers: 18500, metrics: { posts: 19, engagements: 2039, reach: null, impressions: null }, benchmark: bm(0.58, 4.5, "Influencers median") },
-          { platform: "tiktok", followers: 24000, metrics: { posts: 9, engagements: 2398, reach: null, impressions: null }, benchmark: bm(1.11, 2.0, "Influencers median") }],
-        posts: [{ platform: "tiktok", date: iso(-6), title: "Peel pads, two-week honest review", engagements: 612 }, { platform: "instagram", date: iso(-4), title: "10-minute GRWM for an early shoot", engagements: 151 }, { platform: "instagram", date: iso(-1), title: "Do pores open and close? Myth check", engagements: 98 }],
+          { platform: "instagram", followers: 18400, metrics: { posts: 19, engagements: 2028, reach: null, impressions: null }, benchmark: bm(0.58, 4.5, "Influencers median") },
+          { platform: "tiktok", followers: 9600, metrics: { posts: 9, engagements: 959, reach: null, impressions: null }, benchmark: bm(1.11, 2.0, "Influencers median") }],
+        posts: [{ platform: "tiktok", date: iso(-6), title: "Deadlift form: three fixes", format: "Video", engagements: 286, img: px(38615519, 160, 160) }, { platform: "instagram", date: iso(-4), title: "Sunday meal prep: five lunches in an hour", format: "Carousel", engagements: 212, img: px(1640771, 160, 160) }, { platform: "instagram", date: iso(-2), title: "20-minute kettlebell session", format: "Reel", engagements: 118, img: px(13863727, 160, 160) }, { platform: "instagram", date: iso(-1), title: "Myth check: does lifting make you bulky?", format: "Carousel", engagements: 95, img: px(12890879, 160, 160) }],
         insights: [
           { kind: "note", text: "Instagram engagement per post is 0.58%, the Influencers median." },
-          { kind: "working", text: "The peel pad review reached 2.55% of followers on TikTok, more than double the 1.11% median." },
+          { kind: "working", text: "The deadlift form video reached 2.98% of followers on TikTok, more than double the 1.11% median." },
           { kind: "note", text: "Posting 4.4 times a week on Instagram is on par with the 4.5 median." }] } },
-    lumen: { id: "lumen", brief: { positioning: "Fragrance-free skincare for sensitive skin, tested twice per batch.", persona: "Adults 25 to 45 with sensitive or reactive skin who read ingredient lists.", offers: "Barrier cream restock. Free samples with first orders.", avoid: "No medical claims. Legal reviews any claim about results. Never imply a product treats a condition.", worked: "Short how-to videos and customer stories do better than launch announcements." }, name: "Lumen Skincare", industry: "Health & Beauty", platforms: ["instagram", "tiktok", "linkedin"], language: "English", postsPerWeek: 10,
-      pillars: [{ id: "l1", name: "Product education", desc: "How to use each product well." }, { id: "l2", name: "Customer stories", desc: "Reviews and results, with consent." }, { id: "l3", name: "Behind the brand", desc: "Team, lab, and sourcing." }, { id: "l4", name: "Launches", desc: "New products and restocks." }],
-      voice: voice.concat(["Follow the brand guide: warm, clear, no medical claims.", "Legal reviews any claim about results."]),
-      samples: "Two pumps, damp skin, then moisturizer. That's the whole routine for our new serum.\n\nWhy we test every batch twice: a quick tour of our lab.",
-      goals: [{ id: "lg1", label: "Instagram followers", target: 60000, due: iso(120), source: "followers", platform: "instagram" }, { id: "lg2", label: "Engagements, last 30 days", target: 8000, due: iso(30), source: "engagements" }],
+    ridgeline: { id: "ridgeline", brief: { positioning: "Outdoor gear built to be repaired, with free repairs on every pack for as long as you own it.", persona: "Weekend hikers and first-time backpackers, 25 to 45, who want gear that lasts and plain advice on using it.", offers: "Free repairs on every pack, for life. A printable camping checklist.", avoid: "No safety guarantees: never say storm-proof or unbreakable. The product team reviews every product claim. Never show a leave-no-trace violation.", worked: "Packing how-tos and customer trip stories do better than launch posts." }, name: "Ridgeline Supply Co.", industry: "Retail", platforms: ["instagram", "tiktok", "linkedin"], language: "English", postsPerWeek: 8,
+      pillars: [{ id: "r1", name: "How-tos", desc: "Packing, layering, and trip planning." }, { id: "r2", name: "Trip stories", desc: "Customer trips, shared with consent." }, { id: "r3", name: "Repair and care", desc: "The repair bench and gear care." }, { id: "r4", name: "Gear drops", desc: "Launches and restocks." }],
+      voice: voice.concat(["Follow the brand guide: practical, calm, never a safety promise.", "The product team reviews every product claim."]),
+      samples: "Heavy things close to your back, between your shoulder blades. That's how a pack rides right.\n\nWhy we repair before we replace: a morning at our repair bench.",
+      goals: [{ id: "rgg1", label: "Instagram followers", target: 60000, due: iso(120), source: "followers", platform: "instagram" }, { id: "rgg2", label: "Engagements, last 30 days", target: 7000, due: iso(30), source: "engagements" }],
       analytics: { example: true,
         networks: [
-          { platform: "instagram", followers: 48200, metrics: { posts: 26, engagements: 1755, reach: null, impressions: null }, benchmark: bm(0.14, 6.0, "Health & Beauty median") },
-          { platform: "tiktok", followers: 31700, metrics: { posts: 14, engagements: 3773, reach: null, impressions: null }, benchmark: bm(0.85, 3.2, "Health & Beauty median") },
-          { platform: "linkedin", followers: 5300, metrics: { posts: 6, engagements: 1248, reach: null, impressions: 24000 }, benchmark: bm(5.20, null, "company page average", "impressions", "Socialinsider 2025") }],
-        posts: [{ platform: "tiktok", date: iso(-5), title: "Serum routine in 15 seconds", engagements: 1104 }, { platform: "instagram", date: iso(-3), title: "Customer story: six weeks with the barrier cream", engagements: 96 }, { platform: "linkedin", date: iso(-2), title: "Why we test every batch twice", engagements: 302, impressions: 4900 }],
+          { platform: "instagram", followers: 52000, metrics: { posts: 24, engagements: 1997, reach: null, impressions: null }, benchmark: bm(0.16, 5.6, "Retail median") },
+          { platform: "tiktok", followers: 21500, metrics: { posts: 11, engagements: 3027, reach: null, impressions: null }, benchmark: bm(1.28, 2.6, "Retail median") },
+          { platform: "linkedin", followers: 6800, metrics: { posts: 6, engagements: 1352, reach: null, impressions: 26000 }, benchmark: bm(5.20, null, "company page average", "impressions", "Socialinsider 2025") }],
+        posts: [{ platform: "tiktok", date: iso(-5), title: "Pack a day hike in 30 seconds", format: "Video", engagements: 812, img: px(10772123, 160, 160) }, { platform: "instagram", date: iso(-3), title: "Customer trip: three nights in the Uintas", format: "Carousel", engagements: 141, img: px(2526025, 160, 160) }, { platform: "linkedin", date: iso(-2), title: "Why we repair before we replace", format: "Text", engagements: 318, impressions: 5600 }],
         insights: [
-          { kind: "working", text: "TikTok earns 0.85% per video against 0.14% per post on Instagram, both Health & Beauty medians." },
-          { kind: "working", text: "The serum routine video reached 3.48% of followers, about 4 times the TikTok median." },
+          { kind: "working", text: "TikTok earns 1.28% per video against 0.16% per post on Instagram, both Retail medians." },
+          { kind: "working", text: "The day-hike packing video reached 3.78% of followers, about 3 times the TikTok median." },
           { kind: "note", text: "LinkedIn engagement is 5.20% by impressions, matching Socialinsider's 2025 company-page average." }] } },
   };
 
@@ -439,24 +558,26 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       item("bk4", "bikes", "Meet the new mechanic", "idea", "instagram", "b3"),
       item("bk5", "bikes", "Holiday tune-up special", "review", "instagram", "b1", 6, "Book a tune-up before the holidays and ride into the new year ready.", { reviewer: "Shop manager", reviewSince: since(4) }),
     ],
-    glow: [
-      item("gl1", "glow", "Peel pads, two-week honest review", "posted", "tiktok", "g2", -6, "I tried the viral peel pads for two weeks. Here's what happened.", { hook: "Day 3 stung. Day 10 surprised me." }),
-      item("gl2", "glow", "10-minute GRWM for an early shoot", "posted", "instagram", "g3", -4, "GRWM for a 7 am shoot. Five products, ten minutes."),
-      item("gl3", "glow", "Do pores open and close? Myth check", "posted", "instagram", "g4", -1, "Short answer: no. Here's what steam actually does."),
-      item("gl4", "glow", "Drugstore vs. luxury mascara, same lash", "ready", "tiktok", "g2", 1, "One eye drugstore, one eye luxury. Can you tell?", { hook: "$9 or $34? Guess before the end." }),
-      item("gl5", "glow", "Soft glam tutorial, hooded eyes", "drafting", "instagram", "g1", 4, "", { updatedAt: old }),
-      item("gl6", "glow", "SPF under makeup: what pills and what doesn't", "idea", "instagram", "g4"),
-      item("gl7", "glow", "Empties: what I'd rebuy", "idea", "tiktok", "g2"),
+    fuel: [
+      item("fu1", "fuel", "Deadlift form: three fixes", "posted", "tiktok", "f1", -6, "Three deadlift fixes I give every beginner.", { hook: "Your back isn't the problem. Your setup is." }),
+      item("fu2", "fuel", "Sunday meal prep: five lunches in an hour", "posted", "instagram", "f2", -4, "Five lunches, one hour, one sheet pan. Grocery list in the last slide."),
+      item("fu3", "fuel", "20-minute kettlebell session", "posted", "instagram", "f3", -2, "One kettlebell, five moves, 20 minutes."),
+      item("fu4", "fuel", "Myth check: does lifting make you bulky?", "posted", "instagram", "f4", -1, "Short answer: not by accident. Here's what the research says."),
+      item("fu5", "fuel", "High-protein breakfast, three ways", "ready", "instagram", "f2", 1, "Three breakfasts, ten minutes or less, all over 25 grams of protein."),
+      item("fu6", "fuel", "First week in the weight room", "drafting", "tiktok", "f1", 3, "", { updatedAt: old, hook: "What I wish I knew my first week lifting." }),
+      item("fu7", "fuel", "Easy runs: why slower builds fitness", "ready", "instagram", "f3", 5, "Most of your runs should feel easy. Here's why."),
+      item("fu8", "fuel", "Kettlebell swing mistakes", "idea", "tiktok", "f1"),
+      item("fu9", "fuel", "What I eat on a training day", "idea", "instagram", "f2"),
     ],
-    lumen: [
-      item("lm1", "lumen", "Serum routine in 15 seconds", "posted", "tiktok", "l1", -5, "Two pumps, damp skin, then moisturizer.", { hook: "The whole routine takes 15 seconds." }),
-      item("lm2", "lumen", "Customer story: six weeks with the barrier cream", "posted", "instagram", "l2", -3, "Six weeks in, Maya shares her routine. Shared with her permission."),
-      item("lm3", "lumen", "Why we test every batch twice", "posted", "linkedin", "l3", -2, "A look inside our lab, and why every batch is tested twice."),
-      item("lm4", "lumen", "Restock: barrier cream", "ready", "instagram", "l4", 0, "The barrier cream is back in stock."),
-      item("lm5", "lumen", "SPF reapplication over makeup", "review", "tiktok", "l1", 2, "How to reapply SPF over makeup without a mess. Three steps.", { reviewer: "Legal", reviewSince: since(4), reviewNote: "Confirm we can say \"reapply every two hours.\"" }),
-      item("lm6", "lumen", "Meet the formulator", "ready", "linkedin", "l3", 3, "Meet Dana, who leads product development."),
-      item("lm7", "lumen", "Hiring: social media coordinator", "idea", "linkedin", "l3"),
-      item("lm8", "lumen", "Winter routine swap", "idea", "instagram", "l1"),
+    ridgeline: [
+      item("rg1", "ridgeline", "Pack a day hike in 30 seconds", "posted", "tiktok", "r1", -5, "Everything for a day hike, packed in the right order.", { hook: "Heavy stuff goes here. Not at the bottom." }),
+      item("rg2", "ridgeline", "Customer trip: three nights in the Uintas", "posted", "instagram", "r2", -3, "Three nights, two lakes, one very wet tent. Shared with the hiker's permission."),
+      item("rg3", "ridgeline", "Why we repair before we replace", "posted", "linkedin", "r3", -2, "A look at our repair bench, and why every pack gets free repairs for life."),
+      item("rg4", "ridgeline", "Restock: the rain shell", "ready", "instagram", "r4", 0, "The rain shell is back in all sizes."),
+      item("rg5", "ridgeline", "How to layer for a cold hike", "review", "tiktok", "r1", 2, "Three layers for a cold hike, and what each one does.", { reviewer: "Product team", reviewSince: since(4), reviewNote: "Say \"water resistant\" for the midlayer, not \"waterproof.\"" }),
+      item("rg6", "ridgeline", "Meet the repair team", "ready", "linkedin", "r3", 3, "Meet the four people who fix every pack we send back out."),
+      item("rg7", "ridgeline", "Hiring: social media coordinator", "idea", "linkedin", "r3"),
+      item("rg8", "ridgeline", "Camping checklist, printable", "idea", "instagram", "r1"),
     ],
   };
 
@@ -471,17 +592,17 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       result: { pillar: "b1", used: ["positioning", "offers", "voice"], posts: [
         { platform: "tiktok", text: "Bike feeling slow this winter? Cold air drops tire pressure. Check it weekly and stay inside the range on your sidewall. #bikerepair #gravelbike #wintercycling" },
         { platform: "instagram", text: "Bike feeling sluggish lately? Cold air makes tires lose pressure.\n\nCheck yours weekly this winter. For gravel, a few PSI lower can help grip, but stay inside the range printed on the sidewall.\n\nNot sure? Stop by and we'll check it free.\n\n#bikerepair #gravel #wintercycling" }], carousel: [] } }],
-    glow: [{ title: "Video script: Drugstore vs. luxury mascara", kind: "Video script", text: "Today I'm wearing a $9 drugstore mascara on my left eye and a $34 luxury mascara on my right. Same lashes, same curler, same lighting. After eight hours the drugstore one smudged a little under my eye. The luxury one held, but it was harder to remove. My pick: drugstore for everyday, luxury only for long shoot days. This was not sponsored and I bought both myself.",
-      result: { pillar: "g2", used: ["voice", "avoid", "samples"], posts: [
-        { platform: "tiktok", text: "$9 vs $34 mascara, one on each eye, eight hours later. Which held up? Watch till the end. Not sponsored, bought both. #mascara #drugstoremakeup #beautyreview" },
-        { platform: "instagram", text: "$9 drugstore vs $34 luxury mascara. One on each eye, same lashes, same light.\n\nAfter eight hours: the drugstore one smudged a little. The luxury one held, but took longer to remove.\n\nMy pick: drugstore for everyday, luxury for long shoot days.\n\nNot sponsored. I bought both.\n\n#mascara #makeupreview #drugstorevsluxury" }],
-        carousel: [] } }],
-    lumen: [{ title: "Product page: How to use the barrier cream", kind: "Product page copy", text: "Use the barrier cream as the last step of your evening routine. Warm a pea-sized amount between your fingers and press it into damp skin. It's fragrance free and made for dry, sensitive skin. Patch test first if your skin reacts easily.",
-      result: { pillar: "l1", used: ["offers", "avoid", "voice"], posts: [
-        { platform: "instagram", text: "How to use our barrier cream, in one step.\n\nLast step of your evening routine. Warm a pea-sized amount between your fingers, then press it into damp skin.\n\nFragrance free, made for dry and sensitive skin. Patch test first if your skin reacts easily.\n\n#skincareroutine #sensitiveskin #barriercream" },
-        { platform: "tiktok", text: "Pea-sized. Warm it up. Press, don't rub. That's how to use the barrier cream. #skincaretips #sensitiveskin" },
-        { platform: "linkedin", text: "Clear instructions are part of the product. For our barrier cream, that means one step: a pea-sized amount, warmed between the fingers, pressed into damp skin as the last step of an evening routine. We write every product page this way so customers get the result the formula was made for." }],
-        carousel: [{ headline: "One step, every evening", body: "The barrier cream goes last in your routine." }, { headline: "Pea-sized is enough", body: "Warm it between your fingers first." }, { headline: "Press, don't rub", body: "Damp skin helps it spread evenly." }, { headline: "Made for sensitive skin", body: "Fragrance free. Patch test if your skin reacts easily." }, { headline: "Questions about your routine?", body: "Send us a message. Our team answers every one." }] } }],
+    fuel: [{ title: "Video script: Deadlift form, three fixes", kind: "Video script", text: "Most beginners I coach make the same three deadlift mistakes. One, the bar starts too far from their shins. Two, they pull with their back instead of pushing the floor away with their legs. Three, they look up at the ceiling. Fix the bar position first: it should sit over the middle of your foot. Then think push, not pull. Keep your eyes a few feet in front of you. Film one set from the side and compare.",
+      result: { pillar: "f1", used: ["voice", "persona", "worked"], posts: [
+        { platform: "tiktok", text: "Three deadlift fixes I give every beginner. Bar over midfoot. Push the floor away. Eyes forward, not up. Film one set from the side and compare. #deadliftform #strengthtraining #beginnerlifting" },
+        { platform: "instagram", text: "The three deadlift fixes I give every beginner:\n\n1. Bar over the middle of your foot, not out by your toes.\n2. Push the floor away. Don't pull with your back.\n3. Eyes a few feet ahead, not up at the ceiling.\n\nFilm one set from the side and compare. Save this for your next lift.\n\n#deadlift #strengthtraining #fitnessforbeginners" }],
+        carousel: [{ headline: "3 deadlift fixes", body: "The ones I give every beginner I coach." }, { headline: "Bar over midfoot", body: "Not out by your toes." }, { headline: "Push, don't pull", body: "Drive the floor away with your legs." }, { headline: "Eyes forward", body: "A few feet ahead, not the ceiling." }] } }],
+    ridgeline: [{ title: "Product page: Free repairs for life", kind: "Product page copy", text: "Every Ridgeline pack comes with free repairs for as long as you own it. Torn mesh, a broken buckle, a stuck zipper: send it in and our repair team in Salt Lake City fixes it and ships it back. We'd rather fix a pack than sell you a new one. Repairs don't cover lost packs or changes to the design.",
+      result: { pillar: "r3", used: ["offers", "avoid", "voice"], posts: [
+        { platform: "instagram", text: "Broken buckle? Stuck zipper? Send it in.\n\nEvery Ridgeline pack gets free repairs for as long as you own it. Our repair team fixes it and ships it back.\n\nWe'd rather fix your pack than sell you a new one.\n\n#hikinggear #repairdontreplace #backpacking" },
+        { platform: "tiktok", text: "Stuck zipper on your pack? We fix it free, for life. Here's what happens after you mail it in. #repairdontreplace #hikinggear" },
+        { platform: "linkedin", text: "Every pack we sell includes free repairs for as long as the customer owns it. Our repair team sees what breaks first, and that feedback goes straight to our designers. Repairs are a service, and they're also our best product research." }],
+        carousel: [{ headline: "Free repairs, for life", body: "On every Ridgeline pack." }, { headline: "Mail it in", body: "Torn mesh, buckles, zippers." }, { headline: "We fix it", body: "Our repair team ships it back." }, { headline: "Fix first", body: "We'd rather repair than replace." }] } }],
   };
 
   /* Search numbers: Ahrefs Keywords Explorer, US, pulled 2026-12-04. Sound: vidIQ TikTok trending sounds, tracked 2026-11-20 to 2026-12-03.
@@ -500,15 +621,48 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       { title: "The one multi tool every rider should carry", pillar: "b1", platform: "tiktok", why: "Matches a search with low difficulty and fits fix-it-yourself riders.", hook: "One tool. Six fixes. Fits in a jersey pocket.", used: ["positioning", "persona"], evidence: [AH("bike multi tool", 700)] },
       { title: "Shop dog of the month", pillar: "b3", platform: "instagram", why: "Shop life has no posts yet.", hook: "", used: ["positioning"], evidence: [] },
     ],
-    glow: [
-      { title: "Micellar water: what it can and can't do", pillar: "g4", platform: "tiktok", why: "A huge search with low difficulty. Myth checks have one post so far.", hook: "Micellar water isn't a full cleanse. Here's when it is.", used: ["avoid", "positioning"], evidence: [AH("micellar water", 90000)] },
-      { title: "The $9 drugstore mascara that held up for 8 hours", pillar: "g2", platform: "tiktok", why: "Follows up your mascara test, with a sound that fits beauty reviews.", hook: "I wore this $9 mascara for 8 hours.", used: ["samples", "voice"], evidence: [AH("drugstore mascara", 900), { kind: "trend", label: "beauty finds routine", value: 75, unit: "TikToks a day using this sound", tool: "vidIQ", asOf: "2026-12-03" }] },
-      { title: "Two-week test: rating your routines", pillar: "g1", platform: "tiktok", why: "Two-week tests are your best format.", hook: "You sent me your routines. I tried three.", used: ["persona", "worked"], evidence: [MINE("Peel pads, two-week honest review", 612)] },
+    fuel: [
+      { title: "Deadlift form: the three fixes I give every beginner", pillar: "f1", platform: "tiktok", why: "A big search with almost no competition, and form fixes are your best videos.", hook: "Your back isn't the problem. Your setup is.", used: ["persona", "worked"], evidence: [AH("deadlift form", 27000), MINE("Deadlift form: three fixes", 286)] },
+      { title: "High-protein breakfast, three ways under 10 minutes", pillar: "f2", platform: "instagram", why: "The biggest search in your niche, and meal prep is your second-best pillar.", hook: "", used: ["offers", "worked"], evidence: [AH("high protein breakfast", 68000)] },
+      { title: "A 20-minute kettlebell workout for beginners", pillar: "f3", platform: "instagram", why: "Steady search demand with low difficulty. Fits busy beginners.", hook: "", used: ["persona", "offers"], evidence: [AH("kettlebell workout", 7300)] },
+      { title: "Strength training for beginners: what week one looks like", pillar: "f1", platform: "instagram", why: "The exact phrase your audience searches, and it points to your free plan.", hook: "", used: ["offers", "persona"], evidence: [AH("strength training for beginners", 2400)] },
     ],
-    lumen: [
-      { title: "Barrier cream: who it's for, in one minute", pillar: "l1", platform: "tiktok", why: "The product people search for most, and how-to videos lead your results.", hook: "Who actually needs a barrier cream?", used: ["offers", "worked", "avoid"], evidence: [AH("barrier cream", 11000), MINE("Serum routine in 15 seconds", 1104)] },
-      { title: "Customer story: switching to fragrance-free", pillar: "l2", platform: "instagram", why: "Customer stories work for you, and people search this exact phrase.", hook: "", used: ["worked", "persona"], evidence: [AH("fragrance free skincare", 1000)] },
-      { title: "Lab tour, part two: the stability test", pillar: "l3", platform: "linkedin", why: "Behind the brand works on LinkedIn; one post so far.", hook: "", used: ["positioning", "worked"], evidence: [MINE("Why we test every batch twice", 302)] },
+    ridgeline: [
+      { title: "Rain jacket vs. rain shell: which one you need", pillar: "r1", platform: "tiktok", why: "A large search, and how-tos lead your results.", hook: "You might be wearing the wrong rain layer.", used: ["persona", "worked"], evidence: [AH("rain jacket", 29000)] },
+      { title: "How to pack a hiking backpack so it rides right", pillar: "r1", platform: "tiktok", why: "Big search demand and a follow-up to your best video this month.", hook: "Heavy stuff goes here. Not at the bottom.", used: ["worked", "persona"], evidence: [AH("hiking backpack", 22000), MINE("Pack a day hike in 30 seconds", 812)] },
+      { title: "The camping checklist we hand every first-timer", pillar: "r1", platform: "instagram", why: "People search for it, and you already offer a printable version.", hook: "", used: ["offers", "persona"], evidence: [AH("camping checklist", 7000)] },
+      { title: "Do waterproof boots need re-treating?", pillar: "r3", platform: "instagram", why: "Low-difficulty search that fits the repair and care pillar.", hook: "", used: ["positioning", "avoid"], evidence: [AH("waterproof hiking boots", 7900)] },
+    ],
+  };
+
+
+  /* What's working in each industry: real outlier posts from vidIQ's Instagram + TikTok outlier search, pulled 2026-12-04.
+     Views, multiples, dates, hooks, and descriptions are copied from vidIQ's response. Off-topic results were left out. */
+  const VQ = (platform, handle, url, views, multiple, median, followers, posted, hook, concept, style, value, effort) => ({ platform, handle, url, views, multiple, median, followers, posted, hook, concept, style, value, effort });
+  const IND = {
+    cafe: [
+      VQ("instagram", "lialinar.s", "https://www.instagram.com/reel/DgA7riTAhmT", "257.7K", "48.2", "5.3K", "5.1K", "2026-11-21", "POV: I'm your local barista.", "A barista shows a snippet of their workday by preparing a latte and pouring latte art.", "POV, B-roll over ambient audio", "Relatability", "within an hour"),
+      VQ("instagram", "matchachachatx", "https://www.instagram.com/reel/DgZAiMyRQH9", "85.9K", "24.8", "3.5K", "768", "2026-12-01", "how i make 5 matchas in less than 10 minutes as owner, barista, and cashier", "A barista multitaskingly prepares five matcha orders while simultaneously serving customers in a fast-paced coffee shop environment.", "B-roll over voiceover", "Education", "within a day"),
+      VQ("instagram", "roastcoffeehouse", "https://www.instagram.com/reel/Df8doSADvg7", "43.3K", "67.7", "640", "9.9K", "2026-11-20", "Winter Lineup", "A barista demonstrates the preparation of four different seasonal beverages in a coffee shop setting.", "Product assembly montage", "Aspiration", "within an hour"),
+      VQ("tiktok", "byamandaleee", "https://www.tiktok.com/@byamandaleee/video/7706617406201810189", "56.4K", "18.5", "3K", "28.9K", "2026-11-10", "new korea", "A montage showcasing a specialty coffee shop's drinks, interior design, and exterior entrance.", "Footage compilation", "Education", "within an hour"),
+    ],
+    bikes: [
+      VQ("instagram", "lukas_is_cycling", "https://www.instagram.com/reel/DgCICVWIr9W", "611K", "2.9", "213.5K", "14.6K", "2026-11-22", "", "The video demonstrates a quick fix for a squeaky bicycle disc brake by cleaning the brake rotor and sanding the brake pads.", "POV, B-roll over demonstration", "Education", "within an hour"),
+      VQ("instagram", "chriscummingsfitness", "https://www.instagram.com/reel/DgGbuIItzkL", "221.7K", "70.9", "3.1K", "9.3K", "2026-11-23", "HOW TO GET THE BIKE ON THE INDOOR TRAINER [STOP BREAKING THINGS]", "A tutorial demonstrating how to properly mount a road bike onto an indoor smart trainer without damaging the equipment.", "Tutorial with alternating talking head and POV close-ups.", "Education", "within a day"),
+      VQ("instagram", "gcntech", "https://www.instagram.com/reel/Df1PMTjFQFo", "96.1K", "9.6", "10K", "257.3K", "2026-11-17", "", "A quick DIY tutorial demonstrating how to tighten a loose bicycle brake or gear lever.", "B-roll over voiceover (tutorial-style)", "Education", "within an hour"),
+      VQ("tiktok", "dejatoday", "https://www.tiktok.com/@dejatoday/video/7713701744408153357", "15.1K", "11.1", "1.4K", "4.4K", "2026-11-29", "", "A cyclist documents her experience testing out mechanical bike adjustments recommended by friends.", "POV, footage compilation", "Relatability", "within an hour"),
+    ],
+    fuel: [
+      VQ("instagram", "everydaywithmontana", "https://www.instagram.com/reel/Dfcy3pSo4c1", "1.4M", "10.9", "128.2K", "30.2K", "2026-11-07", "1 HOUR MEAL PREP stay lean & build muscle", "A fitness enthusiast demonstrates how to prepare healthy, high-protein meals for the week in under an hour.", "Talking head intro followed by B-roll voiceover", "Education", "within a day"),
+      VQ("instagram", "coach.marcusvance", "https://www.instagram.com/reel/DgfcFnmBdyz", "100.4K", "26.6", "3.8K", "12.4K", "2026-12-03", "Did you know if you smash lean beef flat onto a tortilla", "A step-by-step cooking tutorial demonstrating how to prepare high-protein, meal-preppable 'smash tacos'.", "Talking head with direct instruction and demonstration cutaways", "Education", "within a day"),
+      VQ("tiktok", "drjoshpt", "https://www.tiktok.com/@drjoshpt/video/7710423859484265742", "683.6K", "12.4", "55.1K", "477.9K", "2026-11-21", "If I was starting exercise again after years of inactivity,", "A fitness creator demonstrates four simple, beginner-friendly exercises that can be performed using a standard kitchen counter for support.", "Single-shot talking head with demonstration", "Education", "within an hour"),
+      VQ("tiktok", "higherupwellness", "https://www.tiktok.com/@higherupwellness/video/7712250633843215647", "231.7K", "7.8", "29.5K", "2.1M", "2026-11-25", "A Guide For Anyone Who Doesnt Know Where To Start With Their Fitness", "A personal trainer provides a comprehensive, free guide on how to start a fitness journey for beginners.", "single-shot talking head with occasional screen overlays", "Education", "within a day"),
+    ],
+    ridgeline: [
+      VQ("instagram", "polmalo_", "https://www.instagram.com/reel/Df5HIu1ozFA", "947.7K", "73.0", "13K", "36K", "2026-11-18", "My UltraLight Kit for Sleeping Above 3.000m Autumn Edition", "A creator demonstrates a minimalist packing list for high-altitude trekking by systematically placing gear into a backpack, tracking the weight of each item and the running total.", "First-person POV, flat-lay", "Education", "within a day"),
+      VQ("instagram", "austinjadventures", "https://www.instagram.com/reel/DgbBYq3pgdX", "111.1K", "54.9", "2K", "9.5K", "2026-12-01", "Pack with me to go backpacking", "A person packs their gear into a hiking backpack for a one-night backpacking trip.", "B-roll over voiceover with top-down packing shots.", "Education", "within an hour"),
+      VQ("tiktok", "scarpaworld", "https://www.tiktok.com/@scarpaworld/video/7707312721234038038", "1M", "3.3", "301.2K", "12.6K", "2026-11-19", "Trick To Waterproof Suede & Fabric Boots", "A step-by-step demonstration on how to waterproof suede and fabric hiking boots using a spray product.", "POV tabletop demonstration", "Education", "within an hour"),
+      VQ("tiktok", "forestrybrat", "https://www.tiktok.com/@forestrybrat/video/7706698445171559710", "391.3K", "582.3", "672", "6.4K", "2026-11-11", "Two things I am shocked the hiking community doesn't adopt from the forestry/tree work community", "A creator walks in a forest and suggests two specific gear items from the forestry industry that hikers should adopt for safety.", "B-roll with text-on-screen", "Education", "within an hour"),
     ],
   };
 
@@ -525,57 +679,80 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       { platform: "tiktok", pillar: "b1", title: "Multi tool: six fixes", caption: "One multi tool covers most roadside fixes. Here are the six we use most. #bikerepair #gravelbike", hook: "One tool. Six fixes. Fits in a jersey pocket.", used: ["positioning"] },
       { platform: "instagram", pillar: "b3", title: "Meet the new mechanic", caption: "Say hi to our newest mechanic. Ask for a same-day tune-up and you might meet in person.", hook: "", used: ["offers"] },
     ],
-    glow: [
-      { platform: "tiktok", pillar: "g4", title: "Micellar water: enough on its own?", caption: "Micellar water removes light makeup well. Wearing SPF and long-wear foundation? Follow with a cleanser. Not sponsored. #skincaretips", hook: "Micellar water isn't a full cleanse. Here's when it is.", used: ["avoid", "voice"] },
-      { platform: "instagram", pillar: "g2", title: "Empties: what I'd rebuy", caption: "Five empties this month. Two I'd rebuy, three I wouldn't. Prices and reasons in the slides. Bought all five myself.", hook: "Five empties. I'd rebuy two.", used: ["offers", "voice"] },
-      { platform: "tiktok", pillar: "g1", title: "Hooded eyes: soft glam in 5 steps", caption: "Soft glam for hooded eyes in five steps. Every product is linked in my bio. Not sponsored.", hook: "Hooded eyes? Skip the crease. Do this.", used: ["persona"] },
+    fuel: [
+      { platform: "tiktok", pillar: "f1", title: "Deadlift: the setup in three cues", caption: "Bar over midfoot. Shins to the bar. Chest up, then push the floor away. Save this for your next session. #deadliftform #strengthtraining", hook: "Three cues fixed my clients' deadlifts.", used: ["persona", "worked"] },
+      { platform: "instagram", pillar: "f2", title: "High-protein breakfast, three ways", caption: "Three breakfasts, ten minutes or less, all over 25 grams of protein. Recipes in the slides. Save it for Monday.", hook: "", used: ["offers", "worked"] },
+      { platform: "instagram", pillar: "f3", title: "20-minute kettlebell session", caption: "One kettlebell, 20 minutes, five moves. Beginner friendly. Full plan in the free 4-week program, link in bio.", hook: "", used: ["offers", "persona"] },
     ],
-    lumen: [
-      { platform: "tiktok", pillar: "l1", title: "Barrier cream: who it's for", caption: "Dry, sensitive skin that feels tight by evening? That's who our barrier cream is for. Patch test first. #sensitiveskin", hook: "Who actually needs a barrier cream?", used: ["offers", "avoid"] },
-      { platform: "instagram", pillar: "l2", title: "Customer story: going fragrance-free", caption: "Why one customer switched to a fragrance-free routine, in her words. Shared with her permission.", hook: "", used: ["worked", "avoid"] },
-      { platform: "linkedin", pillar: "l3", title: "Lab tour, part two", caption: "Part two of our lab tour: the stability test every batch goes through before it ships.", hook: "", used: ["positioning"] },
+    ridgeline: [
+      { platform: "tiktok", pillar: "r1", title: "Rain jacket or rain shell?", caption: "A rain jacket has a lining. A shell doesn't, so you layer under it. Here's how to pick for your next hike. #hikinggear", hook: "You might be wearing the wrong rain layer.", used: ["persona", "avoid"] },
+      { platform: "instagram", pillar: "r2", title: "Customer trip: first night out", caption: "A first backpacking trip, in the hiker's own words. Shared with permission. What should first-timers know? Tell us below.", hook: "", used: ["worked", "persona"] },
+      { platform: "linkedin", pillar: "r3", title: "Inside the repair bench", caption: "Every pack we sell comes with free repairs for life. Here's what our repair team fixed last month, and what it taught our designers.", hook: "", used: ["offers", "positioning"] },
     ],
   };
 
   const ROLES = {
-    creator: { name: "creator", label: "Accounts", approvals: false, brands: ["glow"], banner: "Demo: a sample beauty creator with example data. Change anything. It stays in your browser." },
-    business: { name: "small business", label: "Brands", approvals: false, brands: ["cafe"], banner: "Demo: a sample coffee shop with example data. Change anything. It stays in your browser." },
-    inhouse: { name: "in-house team", label: "Brands", approvals: true, brands: ["lumen"], banner: "Demo: a sample skincare brand's team with example data. Change anything. It stays in your browser." },
-    agency: { name: "agency", label: "Clients", approvals: true, brands: ["cafe", "bikes", "glow"], banner: "Demo: three sample clients with example data. Open All clients to see them side by side. Changes stay in your browser." },
+    creator: { name: "creator", label: "Accounts", approvals: false, brands: ["fuel"], banner: "Demo: a sample fitness creator with example data and stock photos. Change anything. It stays in your browser." },
+    business: { name: "small business", label: "Brands", approvals: false, brands: ["cafe"], banner: "Demo: a sample coffee shop with example data and stock photos. Change anything. It stays in your browser." },
+    inhouse: { name: "in-house team", label: "Brands", approvals: true, brands: ["ridgeline"], banner: "Demo: a sample outdoor gear brand's team with example data and stock photos. Change anything. It stays in your browser." },
+    agency: { name: "agency", label: "Clients", approvals: true, brands: ["cafe", "bikes", "fuel"], banner: "Demo: three sample clients with example data and stock photos. Open All clients to see them side by side. Changes stay in your browser." },
   };
   const R = ROLES[role] || ROLES.business;
 
-  /* Simple typographic graphics so the feed grid has something to show. Labeled as samples. */
-  const COLORS = ["#E0675A", "#3E8ED0", "#4DA36B", "#D69A2C", "#9A6BC8", "#D26C9C"];
-  function tile(title, color, handle, tall) {
-    try {
-      const w = 540, hgt = tall ? 960 : 675; const c = document.createElement("canvas"); c.width = w; c.height = hgt;
-      const g = c.getContext("2d"); g.fillStyle = color; g.fillRect(0, 0, w, hgt);
-      g.fillStyle = "rgba(255,255,255,.9)"; g.font = "600 22px Inter, system-ui, sans-serif"; g.fillText("SAMPLE GRAPHIC", 40, 60);
-      g.font = "700 46px Inter, system-ui, sans-serif"; g.fillStyle = "#fff";
-      const words = title.split(" "); let line = "", y = tall ? 380 : 240; const lines = [];
-      for (const wd of words) { const t = line ? line + " " + wd : wd; if (g.measureText(t).width > w - 80) { lines.push(line); line = wd; } else line = t; }
-      lines.push(line); lines.slice(0, 5).forEach((l) => { g.fillText(l, 40, y); y += 58; });
-      g.font = "500 22px Inter, system-ui, sans-serif"; g.fillText("@" + handle, 40, hgt - 40);
-      return c.toDataURL("image/jpeg", 0.8);
-    } catch (e) { return ""; }
-  }
-  function withMedia(list, brands) {
+  /* Photos for the sample posts: free-license stock from Pexels, linked (not copied) and credited in the page.
+     Each brand maps post ids to a Pexels photo id. Sizes follow Instagram's 4:5 and TikTok's 9:16. */
+  const PHOTO = { cf1: 33650320, cf2: 27429806, cf3: 40408024, cf4: 459489, cf5: 29516134, cf6: 34686217, cf9: 30427444,
+    bk1: 10263879, bk2: 33723004, bk3: 5803350, bk5: 34185192,
+    fu1: 38615519, fu2: 1640771, fu3: 13863727, fu4: 12890879, fu5: 1640775, fu6: 14466951, fu7: 3764533,
+    rg1: 10772123, rg2: 2526025, rg4: 18266098, rg5: 19187316 };
+  function withMedia(list) {
     return list.map((it) => {
-      if (it.status === "idea" || !["instagram", "tiktok", "facebook"].includes(it.platform)) return it;
-      const br = brands.find((b) => b.id === it.brand); const pi = br ? br.pillars.findIndex((p) => p.id === it.pillar) : 0;
-      const tall = it.platform === "tiktok"; const url = tile(it.title, COLORS[Math.max(0, pi) % COLORS.length], (br ? br.name : "brand").toLowerCase().replace(/[^a-z0-9]+/g, ""), tall);
-      if (!url) return it;
-      return Object.assign({}, it, { media: [{ kind: "image", url, name: "sample.jpg", type: "image/jpeg", size: 60000, w: 540, h: tall ? 960 : 675, alt: "Sample graphic with the post title" }] });
+      const id = PHOTO[it.id];
+      if (!id || it.status === "idea" || !["instagram", "tiktok", "facebook"].includes(it.platform)) return it;
+      const tall = it.platform === "tiktok"; const w = tall ? 540 : 720, hh = tall ? 960 : 900;
+      return Object.assign({}, it, { media: [{ kind: "image", url: px(id, w, hh), name: "pexels-" + id + ".jpg", type: "image/jpeg", size: 90000, w, h: hh, alt: it.title, credit: "Pexels photo " + id, creditUrl: "https://www.pexels.com/photo/" + id + "/" }] });
     });
+  }
+  /* Example post history: fills each network's post count for the last 30 days so Home can chart it.
+     The named posts keep their numbers; the rest of the network total is spread across the others. Example data. */
+  const FORMATS = { instagram: ["Carousel", "Photo", "Reel"], tiktok: ["Video"], facebook: ["Photo", "Link"], linkedin: ["Text", "Document"] };
+  const POOL = {
+    cafe: { titles: ["Morning pour-over", "New mugs on the shelf", "Rainy day, warm seats", "Sourdough Friday", "Weekend hours", "The cortado, explained", "Window seat view", "Pumpkin bread is back", "Barista pick of the week", "Thank you, regulars"], photos: [5461657, 2101154, 14131856, 13743229, 10752710, 34255748, 31851151, 12528178, 9510492, 4921263], day: [0.9, 0.8, 0.9, 1, 1.1, 1.5, 1.2] },
+    bikes: { titles: ["Gravel loop of the week", "Brake pads: when to swap", "Shop ride Sunday", "New stock: winter gloves", "Tubeless setup in a minute", "Commuter lights that last", "Trail report", "Clean your drivetrain", "Customer build", "Saddle height, quickly"], photos: [13799226, 14367211, 8926744, 35305055, 5808010, 33199524, 31452612, 13122870, 132682, 25083277], day: [0.8, 0.8, 0.9, 1, 1, 1.3, 1.5] },
+    fuel: { titles: ["Squat depth, quickly", "Three lunches, one tray", "Rest day walk", "Push-up progressions", "Grocery list for the week", "Hip hinge drill", "Overnight oats, high protein", "Five-minute warm-up", "Form check Friday", "Coffee before lifting?", "Week one recap", "Protein on a budget"], photos: [4853280, 7674500, 34797811, 13822300, 30635714, 40105328, 6414288, 2780318, 38641856, 10942689, 7242893, 36115189], day: [1.5, 1.2, 1, 1, 0.9, 0.8, 1.1] },
+    ridgeline: { titles: ["Trail of the week", "Care tip: wash your shell", "First backpacking trip?", "Staff pick: the 28L pack", "Layering, simplified", "Sunrise from camp", "Repair bench Friday", "Boots: break them in", "Fall colors loop", "Leave no trace, quickly", "Inside the warehouse", "What's in our first-aid kit"], photos: [30829443, 27611774, 9187307, 6395044, 18337761, 20471945, 8220243, 12220945, 35746663, 38532904, 34207692, 4273239], day: [0.9, 0.9, 1.1, 1.5, 1.2, 0.9, 0.8] },
+  };
+  function history(key, A) {
+    const pool = POOL[key]; if (!pool || !A) return A;
+    const out = []; let pi = 0;
+    A.networks.forEach((n, ni) => {
+      const fixed = A.posts.filter((p) => p.platform === n.platform).map((p) => { const it = (ITEMS[key] || []).find((x) => x.title === p.title); return Object.assign({ format: FORMATS[n.platform][0], img: it && PHOTO[it.id] ? px(PHOTO[it.id], 160, 160) : "" }, p); });
+      const total = n.metrics.engagements || 0, count = n.metrics.posts || 0;
+      const rest = Math.max(0, count - fixed.length); const left = Math.max(0, total - fixed.reduce((s, p) => s + p.engagements, 0));
+      const taken = new Set(fixed.map((p) => p.date)); const gen = [];
+      for (let i = 0; i < rest; i++) {
+        let d = -1 - Math.round((i + 0.5) * 29 / rest) - ni; let date = iso(d);
+        while (taken.has(date) && d > -30) { d -= 1; date = iso(d); } taken.add(date);
+        const dow = (new Date(date + "T12:00:00").getDay() + 6) % 7;
+        const wgt = pool.day[dow] * (0.75 + ((i * 37 + ni * 11) % 10) / 20);
+        const fmts = FORMATS[n.platform];
+        gen.push({ platform: n.platform, date, title: pool.titles[pi % pool.titles.length], format: fmts[i % fmts.length], img: px(pool.photos[pi % pool.photos.length], 160, 160), w: wgt }); pi++;
+      }
+      const sw = gen.reduce((s, g) => s + g.w, 0) || 1; let acc = 0;
+      gen.forEach((g, k) => { g.engagements = k === gen.length - 1 ? left - acc : Math.round(left * g.w / sw); acc += g.engagements; delete g.w; });
+      if (n.metrics.impressions) { const all = fixed.concat(gen); const known = fixed.reduce((s, p) => s + (p.impressions || 0), 0); const engLeft = gen.reduce((s, g) => s + g.engagements, 0) || 1; gen.forEach((g) => { g.impressions = Math.round((n.metrics.impressions - known) * g.engagements / engLeft); }); }
+      out.push(...fixed, ...gen);
+    });
+    A.posts = out.sort((a, b) => b.date.localeCompare(a.date));
+    return A;
   }
 
   window.CC_DEMO = {
-    role, version: 5, storageKey: "cc-demo-" + role, bannerText: R.banner,
+    role, version: 6, storageKey: "cc-demo-" + role, bannerText: R.banner,
     seed: () => {
       const brands = R.brands.map((k) => Object.assign(JSON.parse(JSON.stringify(BR[k])), { approvals: !!R.approvals }));
       /* Example follower history: four monthly pulls ending today. */
-      brands.forEach((b) => { const nets = b.analytics?.networks || []; b.history = [[-90, 0.93], [-60, 0.955], [-30, 0.98], [0, 1]].map(([d, f]) => ({ date: iso(d), example: true, nets: nets.map((n) => ({ platform: n.platform, followers: Math.round(n.followers * f), engagements: null })) })); });
+      brands.forEach((b) => { b.analytics = history(b.id, b.analytics); const nets = b.analytics?.networks || []; b.history = [[-90, 0.93], [-60, 0.955], [-30, 0.98], [0, 1]].map(([d, f]) => ({ date: iso(d), example: true, nets: nets.map((n) => ({ platform: n.platform, followers: Math.round(n.followers * f), engagements: null })) })); });
       const list = R.brands.flatMap((k) => ITEMS[k].map((x) => JSON.parse(JSON.stringify(x))))
         .map((x) => (x.status === "review" && !R.approvals ? Object.assign(x, { status: "drafting", reviewer: "", reviewSince: "" }) : x));
       return { settings: { activeBrand: R.brands[0], label: R.label, brands }, items: withMedia(list, brands) };
@@ -583,6 +760,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     repurpose: (brandId) => REP[brandId] || [],
     suggestions: (brandId) => JSON.parse(JSON.stringify(SUG[brandId] || [])),
     week: (brandId) => JSON.parse(JSON.stringify(WEEK[brandId] || [])),
+    industry: (brandId) => IND[brandId] ? { asOf: "2026-12-04", tool: "vidIQ outlier search", posts: JSON.parse(JSON.stringify(IND[brandId])) } : null,
   };
 })();
 </script><script id="cc-app">(() => {
@@ -634,12 +812,14 @@ const plat = (id) => PLATFORMS.find((p) => p.id === id) || { id, name: id || "Un
 const PILLAR_COLORS = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)", "var(--p6)"];
 const ROUTES = [
   { id: "overview", name: "Overview" },
-  { id: "planner", name: "Planner" },
-  { id: "brief", name: "Brief" },
-  { id: "ideas", name: "Ideas" },
-  { id: "repurposer", name: "Repurposer" },
-  { id: "analyst", name: "Analytics" },
-  { id: "setup", name: "Settings" },
+  { id: "home", name: "Home", group: "Results" },
+  { id: "analyst", name: "Analytics", group: "Results" },
+  { id: "planner", name: "Planner", group: "Content" },
+  { id: "ideas", name: "Ideas", group: "Content" },
+  { id: "repurposer", name: "Repurposer", group: "Content" },
+  { id: "brief", name: "Brief", group: "Brand" },
+  { id: "brandkit", name: "Brand kit", group: "Brand" },
+  { id: "setup", name: "Settings", group: "Brand" },
 ];
 const BANNED_DEFAULT = ["elevate", "unlock", "leverage", "seamless", "game-changer", "delve"];
 
@@ -698,7 +878,7 @@ const S = {
   mode: "loading",            // loading | owner | tour
   db: null, user: null, sample: null, artifact: null,
   base: "", settings: null, allItems: [], loaded: false, slow: false,
-  route: "planner", editing: null, suggestions: [],
+  route: "home", editing: null, suggestions: [],
   rp: { source: "", paste: "", want: {}, carousel: true, busy: false, result: null, error: "" },
   ideaBusy: false, ideaError: "",
   mc: { busy: false, step: "", error: "" },
@@ -733,7 +913,7 @@ function pillarColor(id) { const i = pillars().findIndex((p) => p.id === id); re
 const brandPlatforms = () => (brand()?.platforms?.length ? brand().platforms : ["linkedin", "instagram"]);
 
 /* ---------- routing ---------- */
-function readRoute() { const r = (location.hash || "").slice(1); S.route = ROUTES.some((x) => x.id === r) ? r : "planner"; }
+function readRoute() { const r = (location.hash || "").slice(1); S.route = ROUTES.some((x) => x.id === r) ? r : "home"; }
 function openBrand(id, route) { const next = Object.assign(clone(S.settings), { activeBrand: id }); S.settings.activeBrand = id; saveSettings(next); if (route) location.hash = "#" + route; render(); }
 window.addEventListener("hashchange", () => { readRoute(); render(); });
 
@@ -852,6 +1032,7 @@ async function patchBrand(patch) {
 /* ---------- render ---------- */
 function render() {
   const app = document.getElementById("app");
+  try { applyTheme(brand()); } catch (e) { /* theme is optional */ }
   const focusId = document.activeElement?.id;
   const y = window.scrollY;
   app.replaceChildren(...[
@@ -861,6 +1042,7 @@ function render() {
     S.editing ? editor() : null,
     S.send ? sendSheet() : null,
     S.report ? reportSheet() : null,
+    S.audit ? auditSheet() : null,
   ].filter(Boolean));
   if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
   window.scrollTo(0, y);
@@ -878,9 +1060,10 @@ function navItems() {
   const counts = { planner: it.filter((i) => i.status !== "idea" && i.status !== "posted").length, ideas: it.filter((i) => i.status === "idea").length };
   const att = attention().length;
   const multi = allBrands().length > 1;
-  return ROUTES.filter((r) => (r.id !== "setup" || canEdit()) && (r.id !== "overview" || multi)).map((r) => h("a", { href: "#" + r.id, "aria-current": S.route === r.id ? "page" : null },
+  let grp = "";
+  return ROUTES.filter((r) => ((r.id !== "setup" && r.id !== "brandkit") || canEdit()) && (r.id !== "overview" || multi)).map((r) => [r.group && r.group !== grp ? h("span", { class: "nav-group", "aria-hidden": "true" }, (grp = r.group)) : null, h("a", { href: "#" + r.id, "aria-current": S.route === r.id ? "page" : null },
     h("span", null, r.id === "overview" ? "All " + brandWord().toLowerCase() : r.name),
-    r.id === "planner" && att ? h("small", { class: "num badge-warn", title: att + " things need attention" }, att) : counts[r.id] ? h("small", { class: "num" }, counts[r.id]) : null));
+    r.id === "planner" && att ? h("small", { class: "num badge-warn", title: att + " things need attention" }, att) : counts[r.id] ? h("small", { class: "num" }, counts[r.id]) : null)]);
 }
 function brandSwitch(id) {
   const brands = canEdit() ? S.settings?.brands || [] : [];
@@ -914,7 +1097,7 @@ function sidebar() {
   if (S.mode === "tour" && KIT_URL) foot.push(h("a", { class: "btn btn-sm", href: KIT_URL, target: "_blank", rel: "noopener" }, "Build your own"));
   foot.push(h("span", null, "Made by Angel Phommachan"));
   return h("aside", { class: "side", "aria-label": "Workspace" },
-    h("div", { class: "ws" }, h("span", { class: "ws-icon", "aria-hidden": "true" }, (b?.name || "C").trim().charAt(0).toUpperCase()),
+    h("div", { class: "ws" }, brandMark(b),
       h("div", { style: "min-width:0" }, h("div", { class: "ws-name" }, b?.name || "Command center"), statusEl())),
     brandList(),
     h("nav", { class: "nav", "aria-label": "Pages" }, navItems()),
@@ -941,9 +1124,9 @@ function station() {
   if (S.mode === "owner" && !S.loaded) return h("p", { class: "muted" }, S.slow ? "Your saved data hasn't loaded yet. This page keeps trying; check your connection." : "Loading your plan…");
   if (S.mode === "owner" && !brand()) return firstRun();
   if (S.mode !== "owner" && !SNAP) return h("div", { class: "panel" }, h("h2", null, "Nothing to show yet"), h("p", null, "A read-only copy of this command center hasn't been published yet."));
-  if (S.route === "setup" && !canEdit()) return planner();
+  if ((S.route === "setup" || S.route === "brandkit") && !canEdit()) return home();
   if (S.route === "overview" && allBrands().length < 2) return planner();
-  return ({ overview, planner, brief, ideas, repurposer, analyst, setup })[S.route]();
+  return ({ overview, home, planner, brief, brandkit, ideas, repurposer, analyst, setup })[S.route]();
 }
 
 function stationHead(title, blurb, actions) {
@@ -1000,6 +1183,464 @@ function attention(bArg) {
   const three = Date.now() - 3 * 864e5;
   it.filter((i) => i.status === "review" && i.reviewSince && Date.parse(i.reviewSince) < three).forEach((i) => out.push({ kind: "review", text: "“" + i.title + "” has waited " + Math.floor((Date.now() - Date.parse(i.reviewSince)) / 864e5) + " days for review" + (i.reviewer ? " by " + i.reviewer : "") + ".", item: i }));
   return out;
+}
+
+/* ---------- Brand kit: logo, colors, fonts, corners. Applies to the whole workspace, per brand. ---------- */
+/* Colors are generated from one or two brand colors, the way Canva's color themes work: pick a palette, then
+   Shuffle to rotate which color goes where. Text colors are checked for contrast before they're used. */
+const FONTS = [
+  { id: "inter", name: "Inter", head: "Inter", body: "Inter", q: "Inter:wght@400;500;600;700" },
+  { id: "dmsans", name: "DM Sans", head: "DM Sans", body: "DM Sans", q: "DM+Sans:wght@400;500;600;700" },
+  { id: "manrope", name: "Manrope", head: "Manrope", body: "Manrope", q: "Manrope:wght@400;500;600;700" },
+  { id: "poppins", name: "Poppins", head: "Poppins", body: "Poppins", q: "Poppins:wght@400;500;600;700" },
+  { id: "space", name: "Space Grotesk + Inter", head: "Space Grotesk", body: "Inter", q: "Space+Grotesk:wght@500;600;700" },
+  { id: "fraunces", name: "Fraunces + Inter", head: "Fraunces", body: "Inter", q: "Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700" },
+  { id: "playfair", name: "Playfair + Inter", head: "Playfair Display", body: "Inter", q: "Playfair+Display:wght@500;600;700" },
+];
+const CORNERS = [{ id: "soft", name: "Soft", r: 6, r2: 10 }, { id: "round", name: "Round", r: 10, r2: 18 }, { id: "sharp", name: "Sharp", r: 2, r2: 3 }];
+const BASES = [{ id: "white", name: "White", side: "#F7F7F5", bg: "#FFFFFF" }, { id: "warm", name: "Warm", side: "#F6F2EC", bg: "#FFFDF9" }, { id: "cool", name: "Cool", side: "#F2F5F8", bg: "#FCFDFE" }];
+
+function hexToHsl(hex) {
+  let m = /^#?([0-9a-f]{6})$/i.exec(hex || ""); if (!m) return { h: 210, s: 75, l: 52 };
+  const n = parseInt(m[1], 16); let r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b); let h = 0, s = 0; const l = (mx + mn) / 2;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return { h, s: s * 100, l: l * 100 };
+}
+function hsl(h, s, l) {
+  h = ((h % 360) + 360) % 360; s = Math.max(0, Math.min(100, s)) / 100; l = Math.max(0, Math.min(100, l)) / 100;
+  const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))))).toString(16).padStart(2, "0");
+  return "#" + f(0) + f(8) + f(4);
+}
+function lum(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); }
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+/* Darken (or lighten) a color until it reads on the given ground at 4.5:1. */
+function readable(hex, ground, dir) { const c = hexToHsl(hex); let l = c.l; for (let i = 0; i < 40; i++) { const t = hsl(c.h, c.s, l); if (contrast(t, ground) >= 4.5) return t; l += dir === "up" ? 2 : -2; } return dir === "up" ? "#FFFFFF" : "#111111"; }
+
+/* Eight palettes built from the brand's colors. Each is four colors; Shuffle rotates their roles. */
+function variations(t) {
+  const p = hexToHsl(t.primary || "#2383E2"), q = hexToHsl(t.secondary || hsl(p.h + 180, p.s, p.l));
+  const S = Math.max(35, p.s);
+  return [
+    { id: "brand", name: "Your colors", c: [t.primary, t.secondary || hsl(q.h, q.s, q.l), hsl(p.h, S * .5, 82), hsl(q.h, q.s * .5, 86)] },
+    { id: "mono", name: "One color", c: [hsl(p.h, S, 42), hsl(p.h, S * .8, 28), hsl(p.h, S * .6, 70), hsl(p.h, S * .5, 86)] },
+    { id: "analog", name: "Neighbors", c: [hsl(p.h, S, 45), hsl(p.h + 30, S, 45), hsl(p.h - 30, S * .8, 60), hsl(p.h + 15, S * .5, 84)] },
+    { id: "comp", name: "Opposites", c: [hsl(p.h, S, 44), hsl(p.h + 180, S * .9, 50), hsl(p.h, S * .5, 82), hsl(p.h + 180, S * .4, 85)] },
+    { id: "split", name: "Split", c: [hsl(p.h, S, 44), hsl(p.h + 150, S * .8, 48), hsl(p.h + 210, S * .8, 55), hsl(p.h, S * .4, 86)] },
+    { id: "triad", name: "Three-way", c: [hsl(p.h, S, 45), hsl(p.h + 120, S * .8, 42), hsl(p.h + 240, S * .8, 55), hsl(p.h + 60, S * .5, 85)] },
+    { id: "earth", name: "Muted", c: [hsl(p.h, S * .45, 40), hsl(p.h + 25, S * .35, 52), hsl(p.h - 20, S * .25, 70), hsl(p.h + 10, S * .2, 86)] },
+    { id: "bold", name: "Bold", c: [hsl(p.h, Math.min(95, S + 20), 48), hsl(p.h + 160, 90, 52), hsl(p.h + 40, 95, 60), hsl(p.h, 30, 14)] },
+  ];
+}
+function themeRoles(t) {
+  const pal = (t.palette && t.palette.length ? t.palette : variations(t)[0].c).filter(Boolean);
+  const k = t.shift || 0; const at = (i) => pal[(i + k) % pal.length];
+  const base = BASES.find((x) => x.id === t.base) || BASES[0];
+  const acc = at(0); const accText = readable(acc, base.bg, "down");
+  const heroSrc = hexToHsl(at(1));
+  return { acc, accText, accInk: contrast(acc, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#111111", hero: hsl(heroSrc.h, Math.min(heroSrc.s, 70), 22), heroDark: hsl(heroSrc.h, Math.min(heroSrc.s, 60), 26),
+    tiles: [0, 1, 2, 3].map((i) => { const c = hexToHsl(at(i)); return { light: hsl(c.h, Math.min(c.s, 70), 93), dark: hsl(c.h, Math.min(c.s, 40), 19) }; }),
+    side: base.side, bg: base.bg, accDark: readable(acc, "#191919", "up"), pal };
+}
+let THEME_SIG = "";
+function applyTheme(b) {
+  const t = (S.kitPreview && S.kitPreview.id === b?.id ? S.kitPreview.theme : b?.theme) || null;
+  const sig = JSON.stringify(t || {});
+  if (sig === THEME_SIG) return; THEME_SIG = sig;
+  let el = document.getElementById("cc-theme"); if (!el) { el = document.createElement("style"); el.id = "cc-theme"; document.head.append(el); }
+  if (!t) { el.textContent = ""; return; }
+  const font = FONTS.find((f) => f.id === t.font) || FONTS[0]; const cor = CORNERS.find((c) => c.id === t.corners) || CORNERS[0];
+  loadFont(font);
+  const R = t.primary ? themeRoles(t) : null;
+  const common = '--font: "' + font.body + '", ui-sans-serif, system-ui, sans-serif; --font-head: "' + font.head + '", ui-sans-serif, system-ui, sans-serif; --r: ' + cor.r + "px; --r2: " + cor.r2 + "px;";
+  const light = R ? "--accent:" + R.acc + ";--accent-ink:" + R.accInk + ";--accent-text:" + R.accText + ";--side:" + R.side + ";--bg:" + R.bg + ";--hero:" + R.hero + ";" + R.tiles.map((x, i) => "--k" + (i + 1) + ":" + x.light).join(";") + ";" : "";
+  const dark = R ? "--accent:" + R.accDark + ";--accent-ink:#111111;--accent-text:" + R.accDark + ";--hero:" + R.heroDark + ";" + R.tiles.map((x, i) => "--k" + (i + 1) + ":" + x.dark).join(";") + ";" : "";
+  el.textContent = ":root{" + common + light + "}" + (dark ? '@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){' + dark + '}}:root[data-theme="dark"]{' + dark + "}" : "");
+}
+const FONT_LOADED = new Set(["inter"]);
+function loadFont(f) {
+  if (!f || FONT_LOADED.has(f.id)) return; FONT_LOADED.add(f.id);
+  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + f.q + "&display=swap"; document.head.append(l);
+}
+function brandMark(b, cls) {
+  const t = b?.theme || {};
+  if (t.logo) return h("img", { class: (cls || "ws-icon") + " ws-logo", src: t.logo, alt: "" });
+  return h("span", { class: cls || "ws-icon", "aria-hidden": "true" }, (b?.name || "C").trim().charAt(0).toUpperCase());
+}
+let KIT_TIMER = null;
+function kitSet(patch) {
+  const b = brand(); const cur = Object.assign({ primary: "", secondary: "", base: "white", font: "inter", corners: "soft", palette: null, shift: 0, logo: "" }, b.theme || {});
+  const next = Object.assign(cur, patch);
+  b.theme = next; render();
+  clearTimeout(KIT_TIMER); KIT_TIMER = setTimeout(() => patchBrand({ theme: clone(b.theme) }), 500);
+}
+async function readLogo(f) {
+  if (!/^image\//.test(f.type)) throw { friendly: "Use a PNG, JPG, or SVG." };
+  const url = URL.createObjectURL(f);
+  try {
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const s = 160 / Math.max(img.naturalWidth || 160, img.naturalHeight || 160);
+    const c = document.createElement("canvas"); c.width = Math.max(1, Math.round((img.naturalWidth || 160) * Math.min(1, s))); c.height = Math.max(1, Math.round((img.naturalHeight || 160) * Math.min(1, s)));
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/png");
+  } finally { URL.revokeObjectURL(url); }
+}
+
+function brandkit() {
+  const b = brand(); const t = Object.assign({ primary: "", secondary: "", base: "white", font: "inter", corners: "soft", shift: 0 }, b.theme || {});
+  FONTS.forEach(loadFont);
+  const vars = variations(Object.assign({}, t, { primary: t.primary || "#2383E2" }));
+  const curPal = JSON.stringify(t.palette || null);
+  const fileIn = h("input", { type: "file", id: "kit-logo", accept: "image/png,image/jpeg,image/svg+xml,image/webp", style: "display:none", onchange: async (ev) => {
+    const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    try { kitSet({ logo: await readLogo(f) }); toast("Logo added"); } catch (e) { toast(e && e.friendly ? e.friendly : "Couldn't read that image."); }
+  } });
+  const colorField = (key, label, fallback) => h("div", { class: "field kit-color" }, h("label", { for: "kit-" + key }, label),
+    h("div", { class: "row", style: "gap:8px;flex-wrap:nowrap" },
+      h("input", { type: "color", id: "kit-" + key, value: t[key] || fallback, onchange: (e) => kitSet({ [key]: e.target.value, palette: null, shift: 0 }) }),
+      h("input", { type: "text", "aria-label": label + " hex", value: t[key] || "", placeholder: fallback, maxlength: "7", style: "width:100px", onchange: (e) => { const v = e.target.value.trim(); if (/^#?[0-9a-f]{6}$/i.test(v)) kitSet({ [key]: v.startsWith("#") ? v : "#" + v, palette: null, shift: 0 }); else toast("Use a 6-digit hex like #2383E2"); } })));
+  const sample = items().find((i) => (i.media || []).some((m) => m.kind === "image"));
+  const sampleImg = sample ? sample.media.find((m) => m.kind === "image") : null;
+  const handle = (b.name || "brand").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  return [
+    stationHead("Brand kit", "Your logo, colors, and fonts. The whole workspace changes as you edit, so you can try looks the way you would in Canva. Each " + oneWord() + " keeps its own kit."),
+    h("div", { class: "kit-grid" },
+      h("div", { class: "kit-controls" },
+        h("section", { class: "panel" }, h("h2", null, "Logo"),
+          h("div", { class: "row", style: "gap:14px" }, h("div", { class: "kit-logo" }, brandMark(b, "kit-logo-mark")),
+            h("div", { class: "row" }, h("button", { class: "btn btn-sm", type: "button", onclick: () => fileIn.click() }, t.logo ? "Replace" : "Upload logo"), t.logo ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => kitSet({ logo: "" }) }, "Remove") : null, fileIn)),
+          h("p", { class: "note" }, "PNG, JPG, or SVG. Square works best. It's resized to 160 pixels and shows in the sidebar and post previews.")),
+        h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Colors"), t.primary ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => kitSet({ primary: "", secondary: "", palette: null, shift: 0 }) }, "Back to neutral") : null),
+          h("div", { class: "fields-3" }, colorField("primary", "Main color", "#2383E2"), colorField("secondary", "Second color", "#E0675A"),
+            h("div", { class: "field" }, h("label", { for: "kit-base" }, "Background"), h("select", { id: "kit-base", onchange: (e) => kitSet({ base: e.target.value }) }, BASES.map((x) => h("option", { value: x.id, selected: t.base === x.id }, x.name))))),
+          h("div", { class: "panel-h" }, h("h3", null, "Try color combinations"),
+            h("button", { class: "btn btn-sm", type: "button", disabled: !t.primary, title: t.primary ? "" : "Pick a main color first", onclick: () => kitSet({ shift: ((t.shift || 0) + 1) % 4, palette: t.palette || vars[0].c }) }, "Shuffle")),
+          t.primary ? null : h("p", { class: "note" }, "Pick a main color to see combinations. Until then the workspace stays neutral."),
+          h("div", { class: "swatches" }, vars.map((v) => {
+            const on = curPal === JSON.stringify(v.c) || (!t.palette && v.id === "brand" && t.primary);
+            return h("button", { type: "button", class: "swatch" + (on ? " on" : ""), "aria-pressed": on ? "true" : "false", disabled: !t.primary, onclick: () => kitSet({ palette: v.c, shift: on ? ((t.shift || 0) + 1) % 4 : 0 }) },
+              h("span", { class: "sw-strip" }, v.c.map((c) => h("i", { style: "background:" + c }))), h("span", { class: "sw-name" }, v.name));
+          })),
+          h("p", { class: "note" }, "Click a combination to use it. Click it again, or press Shuffle, to swap which color goes where. Button and link colors are adjusted until they pass the 4.5 to 1 contrast check for readable text.")),
+        h("section", { class: "panel" }, h("h2", null, "Fonts"),
+          h("div", { class: "font-grid" }, FONTS.map((f) => h("button", { type: "button", class: "font-card" + ((t.font || "inter") === f.id ? " on" : ""), "aria-pressed": (t.font || "inter") === f.id ? "true" : "false", onclick: () => kitSet({ font: f.id }) },
+            h("span", { class: "fc-head", style: "font-family:'" + f.head + "',sans-serif" }, "Good morning"), h("span", { class: "fc-body", style: "font-family:'" + f.body + "',sans-serif" }, f.name))))),
+        h("section", { class: "panel" }, h("h2", null, "Corners"),
+          h("div", { class: "seg", role: "group", "aria-label": "Corners" }, CORNERS.map((c) => h("button", { type: "button", "aria-pressed": (t.corners || "soft") === c.id ? "true" : "false", onclick: () => kitSet({ corners: c.id }) }, c.name))))),
+      h("aside", { class: "kit-preview", "aria-label": "Preview" },
+        h("div", { class: "label" }, "Preview"),
+        h("div", { class: "hero-bar" }, h("b", null, "Engagement is up this week."), h("span", null, "Your how-to posts lead.")),
+        h("div", { class: "kpi-row mini" }, ["Engagements", "Per post", "Followers"].map((l, i) => h("div", { class: "ktile k" + (i + 1) }, h("span", { class: "label" }, l), h("span", { class: "v" }, ["1,240", "0.42%", "4,200"][i])))),
+        h("div", { class: "ig-card" },
+          h("div", { class: "ig-top" }, brandMark(b, "ig-av"), h("b", null, handle)),
+          sampleImg ? h("img", { src: sampleImg.url, alt: sampleImg.alt || "" }) : h("div", { class: "ig-ph" }, "Add a photo to a post to see it here"),
+          h("p", null, h("b", null, handle + " "), sample ? (sample.draft || sample.title) : "Your caption shows here.")),
+        h("div", { class: "row" }, h("button", { class: "btn", type: "button" }, "Primary button"), h("button", { class: "btn btn-ghost", type: "button" }, "Secondary")),
+        h("p", { class: "note" }, "The numbers in this preview are placeholders to show the style, not results."),
+        sampleImg && sampleImg.credit ? h("p", { class: "note" }, "Photo: ", h("a", { href: sampleImg.creditUrl, target: "_blank", rel: "noopener" }, sampleImg.credit)) : null)),
+  ];
+}
+
+/* ---------- UTM links: so visits from a post show up as social in Google Analytics ---------- */
+const slug = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
+function utmLink(e) {
+  const raw = (e.link || "").trim(); if (!raw) return "";
+  let u; try { u = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); } catch (err) { return ""; }
+  u.searchParams.set("utm_source", e.platform || "social");
+  u.searchParams.set("utm_medium", "social");
+  u.searchParams.set("utm_campaign", slug(e.campaign || pillarById(e.pillar)?.name || "always-on"));
+  u.searchParams.set("utm_content", slug(e.title) || "post");
+  return u.toString();
+}
+function utmField(e, ro) {
+  const out = h("input", { type: "text", id: "ed-utm", readonly: true, value: utmLink(e), "aria-label": "Tagged link", placeholder: "Add a link above" });
+  const upd = () => { out.value = utmLink(e); };
+  if (ro) return null;
+  return h("div", { class: "field utm" },
+    h("div", { class: "fields-3" },
+      h("div", { class: "field" }, h("label", { for: "ed-link" }, "Link in this post"), h("input", { id: "ed-link", type: "url", value: e.link || "", placeholder: "yoursite.com/page", oninput: (ev) => { e.link = ev.target.value; upd(); } })),
+      h("div", { class: "field" }, h("label", { for: "ed-camp" }, "Campaign"), h("input", { id: "ed-camp", type: "text", value: e.campaign || "", placeholder: pillarById(e.pillar)?.name || "always-on", oninput: (ev) => { e.campaign = ev.target.value; upd(); } }))),
+    h("div", { class: "row", style: "flex-wrap:nowrap" }, out, h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: (ev) => { if (out.value) copyText(out.value, ev.currentTarget); else toast("Add a link first"); } }, "Copy")),
+    h("span", { class: "note" }, "Use this tagged link in the post or your link-in-bio tool. Google Analytics then counts the visits under social, by platform and campaign."));
+}
+
+/* ---------- Home: the per-brand dashboard ---------- */
+const DOW = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const dowOf = (iso) => (new Date(iso + "T12:00:00").getDay() + 6) % 7;
+function postRateOf(p, nets) {
+  const n = nets.find((x) => x.platform === p.platform); if (!n || p.engagements == null) return null;
+  if (n.benchmark?.basis === "impressions") return p.impressions ? (p.engagements / p.impressions) * 100 : null;
+  return n.followers ? (p.engagements / n.followers) * 100 : null;
+}
+function vsMedian(rate, bm) {
+  if (rate == null || !bm) return null;
+  const r = rate / bm.rate;
+  return r >= 1.15 ? { cls: "st-posted", t: "Above median" } : r <= 0.85 ? { cls: "tag-ex", t: "Below median" } : { cls: "st-idea", t: "At median" };
+}
+function homeSearch() {
+  const box = h("div", { class: "hs-results", hidden: true });
+  const input = h("input", { type: "search", id: "home-search", placeholder: "Search posts and ideas", "aria-label": "Search posts and ideas", autocomplete: "off", oninput: (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) { box.hidden = true; return; }
+    const hits = items().filter((i) => (i.title + " " + (i.draft || "")).toLowerCase().includes(q)).slice(0, 6);
+    box.replaceChildren(...(hits.length ? hits.map((i) => h("button", { type: "button", onclick: () => openEditor(i) }, h("span", null, i.title), h("small", null, statusName(i.status) + " · " + plat(i.platform).name))) : [h("p", { class: "note" }, "No posts match.")]));
+    box.hidden = false;
+  } });
+  return h("div", { class: "home-search" }, input, box);
+}
+function lineChart(posts, nets, days) {
+  const W = 560, H = 190, pl = 34, pr = 10, pt = 10, pb = 26;
+  const t = todayISO(); const start = addDays(t, -days + 1);
+  const series = nets.map((n, ni) => { const v = Array(days).fill(0); posts.filter((p) => p.platform === n.platform && p.date >= start).forEach((p) => { const i = Math.round((new Date(p.date + "T12:00:00") - new Date(start + "T12:00:00")) / 864e5); if (i >= 0 && i < days) v[i] += p.engagements || 0; }); return { n, v, color: PILLAR_COLORS[ni % PILLAR_COLORS.length] }; });
+  const max = Math.max(1, ...series.flatMap((s) => s.v)); const nice = Math.ceil(max / Math.pow(10, Math.floor(Math.log10(max)))) * Math.pow(10, Math.floor(Math.log10(max)));
+  const x = (i) => pl + (i / (days - 1)) * (W - pl - pr), y = (v) => pt + (1 - v / nice) * (H - pt - pb);
+  let svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Engagements by day posted, last ' + days + ' days">';
+  [0, .5, 1].forEach((f) => { const yy = y(nice * f); svg += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line)"/><text x="' + (pl - 6) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="10" fill="var(--ink-2)">' + Math.round(nice * f).toLocaleString() + "</text>"; });
+  [0, Math.floor(days / 2), days - 1].forEach((i) => { svg += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? "start" : i === days - 1 ? "end" : "middle") + '" font-size="10" fill="var(--ink-2)">' + fmtDate(addDays(start, i)) + "</text>"; });
+  series.forEach((s) => {
+    const pts = s.v.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1));
+    svg += '<polyline fill="none" stroke="' + s.color + '" stroke-width="2" stroke-linejoin="round" points="' + pts.join(" ") + '"/>';
+    s.v.forEach((v, i) => { if (v) svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3" fill="' + s.color + '"><title>' + plat(s.n.platform).name + ", " + fmtDate(addDays(start, i)) + ": " + v + " engagements</title></circle>"; });
+  });
+  svg += "</svg>";
+  const wrap = h("div", { class: "chart" }); wrap.innerHTML = svg;
+  return [wrap, h("div", { class: "legend" }, series.map((s) => h("span", null, h("i", { style: "background:" + s.color }), plat(s.n.platform).name)))];
+}
+function bestDay(posts, nets) {
+  /* Each post's rate compared with its own network's average, so a TikTok video and an Instagram photo count fairly. */
+  const avg = {}; nets.forEach((n) => { const r = posts.filter((p) => p.platform === n.platform).map((p) => postRateOf(p, nets)).filter((v) => v != null); avg[n.platform] = r.length ? r.reduce((a, v) => a + v, 0) / r.length : null; });
+  const buckets = DOW.map(() => []);
+  posts.forEach((p) => { const r = postRateOf(p, nets); if (r == null || !avg[p.platform]) return; buckets[dowOf(p.date)].push(r / avg[p.platform]); });
+  const idx = buckets.map((b) => (b.length ? b.reduce((a, v) => a + v, 0) / b.length : null));
+  const known = idx.filter((v) => v != null); const max = Math.max(1, ...known);
+  const top = idx.indexOf(Math.max(...known));
+  return { idx, n: buckets.map((b) => b.length), top, max, total: posts.length };
+}
+function gauge(pct, label) {
+  const p = Math.max(0, Math.min(1, pct)); const r = 70, cx = 90, cy = 86; const a = Math.PI * (1 - p);
+  const ex = cx + r * Math.cos(a), ey = cy - r * Math.sin(a);
+  const svg = '<svg viewBox="0 0 180 100" role="img" aria-label="' + label + '"><path d="M20 86 A70 70 0 0 1 160 86" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>' + (p > 0 ? '<path d="M20 86 A70 70 0 0 1 ' + ex.toFixed(1) + " " + ey.toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>' : "") + '<text x="90" y="80" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink)">' + Math.round(p * 100) + "%</text></svg>";
+  const w = h("div", { class: "gauge" }); w.innerHTML = svg; return w;
+}
+function home() {
+  const b = brand(); const A = b.analytics; const nets = A?.networks || []; const t = todayISO();
+  const allPosts = A?.posts || []; const posts = allPosts.filter((p) => p.date >= addDays(t, -29));
+  const hr = new Date().getHours(); const hello = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const it = items(); const per = Number(b.postsPerWeek) || 0;
+  const eng = posts.reduce((a, p) => a + (p.engagements || 0), 0);
+  const followers = nets.reduce((a, n) => a + (n.followers || 0), 0);
+  const hist = (b.history || []).filter((x) => x.nets?.length);
+  const firstF = hist.length > 1 ? hist[0].nets.reduce((a, n) => a + (n.followers || 0), 0) : null;
+  const ranked = nets.map((n) => ({ n, r: engRate(n) })).filter((x) => x.r && x.n.benchmark).map((x) => Object.assign(x, { ratio: x.r.value / x.n.benchmark.rate })).sort((a, z) => z.ratio - a.ratio);
+  const lead = ranked[0];
+  const bd = posts.length ? bestDay(posts, nets) : null;
+
+  /* Posting consistency: of the last 4 full weeks, how many hit the weekly target. Counts published posts from analytics, or Published posts in the planner. */
+  const mon = addDays(t, -((new Date(t + "T12:00:00").getDay() + 6) % 7));
+  const pubDates = (allPosts.length ? allPosts.map((p) => p.date) : it.filter((i) => i.status === "posted" && i.date).map((i) => i.date));
+  const weeks = [4, 3, 2, 1].map((k) => { const s = addDays(mon, -7 * k), e = addDays(s, 6); return { s, n: pubDates.filter((d) => d >= s && d <= e).length }; });
+  const onTarget = per ? weeks.filter((w) => w.n >= per).length : 0;
+  const thisWeek = pubDates.filter((d) => d >= mon && d <= t).length + it.filter((i) => i.status !== "idea" && i.status !== "posted" && i.date >= mon && i.date <= addDays(mon, 6)).length;
+
+  const tag = (v) => v ? h("span", { class: "tag " + v.cls }, v.t) : null;
+  const ex = A?.example ? h("span", { class: "tag tag-ex" }, "Example data") : null;
+
+  const head = h("div", { class: "home-head" },
+    h("div", null, h("h1", null, hello + ", " + b.name), h("p", { class: "muted" }, A ? "Here's how the last 30 days went." : "Here's where your plan stands.", " ", ex)),
+    h("div", { class: "row" }, homeSearch(), A ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null));
+
+  const story = [];
+  if (A && posts.length) {
+    story.push(fmtNum(eng) + " engagements from " + posts.length + " posts.");
+    if (lead) story.push(plat(lead.n.platform).name + " is " + (lead.ratio >= 1.15 ? "above" : lead.ratio <= .85 ? "below" : "at") + " the " + lead.n.benchmark.label + ".");
+    if (bd && bd.top >= 0 && bd.total >= 8) story.push(DOW[bd.top] + " posts did best.");
+  }
+  const hero = h("div", { class: "hero-bar" },
+    h("div", null, h("b", null, story.length ? story[0] : (A ? "No posts in the last 30 days yet." : "Connect your accounts to see results here.")), story.length > 1 ? h("span", null, story.slice(1).join(" ")) : h("span", null, A ? "Post on a steady schedule and check back." : "Until then, Home tracks your plan and posting streak.")),
+    h("div", { class: "row" }, S.sample || S.demo ? h("button", { class: "btn btn-sm hero-btn", type: "button", onclick: () => { location.hash = "#planner"; setTimeout(planWeek, 0); } }, "Plan my week") : null, h("a", { class: "btn btn-sm hero-btn", href: A ? "#analyst" : "#analyst" }, A ? "See analytics" : "Connect")));
+
+  const firstNet = lead?.n || nets[0];
+  const fr = firstNet ? engRate(firstNet) : null;
+  const tiles = h("div", { class: "kpi-row" },
+    h("div", { class: "ktile k1" }, h("span", { class: "label" }, "Engagements, 30 days"), h("span", { class: "v" }, A ? fmtNum(eng) : "___"), h("span", { class: "note" }, A ? posts.length + " posts" : "after your first pull")),
+    h("div", { class: "ktile k2" }, h("span", { class: "label" }, (fr ? fr.label : "Engagement rate") + (firstNet ? ", " + plat(firstNet.platform).name : "")), h("span", { class: "v" }, fr ? fmtPct(fr.value) : "___"), firstNet ? tag(vsMedian(fr?.value, firstNet.benchmark)) : null),
+    h("div", { class: "ktile k3" }, h("span", { class: "label" }, "Followers"), h("span", { class: "v" }, A ? fmtNum(followers) : "___"), h("span", { class: "note" }, firstF != null ? (followers - firstF >= 0 ? "+" : "") + fmtNum(followers - firstF) + " since " + fmtDate(hist[0].date) : nets.length + " accounts")),
+    h("div", { class: "ktile k4" }, h("span", { class: "label" }, "This week"), h("span", { class: "v" }, thisWeek + (per ? " of " + per : "")), h("span", { class: "note" }, "posts planned or published")));
+
+  const chartPanel = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Engagements by day posted"), h("span", { class: "note" }, "Last 30 days")),
+    posts.length ? lineChart(posts, nets, 30) : h("p", { class: "muted" }, "Your chart fills in after the first data pull."));
+
+  const bestPanel = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Best day to post"), bd && bd.top >= 0 ? h("span", { class: "tag st-posted" }, DOW[bd.top]) : null),
+    bd ? [h("div", { class: "bars", role: "img", "aria-label": "Engagement by weekday compared with your average" }, bd.idx.map((v, i) => h("div", { class: "bar-col" + (i === bd.top ? " top" : "") },
+      h("span", { class: "bar-v", style: "height:" + (v == null ? 2 : Math.max(4, Math.round((v / bd.max) * 100))) + "%" , title: v == null ? "No posts" : Math.round(v * 100) + "% of your average, " + bd.n[i] + " posts" }), h("span", { class: "bar-l" }, DOW[i].charAt(0))))),
+      h("p", { class: "note" }, "Each post compared with its platform's average, from your " + bd.total + " posts" + (bd.total < 20 ? ". Treat it as a hint until you have about 20 posts." : ".") + " Buffer's research finds no single best time for everyone, so this uses your own posts.")]
+      : h("p", { class: "muted" }, "Shows up once you have posts with numbers."));
+
+  const audPanel = h("section", { class: "panel" }, h("h2", null, "Audience by platform"),
+    nets.length ? h("div", { class: "aud" }, nets.map((n, i) => {
+      const prev = hist.length > 1 ? hist[0].nets.find((x) => x.platform === n.platform)?.followers : null;
+      return h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, h("i", { class: "pdot", style: "background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] }), plat(n.platform).name), h("b", { class: "num" }, fmtNum(n.followers))),
+        h("div", { class: "bar" }, h("i", { style: "width:" + (followers ? Math.round((n.followers / followers) * 100) : 0) + "%;background:" + PILLAR_COLORS[i % PILLAR_COLORS.length] })),
+        prev != null ? h("span", { class: "note num" }, (n.followers - prev >= 0 ? "+" : "") + fmtNum(n.followers - prev) + " since " + fmtDate(hist[0].date)) : null);
+    })) : h("p", { class: "muted" }, "Followers show after you connect an account."));
+
+  const conPanel = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Posting consistency"), h("span", { class: "note" }, "Last 4 weeks")),
+    per ? [gauge(onTarget / 4, onTarget + " of 4 weeks on target"), h("p", { class: "center" }, h("b", null, onTarget + " of 4"), " weeks hit " + per + " posts"),
+      h("div", { class: "weeks" }, weeks.map((w) => h("span", { class: w.n >= per ? "ok" : w.n ? "part" : "none", title: "Week of " + fmtDate(w.s) + ": " + w.n + " posts" }, w.n))),
+      h("p", { class: "note" }, "In Buffer's 2026 study of 4.8 million account-weeks, accounts that skipped a week grew slower than their own usual pace.")]
+      : h("p", { class: "muted" }, h("a", { href: "#setup" }, "Set a weekly target"), " to track your streak."));
+
+  const ranked5 = posts.map((p) => { const n = nets.find((x) => x.platform === p.platform); const r = postRateOf(p, nets); return { p, r, rel: r != null && n?.benchmark ? r / n.benchmark.rate : 0, bm: n?.benchmark }; }).sort((a, z) => (z.p.engagements || 0) - (a.p.engagements || 0));
+  const topPanel = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Top content"), h("span", { class: "note" }, "Click a post to audit it")),
+    ranked5.length ? h("div", { class: "table-wrap" }, h("table", { class: "top-table" },
+      h("thead", null, h("tr", null, h("th", null, "Post"), h("th", null, "Platform"), h("th", null, "Format"), h("th", { class: "n" }, "Engagements"), h("th", { class: "n" }, "Rate"), h("th", null, "vs. median"))),
+      h("tbody", null, ranked5.slice(0, 5).map(({ p, r, bm }) => h("tr", { class: "clickable", tabindex: "0", title: "Open the post audit", onclick: () => { S.audit = p; render(); }, onkeydown: (e) => { if (e.key === "Enter") { S.audit = p; render(); } } },
+        h("td", null, h("div", { class: "post-cell" }, p.img ? h("img", { src: p.img, alt: "", loading: "lazy" }) : h("span", { class: "thumb-ph" }, plat(p.platform).short), h("div", null, h("span", null, p.title), h("small", { class: "note" }, fmtDate(p.date))))),
+        h("td", null, plat(p.platform).name), h("td", null, p.format || "Post"), h("td", { class: "n" }, fmtNum(p.engagements)), h("td", { class: "n" }, r == null ? "___" : fmtPct(r)), h("td", null, tag(vsMedian(r, bm)))))))) : h("p", { class: "muted" }, "Your best posts will be listed here."));
+
+  const next = it.filter((i) => i.date >= t && i.status !== "idea" && i.status !== "posted").sort((a, z) => (a.date + a.time).localeCompare(z.date + z.time))[0];
+  const nextImg = next && (next.media || []).find((m) => m.kind === "image");
+  const att = attention();
+  const best = ranked5[0];
+  const hlPanel = h("section", { class: "panel" }, h("h2", null, "Highlights"),
+    h("div", { class: "hl" },
+      best ? h("div", { class: "hl-row" }, best.p.img ? h("img", { src: best.p.img, alt: "" }) : h("span", { class: "thumb-ph" }, "★"), h("div", null, h("span", { class: "label" }, "Top post, 30 days"), h("span", null, best.p.title), h("small", { class: "note" }, fmtNum(best.p.engagements) + " engagements on " + plat(best.p.platform).name))) : null,
+      next ? h("button", { type: "button", class: "hl-row hl-btn", onclick: () => openEditor(next) }, nextImg ? h("img", { src: nextImg.url, alt: "" }) : h("span", { class: "thumb-ph" }, plat(next.platform).short), h("div", null, h("span", { class: "label" }, "Next up"), h("span", null, next.title), h("small", { class: "note" }, fmtDate(next.date, { weekday: "short", month: "short", day: "numeric" }) + " · " + statusName(next.status)))) : h("p", { class: "muted" }, "Nothing scheduled yet."),
+      h("a", { class: "hl-row hl-btn", href: "#planner" }, h("span", { class: "thumb-ph" + (att.length ? " warn" : "") }, att.length), h("div", null, h("span", { class: "label" }, "Needs attention"), h("span", null, att.length ? att[0].text : "Nothing right now.")))));
+
+  const counts = statusesFor(b).map((s) => ({ s, n: it.filter((i) => i.status === s.id).length }));
+  const pipe = h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Pipeline"), h("a", { class: "note", href: "#planner" }, "Planner")),
+    h("div", { class: "pipe" }, counts.map((c) => h("a", { href: "#planner", class: "pipe-step" }, h("span", { class: "tag st-" + c.s.id }, c.s.name), h("b", { class: "num" }, c.n)))));
+
+  const fmt = {}; posts.forEach((p) => { if (p.platform !== "instagram") return; const r = postRateOf(p, nets); if (r == null) return; (fmt[p.format || "Post"] = fmt[p.format || "Post"] || []).push(r); });
+  const fmtRows = Object.entries(fmt).map(([k, v]) => ({ k, n: v.length, avg: v.reduce((a, x) => a + x, 0) / v.length })).sort((a, z) => z.avg - a.avg);
+  const fmtMax = Math.max(0, ...fmtRows.map((x) => x.avg));
+  const fmtPanel = fmtRows.length > 1 ? h("section", { class: "panel" }, h("div", { class: "panel-h" }, h("h2", null, "Instagram formats"), h("span", { class: "note" }, "per post")),
+    fmtRows.map((x) => h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, x.k + " ", h("small", { class: "note" }, x.n + " posts")), h("b", { class: "num" }, fmtPct(x.avg))), h("div", { class: "bar" }, h("i", { style: "width:" + Math.round((x.avg / fmtMax) * 100) + "%" })))),
+    h("p", { class: "note" }, "For comparison, Buffer's 2026 analysis found carousels earn the highest median engagement on Instagram, while Reels reach more people.")) : null;
+
+  const sug = (S.suggestions.length ? S.suggestions : (S.demo && DEMO.suggestions ? DEMO.suggestions(b.id) : [])).slice(0, 2);
+  const trend = h("section", { class: "panel span2" }, h("div", { class: "panel-h" }, h("h2", null, "Ideas with evidence"), h("a", { class: "note", href: "#ideas" }, "All ideas")),
+    sug.length ? h("div", { class: "trend-grid" }, sug.map((s) => h("div", { class: "trend" },
+      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(s.platform).name), pillarById(s.pillar) ? h("span", { class: "tag" }, h("i", { class: "pdot", style: "background:" + pillarColor(s.pillar) }), pillarById(s.pillar).name) : null),
+      h("h3", null, s.title), h("p", { class: "note" }, h("b", null, "Why it fits: "), s.why), s.hook ? h("p", { class: "note" }, h("b", null, "Suggested hook: "), s.hook) : null, evidenceChips(s.evidence)))) :
+      h("p", { class: "muted" }, "Open Ideas to get suggestions backed by search demand and your own results."));
+
+  return [head, hero, tiles, h("div", { class: "home-grid" }, chartPanel, bestPanel, topPanel, hlPanel, audPanel, conPanel, fmtPanel || pipe, trend, fmtPanel ? pipe : null, industryPanel(true)),
+    posts.some((p) => p.img && /pexels/.test(p.img)) ? h("p", { class: "note" }, "Sample photos from Pexels, free to use. Numbers are example data set to industry medians.") : null];
+}
+
+/* ---------- What's working in your industry: recent outlier posts from vidIQ ---------- */
+/* Real public posts that beat their creator's usual views. The numbers and descriptions come from vidIQ's response
+   as returned; nothing is rewritten. Trends move fast, so each pull is dated and the panel asks for a weekly refresh. */
+const VQ = "vidIQ", VQ_TOOL = "vidiq_instagram_tiktok_outlier_search";
+function parseOutliers(text) {
+  const out = []; let platform = "instagram";
+  String(text || "").split(/\n(?=## |\*\*@)/).forEach((blk) => {
+    const sec = /^## (Instagram|TikTok)/.exec(blk); if (sec) { platform = sec[1].toLowerCase(); return; }
+    const hd = /^\*\*@([^*]+)\*\*/.exec(blk); if (!hd) return;
+    const st = /([\d.,]+[KM]?) views \(([\d.,]+)x their median of ([\d.,]+[KM]?)\) · ([\d.,]+[KM]?) followers(?: · (\d+)s)? · posted (\d{4}-\d{2}-\d{2})/.exec(blk);
+    const url = /(https:\/\/www\.(?:instagram|tiktok)\.com\/\S+)/.exec(blk);
+    if (!st || !url) return;
+    const pick = (re) => { const m = re.exec(blk); return m ? m[1].trim() : ""; };
+    out.push({ platform: /tiktok\.com/.test(url[1]) ? "tiktok" : platform, handle: hd[1].trim(), url: url[1], views: st[1], multiple: st[2], median: st[3], followers: st[4], seconds: st[5] || "", posted: st[6],
+      caption: pick(/— "([\s\S]*?)"\n/).replace(/\s+/g, " ").slice(0, 160), concept: pick(/_concept\*\*: (.+)/), hook: pick(/hook_0_3s\*\*:[\s\S]*?\n\s+text: (.+)/), style: pick(/\n\s+style: (.+)/), value: pick(/intended_value: (.+)/), effort: pick(/\n\s+time: (.+)/) });
+  });
+  return out;
+}
+function industryPosts(b) {
+  if (b.industry && (b.industry.posts || []).length) return b.industry;
+  if (S.demo && DEMO.industry) return DEMO.industry(b.id);
+  return null;
+}
+async function pullIndustry() {
+  const b = brand(); S.ind = { busy: true, error: "" }; render();
+  try {
+    const mcp = await window.claude.use("mcp"); if (!mcp) throw { friendly: "Open this page in Claude to use your connectors." };
+    const perms = await window.claude.use("permissions");
+    if (perms) { const st = await perms.request(["mcp:" + VQ]).catch(() => null); if (st && st["mcp:" + VQ] === "denied") throw { friendly: "vidIQ access was declined." }; }
+    const br = b.brief || {}; const topics = (b.research?.topics || pillars().map((p) => p.name).join(", ")).slice(0, 300);
+    const query = ((br.positioning || b.name) + ". Topics: " + topics).slice(0, 480);
+    const audienceQuery = ("Culture/Region: " + (b.research?.country || "United States") + "; Global: false; Demographics: " + (br.persona || "the brand's audience") + ";").slice(0, 490);
+    const r = await mcp.callTool(VQ, VQ_TOOL, { query, audienceQuery, resultsPerPlatform: 4 }, { cache: false });
+    const text = typeof r.payload === "string" ? r.payload : (r.content || []).map((c) => c.text || "").join("\n") || JSON.stringify(r.payload);
+    const posts = parseOutliers(text);
+    if (!posts.length) throw { friendly: "vidIQ didn't return posts for these topics. Add topics in Settings > Research and try again." };
+    await patchBrand({ industry: { asOf: todayISO(), tool: "vidIQ outlier search", query, posts: posts.filter((p) => b.platforms.includes(p.platform) || true).slice(0, 8) } });
+    S.ind = { busy: false, error: "" }; toast(posts.length + " posts found");
+  } catch (e) { S.ind = { busy: false, error: e && e.friendly ? e.friendly : "Couldn't reach vidIQ. Check that it's connected in Claude's Connectors." }; }
+  render();
+}
+function industryPanel(compact) {
+  const b = brand(); const ind = industryPosts(b); const st = S.ind || {};
+  const stale = ind && ind.asOf && (Date.now() - Date.parse(ind.asOf + "T12:00:00")) / 864e5 > 7;
+  const canPull = canEdit() && !S.demo;
+  const posts = (ind?.posts || []).slice(0, compact ? 3 : 8);
+  const styles = {}; posts.forEach((p) => { if (p.value) styles[p.value] = (styles[p.value] || 0) + 1; });
+  const lead = Object.entries(styles).sort((a, z) => z[1] - a[1])[0];
+  return h("section", { class: "panel" + (compact ? " span2" : "") },
+    h("div", { class: "panel-h" }, h("h2", null, "What's working in your industry"),
+      compact ? h("a", { class: "note", href: "#ideas" }, "More in Ideas") : canPull ? h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: pullIndustry, disabled: st.busy }, st.busy ? [spin(), " Pulling"] : ind ? "Refresh" : "Pull from vidIQ") : null),
+    ind ? h("p", { class: "note" }, "Recent posts that beat their creator's usual views, from " + (ind.tool || "vidIQ") + ", pulled " + fmtDate(ind.asOf, { month: "short", day: "numeric", year: "numeric" }) + ". Real public posts: study the hook and format, don't copy them." + (stale ? " Trends move fast, so refresh this weekly." : "")) :
+      h("p", { class: "muted" }, canPull ? "Pull recent standout posts in your niche. Uses your Brief's positioning, persona, and pillars as the search." : "Connect vidIQ to see standout posts in your niche."),
+    st.error ? h("p", { class: "flag" }, st.error) : null,
+    lead && lead[1] >= 2 ? h("p", { class: "ind-pattern" }, h("b", null, "Pattern: "), lead[1] + " of " + posts.length + " are " + lead[0].toLowerCase() + " posts.") : null,
+    posts.length ? h("div", { class: "ind-grid" }, posts.map((p) => h("article", { class: "ind" },
+      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(p.platform).name), h("b", null, "@" + p.handle), h("span", { class: "note" }, fmtDate(p.posted))),
+      h("div", { class: "ind-num" }, h("b", { class: "num" }, p.views + " views"), h("span", { class: "tag st-posted num" }, p.multiple + "x their usual")),
+      p.hook ? h("p", null, h("span", { class: "label" }, "Hook "), "“" + p.hook + "”") : null,
+      p.concept ? h("p", { class: "note" }, p.concept) : null,
+      h("p", { class: "note" }, [p.style, p.effort ? "made " + p.effort : "", p.followers ? p.followers + " followers" : ""].filter(Boolean).join(" · ")),
+      h("a", { href: p.url, target: "_blank", rel: "noopener" }, "Open post ↗")))) : null);
+}
+
+/* ---------- Post audit: one post against your usual and your industry ---------- */
+const CTA_RE = /\b(comment|save|share|send|tag|link in bio|sign up|book|order|visit|shop|tap|dm|tell us|follow|try|grab|come|stop by|reply|join|download)\b/i;
+function auditSheet() {
+  const p = S.audit; const b = brand(); const A = b.analytics || {}; const nets = A.networks || []; const n = nets.find((x) => x.platform === p.platform);
+  const same = (A.posts || []).filter((x) => x.platform === p.platform && x.date >= addDays(todayISO(), -29));
+  const sorted = same.slice().sort((a, z) => a.engagements - z.engagements); const med = sorted.length ? sorted[Math.floor(sorted.length / 2)].engagements : null;
+  const rate = postRateOf(p, nets); const bm = n?.benchmark;
+  const rank = same.slice().sort((a, z) => z.engagements - a.engagements).findIndex((x) => x === p || (x.title === p.title && x.date === p.date)) + 1;
+  const pct = (a, z) => (a == null || !z ? null : Math.round(((a - z) / z) * 100));
+  const vsUsual = pct(p.engagements, med), vsInd = rate != null && bm ? pct(rate, bm.rate) : null;
+  const planned = items().find((i) => i.title === p.title);
+  const cap = planned?.draft || "";
+  const first = cap.split("\n")[0] || "";
+  const tagsN = (cap.match(/#\w+/g) || []).length;
+  const checks = cap ? [
+    { k: "Call to action", ok: CTA_RE.test(cap), v: CTA_RE.test(cap) ? "Has one" : "Missing" },
+    { k: "Opening line", ok: first.length > 0 ? null : false, v: first.length ? first.split(/\s+/).length + " words" : "Missing" },
+    { k: "Hashtags", ok: null, v: tagsN + " used" },
+    { k: "Voice check", ok: !voiceIssues(cap).length, v: voiceIssues(cap).length ? voiceIssues(cap).length + " issue" + (voiceIssues(cap).length > 1 ? "s" : "") : "Passes" },
+  ] : [];
+  const fmtAvg = {}; same.forEach((x) => { const r = postRateOf(x, nets); if (r == null) return; (fmtAvg[x.format] = fmtAvg[x.format] || []).push(r); });
+  const bestFmt = Object.entries(fmtAvg).map(([k, v]) => [k, v.reduce((a, c) => a + c, 0) / v.length]).sort((a, z) => z[1] - a[1])[0];
+  let fix;
+  if (vsUsual != null && vsUsual >= 25) fix = { t: "Make a follow-up", d: "This beat your usual by " + vsUsual + "%. Post a part two or a new angle on the same topic within two weeks, while the interest is there.", act: "Add follow-up idea" };
+  else if (cap && !CTA_RE.test(cap)) fix = { t: "Add one clear ask", d: "The caption doesn't ask for anything. One call to action, like save, comment, or visit, gives people a next step." };
+  else if (bestFmt && bestFmt[0] !== p.format) fix = { t: "Try it as a " + bestFmt[0].toLowerCase(), d: bestFmt[0] + " posts lead your " + plat(p.platform).name + " this month at " + fmtPct(bestFmt[1]) + " per post." };
+  else fix = { t: "Test a stronger opening", d: "The first line is what people see before they decide to stop. Lead with the result or the problem, not the setup." };
+  const bar = (label, val, ref, refLabel, d) => h("div", { class: "aud-row" }, h("div", { class: "panel-h" }, h("span", null, label), h("span", { class: "num" }, h("b", null, val), " ", h("small", { class: "note" }, refLabel))),
+    h("div", { class: "bar audit-bar" }, h("i", { style: "width:" + Math.min(100, Math.round(d * 50)) + "%" }), h("em", { style: "left:50%" })));
+  const close = () => { S.audit = null; render(); };
+  return h("div", { class: "scrim", onclick: (e) => { if (e.target === e.currentTarget) close(); } },
+    h("div", { class: "sheet audit", role: "dialog", "aria-modal": "true", "aria-label": "Post audit" },
+      h("div", { class: "panel-h" }, h("h2", null, "Post audit"), h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: close }, "Close")),
+      h("div", { class: "post-cell" }, p.img ? h("img", { src: p.img, alt: "" }) : h("span", { class: "thumb-ph" }, plat(p.platform).short), h("div", null, h("b", null, p.title), h("small", { class: "note" }, plat(p.platform).name + " · " + (p.format || "Post") + " · " + fmtDate(p.date, { month: "short", day: "numeric", year: "numeric" })))),
+      h("div", { class: "audit-grid" },
+        h("section", { class: "panel" }, h("h3", null, "Performance vs. typical"),
+          med != null ? bar("Engagements", fmtNum(p.engagements), med, "vs " + fmtNum(med) + " typical", med ? p.engagements / med : 0) : null,
+          rate != null && bm ? bar("Rate", fmtPct(rate), bm.rate, "vs " + fmtPct(bm.rate) + " " + bm.label, rate / bm.rate) : null,
+          h("p", { class: "note" }, "The tick is typical; a full bar is twice typical. Typical = your median " + plat(p.platform).name + " post in the last 30 days."),
+          rank ? h("p", null, h("b", null, "Ranked " + rank + " of " + same.length), " " + plat(p.platform).name + " posts this month" + (vsUsual != null ? ", " + (vsUsual >= 0 ? "+" : "") + vsUsual + "% vs your usual" : "") + (vsInd != null ? ", " + (vsInd >= 0 ? "+" : "") + vsInd + "% vs industry." : ".")) : null),
+        h("section", { class: "panel audit-fix" }, h("h3", null, "Top fix"), h("b", null, fix.t), h("p", null, fix.d),
+          fix.act && canEdit() ? h("button", { class: "btn btn-sm", type: "button", onclick: async () => { if (await saveItem({ status: "idea", title: "Follow-up: " + p.title, platform: p.platform, pillar: planned?.pillar || "" }, true)) { toast("Idea added"); close(); } } }, fix.act) : null,
+          h("p", { class: "note" }, "Rules, not guesses: the fix comes from this post's numbers and caption."))),
+      h("section", { class: "panel" }, h("h3", null, "Caption check"),
+        checks.length ? h("div", { class: "checks-list" }, checks.map((c) => h("div", { class: "panel-h" }, h("span", null, c.k), h("span", { class: "tag " + (c.ok == null ? "" : c.ok ? "st-posted" : "tag-ex") }, c.v)))) : h("p", { class: "muted" }, "This post wasn't planned here, so there's no caption to check."),
+        checks.length ? h("p", { class: "note" }, "Instagram cuts captions off after the first lines, so the opening has to work alone.") : null)));
 }
 
 /* ---------- Overview: every brand or client at once ---------- */
@@ -1391,6 +2032,7 @@ function editor() {
     h("div", { class: "field" }, h("div", { class: "panel-h" }, h("label", { for: "ed-draft" }, "Caption"), count),
       h("textarea", { id: "ed-draft", rows: "8", value: e.draft || "", oninput: (ev) => { e.draft = ev.target.value; vc.replaceChildren(...voiceCheck(e.draft)); updCount(); refresh(); } })),
     vc,
+    utmField(e, ro),
     h("div", { class: "field" }, h("div", { class: "panel-h" }, h("span", { class: "label" }, "Photos and videos"), h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: () => fileIn.click() }, "Add photo or video")), fileIn, mediaList),
     pvHost,
     e.source ? h("p", { class: "note" }, "From: ", (BLOG.find((b) => b.slug === e.source) || {}).title || e.source) : null,
@@ -1551,7 +2193,7 @@ function ideas() {
             h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(x) }, "Edit")) : null)));
     }) : h("p", { class: "muted" }, canEdit() ? "No ideas yet. Add one above or ask for suggestions." : "No ideas in this copy."));
 
-  return [stationHead("Ideas", ""), pillarCards, add, canEdit() && !S.demo ? briefGate() : null, suggest, grouped];
+  return [stationHead("Ideas", ""), industryPanel(false), pillarCards, add, canEdit() && !S.demo ? briefGate() : null, suggest, grouped];
 }
 
 function researchOf(b) { return Object.assign({ seeds: "", country: "US", search: true, trend: true }, b.research || {}); }
