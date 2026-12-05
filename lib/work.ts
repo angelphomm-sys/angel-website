@@ -597,7 +597,7 @@ const allWork: WorkItem[] = [
     lane: "nonprofit",
     preview: { poster: "/images/work/hope-scholars-brochure.jpg", focus: "50% 50%" },
     caseStudy: {
-      disclosure: "Made as the marketing and operations intern for the Hope Scholars program at UVU’s Woodbury School of Business.",
+      disclosure: "Made as the Marketing and Brand Development Intern for the Hope Scholars program at UVU’s Woodbury School of Business.",
       opener: "Pieces that help the program raise money, tell its students’ stories, and support its scholars.",
       brief: {
         ask: "Help the program raise money, tell its students’ stories, and support current scholars.",

@@ -62,7 +62,7 @@ export const workArchive: Omit<WorkItem, "discipline" | "provenance">[] = [
         "Add a slide with one number, the program's total scholars or dollars raised, for donors who skim.",
         "Post the lesson slide on its own as a single image a week later. It was the strongest frame.",
       ],
-      role: "Marketing and operations intern. Concept, design, copy, photography, posting.",
+      role: "Marketing and Brand Development Intern. Concept, design, copy, photography, posting.",
       tools: ["Canva", "Instagram", "Lightroom"],
     },
   },
