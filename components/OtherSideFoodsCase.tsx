@@ -72,10 +72,10 @@ const parts = [
 
 export function OtherSideFoodsCase() {
   return (
-    <article className="mx-auto max-w-[1440px] px-5 md:px-20 py-8 md:py-10 flex flex-col gap-14">
+    <article className="mx-auto w-full max-w-[1120px] px-5 md:px-10 py-8 md:py-10 flex flex-col gap-14">
       <TrackView event="case_view_other-side-foods" />
 
-      <header className="flex flex-col gap-4 max-w-[880px]">
+      <header className="flex flex-col gap-4 max-w-[760px]">
         <p className="text-[12px] font-mono font-medium uppercase tracking-[0.08em]">The Other Side Foods · Semester client project</p>
         <h1 className="text-[34px] md:text-[48px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">A Digital Marketing Plan for The Other Side Foods</h1>
         <p className="text-[19px] md:text-[21px] leading-relaxed">Over a semester, I built a digital marketing plan for a Salt Lake City fruit snack brand that gives 100% of its proceeds to The Other Side Village.</p>
@@ -83,7 +83,7 @@ export function OtherSideFoodsCase() {
 
       {parts.map((p, i) => (
         <section key={p.id} id={p.id} className="flex flex-col gap-6 scroll-mt-24 border-t border-line pt-10">
-          <div className="flex flex-col gap-3 max-w-[880px]">
+          <div className="flex flex-col gap-3 max-w-[760px]">
             <div className="flex flex-col gap-2">
               <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-accent-deep">{String(i + 1).padStart(2, "0")} · {p.label}</p>
               <h2 className="text-h3 font-display font-semibold tracking-[-0.015em] leading-none">{p.title}</h2>
@@ -98,8 +98,8 @@ export function OtherSideFoodsCase() {
       ))}
 
       {/* Email 1 as built in Mailchimp, captured from its live campaign archive page (Angel, 2026-12-02). */}
-      <section id="email" className="flex flex-col gap-6 scroll-mt-24 border-t border-line pt-10">
-        <div className="flex flex-col gap-3 max-w-[880px]">
+      <section id="email" className="grid gap-6 md:grid-cols-[minmax(0,1fr)_480px] md:gap-10 md:items-start scroll-mt-24 border-t border-line pt-10">
+        <div className="flex flex-col gap-3 md:sticky md:top-24">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-accent-deep">04 · Email</p>
             <h2 className="text-h3 font-display font-semibold tracking-[-0.015em] leading-none">The welcome email</h2>
@@ -109,7 +109,7 @@ export function OtherSideFoodsCase() {
             <a href={MAILCHIMP} target="_blank" rel="noopener noreferrer" className="hit self-start text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">See it in Mailchimp ↗</a>
           </div>
         </div>
-        <div className="w-full max-w-[480px] max-h-[760px] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-mist" tabIndex={0} aria-label="The welcome email, scroll to read">
+        <div className="w-full max-w-[480px] mx-auto md:mx-0 max-h-[760px] overflow-y-auto overscroll-contain rounded-2xl border border-line bg-mist" tabIndex={0} aria-label="The welcome email, scroll to read">
           <Image src={img("welcome-email")} alt="The Other Side Foods welcome email: Welcome to The Other Side, a 10% off code WELCOME10, why you'll love it, four best sellers, a customer review, and Every Bag Rebuilds Lives with a See Our Impact button" width={1200} height={6609} sizes="480px" quality={90} className="block w-full h-auto" />
         </div>
       </section>
