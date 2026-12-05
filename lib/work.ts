@@ -96,7 +96,7 @@ const allWork: WorkItem[] = [
     ],
     result:
       "29 calls and online orders from 230 clicks and 7,600 impressions. A class project that the restaurant ran live.",
-    preview: { poster: "/images/work/thai-ads-poster.jpg", focus: "50% 100%" },
+    preview: { poster: "/images/work/thai-ads-poster.jpg", focus: "50% 50%" },
     // Rendered by components/ThaiGoogleAdsCase.tsx, not by CaseStudyTemplate. Kept minimal on purpose:
     // the page copy lives in that component, and this object only routes and gates the case study.
     caseStudy: {
@@ -287,7 +287,7 @@ const allWork: WorkItem[] = [
     tools: ["Claude", "Metricool", "vidIQ"],
     result: "[Result, pending: feedback from the LinkedIn launch]",
     page: "/projects/command-center",
-    preview: { poster: "/images/work/command-center-poster.jpg", focus: "65% 30%" },
+    preview: { poster: "/images/work/command-center-poster.jpg", focus: "0% 0%" },
   },
   {
     slug: "kents-camera-castle-landing-page",
@@ -627,7 +627,7 @@ const allWork: WorkItem[] = [
     metric: "3 parts · one plan",
     channel: "Strategy · digital marketing plan",
     lane: "brand",
-    preview: { poster: "/images/work/other-side-foods.jpg", focus: "50% 50%" },
+    preview: { poster: "/images/work/other-side-foods.jpg", focus: "0% 50%" },
     caseStudy: {
       disclosure: "Semester client project for a UVU digital marketing class, fall 2026.",
       opener: "The product and the mission are ready. Now people need to find them.",

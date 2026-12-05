@@ -10,7 +10,7 @@ export function VideoTile({ video, poster, alt, ratio = "4/5", className = "", l
   const start = () => { const v = ref.current; if (!v) return; v.currentTime = 0; v.play().then(() => setPlaying(true)).catch(() => {}); };
   const stop = () => { const v = ref.current; if (!v) return; v.pause(); setPlaying(false); };
   return (
-    <div className={`relative overflow-hidden rounded-2xl ${fit === "contain" ? "bg-mist border border-line" : "bg-ink"} ${className}`} style={{ aspectRatio: ratio }} onMouseEnter={start} onMouseLeave={stop} onFocus={start} onBlur={stop} tabIndex={video && focusable ? 0 : -1}>
+    <div className={`relative overflow-hidden rounded-2xl ${fit === "contain" ? "bg-mist border border-line" : "bg-mist"} ${className}`} style={{ aspectRatio: ratio }} onMouseEnter={start} onMouseLeave={stop} onFocus={start} onBlur={stop} tabIndex={video && focusable ? 0 : -1}>
       <Image src={poster} alt={alt} fill sizes="(min-width: 1024px) 40vw, 100vw" className={`${fit === "contain" ? "object-contain" : "object-cover"} transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`} />
       {video && <video ref={ref} src={video} muted loop playsInline preload="metadata" className={`absolute inset-0 w-full h-full ${fit === "contain" ? "object-contain" : "object-cover"}`} aria-hidden="true" />}
       {video && (

@@ -36,8 +36,8 @@ function To({ href, className, children, hidden }: { href: string; className: st
     : <Link href={href} className={className} {...a11y}>{children}</Link>;
 }
 
-// Every card image is a fixed-ratio window, cropped with object-cover at the item's `focus`, so tall
-// artwork never makes a card taller than one screen. Ratios are set through --r because VideoTile takes the ratio inline.
+// Every card image fills a fixed-ratio window edge to edge (object-cover at the item's `focus`), with no
+// bars around it (Angel, 2026-12-04: no white space). Posters are made near 16:10 so the crop stays small. Ratios are set through --r because VideoTile takes the ratio inline.
 // row: 4/3 under md, 16/10 from md, capped at 240px and 360px tall. stack: 4/3 then 16/9, capped at 180px on lg (home's bento column).
 const frames = {
   row: "w-full [--r:4/3] md:[--r:16/10] max-h-[240px] md:max-h-[360px]",
@@ -52,7 +52,7 @@ const focusCls = "[&_img]:[object-position:var(--focus,50%_50%)] [&_video]:[obje
 // stretched to the stacked pair's height. On lg its image drops the ratio and cap and flexes to fill what the words leave, so the words sit right under it.
 export function WorkCard({ card, layout = "row", titleAs: Title = "h3", small = false, lead = false, half = false, flip = false, withBlurb = false }: { card: CardData; layout?: "row" | "stack"; titleAs?: "h2" | "h3"; small?: boolean; lead?: boolean; half?: boolean; flip?: boolean; withBlurb?: boolean }) {
   const row = layout === "row";
-  const tile = <VideoTile video={card.video} poster={card.poster} alt={card.title} ratio="var(--r)" focusable={false} fit="contain" className={`${frames[lead ? "row" : layout]} ${focusCls} ${lead ? "lg:[--r:auto] lg:max-h-none lg:flex-1" : ""}`} />;
+  const tile = <VideoTile video={card.video} poster={card.poster} alt={card.title} ratio="var(--r)" focusable={false} className={`${frames[lead ? "row" : layout]} ${focusCls} ${lead ? "lg:[--r:auto] lg:max-h-none lg:flex-1" : ""}`} />;
   const rowCls = half
     ? "grid gap-5 md:gap-10 lg:gap-14 md:items-center md:grid-cols-2"
     : "grid gap-5 md:gap-10 md:items-center md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]";
