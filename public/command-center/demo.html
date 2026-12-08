@@ -545,6 +545,43 @@ tr.you-row td { background: var(--soft); }
 .growth-grid .growth { border-top: 0; padding-top: 0; }
 @media (min-width: 900px) { .home-head > .row:last-child { flex-wrap: nowrap; } }
 .seg { justify-self: start; }
+/* ---------- Client feed approval ---------- */
+.ap-strip { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); }
+.ap-note { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sheet.ap-sheet { width: min(620px, 100%); }
+.ap-link { display: grid; gap: 8px; }
+.ap-link input { flex: 1; min-width: 0; background: var(--soft); }
+.rv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+.rv-tile { position: relative; aspect-ratio: 4 / 5; border: 0; padding: 0; overflow: hidden; background: var(--soft); cursor: pointer; }
+.rv-tile img, .rv-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rv-tile.rv-pick { outline: 3px solid var(--accent); outline-offset: -3px; }
+.rv-tile.rv-past { cursor: default; opacity: .55; }
+.rv-check { position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); color: var(--accent-text); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.rv-pick .rv-check { background: var(--accent); color: var(--accent-ink); }
+.rv-badge { position: absolute; left: 6px; bottom: 6px; }
+.rv-multi { position: absolute; top: 6px; right: 6px; font-size: 11px; font-weight: 600; background: rgba(0,0,0,.55); color: #fff; padding: 1px 6px; border-radius: 4px; }
+.rv-page { display: grid; gap: 16px; max-width: 620px; margin: 0 auto; width: 100%; }
+.rv-head { display: flex; gap: 14px; align-items: center; }
+.rv-id { display: grid; flex: 1; min-width: 0; }
+.rv-av { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 24px; object-fit: cover; flex: none; border: 1px solid var(--line); }
+.rv-av.sm { width: 30px; height: 30px; font-size: 13px; }
+.rv-name { max-width: 280px; }
+.rv-scrim { justify-content: center; align-items: center; padding: 16px; }
+.phone { width: min(380px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--bg); border: 8px solid #111; border-radius: 34px; padding: 10px 12px 16px; display: grid; gap: 8px; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.phone-top { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.phone-x { margin-left: auto; border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); padding: 0 6px; }
+.phone-media { position: relative; margin: 0 -12px; aspect-ratio: 4 / 5; background: #000; }
+.phone-media img, .phone-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.car-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #111; font-size: 20px; line-height: 1; cursor: pointer; }
+.car-btn.prev { left: 8px; } .car-btn.next { right: 8px; }
+.car-dots { display: flex; justify-content: center; gap: 4px; }
+.car-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+.car-dots i.on { background: var(--accent); }
+.ig-icons { display: flex; gap: 14px; color: var(--ink); }
+.ig-icons .ig-save { margin-left: auto; }
+.phone-cap { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.phone-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.phone textarea { min-height: 60px; }
 </style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
 (() => {
   const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
@@ -1070,7 +1107,11 @@ async function boot() {
     S.mode = "owner"; S.base = "data/users/" + id;
     subscribe();
     c.use("artifact").then((a) => { S.artifact = a; render(); });
-  } else S.mode = "tour";
+    watchResponses();
+  } else {
+    const m = /^#approve-([a-z0-9]{6,32})$/.exec(location.hash || "");
+    if (m && db) { S.mode = "review"; watchReview(m[1]); } else S.mode = "tour";
+  }
   render();
 }
 
@@ -1140,6 +1181,7 @@ async function saveItem(item, quiet) {
     hook: item.hook || "", used: Array.isArray(item.used) ? item.used : [],
     evidence: Array.isArray(item.evidence) ? item.evidence.slice(0, 4) : [],
     reviewSince: item.status === "review" ? (item.reviewSince || new Date().toISOString()) : "",
+    approval: item.approval && APPROVAL[item.approval.state] ? { state: item.approval.state, note: String(item.approval.note || "").slice(0, 2000), by: String(item.approval.by || "").slice(0, 80), at: item.approval.at || "", round: item.approval.round || "" } : null,
     createdAt: item.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),
   };
@@ -1168,6 +1210,7 @@ function render() {
   try { applyTheme(brand()); } catch (e) { /* theme is optional */ }
   const focusId = document.activeElement?.id;
   const y = window.scrollY;
+  if (S.mode === "review") { app.replaceChildren(h("main", { class: "page approve-wrap" }, clientView())); return; }
   if (S.route === "approve" && S.mode === "owner" && S.loaded && brand()) {
     app.replaceChildren(h("main", { class: "page approve-wrap" }, approveView()));
     if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
@@ -1181,6 +1224,7 @@ function render() {
     S.send ? sendSheet() : null,
     S.report ? reportSheet() : null,
     S.audit ? auditSheet() : null,
+    S.ap ? approvalSheet() : null,
     S.quickTheme ? quickTheme() : null,
   ].filter(Boolean));
   if (focusId) document.getElementById(focusId)?.focus({ preventScroll: true });
@@ -1319,6 +1363,7 @@ function attention(bArg) {
   const week = Date.now() - 7 * 864e5;
   it.filter((i) => i.status === "drafting" && i.updatedAt && Date.parse(i.updatedAt) < week).forEach((i) => out.push({ kind: "stale", text: "“" + i.title + "” hasn't been touched in over a week.", item: i }));
   it.filter((i) => (i.status === "ready") && voiceIssues(i.draft).length).forEach((i) => out.push({ kind: "voice", text: "“" + i.title + "” fails the voice check.", item: i }));
+  it.filter((i) => i.approval?.state === "changes" && i.status === "drafting").forEach((i) => out.push({ kind: "changes", text: "“" + i.title + "”: " + (i.approval.by || "Client") + " asked for changes" + (i.approval.note ? ": " + i.approval.note : ""), item: i }));
   const three = Date.now() - 3 * 864e5;
   const lateR = lateComments(b);
   if (lateR.length) out.push({ kind: "replies", text: lateR.length + (lateR.length > 1 ? " comments have" : " comment has") + " waited over " + (Number(b?.replyAlertHours) || 24) + " hours for a reply.", href: "#replies" });
@@ -1645,7 +1690,7 @@ function home() {
     act(att.length ? "warn" : "", "#planner", null, att.length, "Needs attention", att.length ? att[0].text : "All clear"),
     next ? act("", null, () => openEditor(next), "", "Next up · " + fmtDate(next.date, { weekday: "short", month: "short", day: "numeric" }), next.title, nextImg ? nextImg.url : "") : act("", "#planner", null, "0", "Next up", "Nothing scheduled"),
     act(late.length ? "warn" : "", "#replies", null, waiting.length, "Replies waiting", late.length ? late.length + " past " + (Number(b.replyAlertHours) || 24) + " hours" : waiting.length ? "Up to date" : "Inbox clear"),
-    b.approvals ? act("", "#planner", null, inReview.length, "In review", inReview.length ? inReview[0].title : "Nothing waiting") : null);
+    (() => { const rc = roundCounts(b, it); return b.approvals || rc.approved || rc.changes ? act(rc.changes ? "warn" : "", "#planner", null, rc.waiting, "Client approval", rc.approved + " approved · " + rc.changes + " need changes") : null; })());
   const counts = statusesFor(b).map((s) => ({ s, n: it.filter((i) => i.status === s.id).length }));
   const pipe = h("div", { class: "pipe-strip" }, counts.map((c) => h("a", { href: "#planner", class: "pipe-step" }, h("span", { class: "tag st-" + c.s.id }, c.s.name), h("b", { class: "num" }, c.n))));
 
@@ -1991,32 +2036,169 @@ function webImport() {
 }
 
 /* ---------- Client approval: a clean page for reviewers ---------- */
+/* ---------- Client feed approval ---------- */
+/* Send upcoming posts for approval: the client sees the feed as it will look, opens each post in a phone frame,
+   and approves or asks for changes. In the demo, answers land on the posts directly. In a real artifact the owner
+   writes a review packet to reviews/<code> and the client's answers go to responses/<code>__<post>; the owner's
+   page applies them to the plan. The client must be signed in to Claude and have the artifact shared with them. */
+const APPROVAL = { approved: { name: "Approved", cls: "st-posted" }, changes: { name: "Changes requested", cls: "tag-late" } };
+const safeUrl = (u) => typeof u === "string" && (/^https:\/\//.test(u) || /^\/_blob\//.test(u) || (/^data:image\//.test(u) && u.length < 250000)) ? u : "";
+const handleOf = (b) => (b?.name || "brand").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const IG_ICONS = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.3-6.5L21 4l-1.2 4.3A8 8 0 0 1 20 12z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg><svg class="ig-save" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
+const svgEl = (s, cls) => { const x = h("span", { class: cls || "", "aria-hidden": "true" }); x.innerHTML = s; return x; };
+function inRound(b, i) { return i.status === "review" || (i.approval && b.reviewRound && i.approval.round === b.reviewRound); }
+function roundCounts(b, list) {
+  const r = (list || itemsOf(b)).filter((i) => inRound(b, i));
+  return { waiting: r.filter((i) => i.status === "review").length, approved: r.filter((i) => i.approval?.state === "approved").length, changes: r.filter((i) => i.approval?.state === "changes").length };
+}
+function packetFor(b, platform, pickIds) {
+  const pick = new Set(pickIds || []);
+  const posts = itemsOf(b).filter((i) => i.platform === platform && i.date && i.status !== "idea")
+    .sort((a, z) => (z.date + (z.time || "")).localeCompare(a.date + (a.time || ""))).slice(0, 30)
+    .map((i) => ({ id: i.id, title: i.title || "", date: i.date, time: i.time || "", caption: String(i.draft || "").slice(0, 2200), pillar: pillarById(i.pillar)?.name || "", posted: i.status === "posted", review: pick.has(i.id) || inRound(b, i),
+      media: (i.media || []).map((m) => ({ kind: m.kind === "video" ? "video" : "image", url: safeUrl(m.url), alt: m.alt || "" })).filter((m) => m.url).slice(0, 10) }));
+  const t = b.theme || {};
+  return { brand: { name: b.name, handle: handleOf(b), logo: safeUrl(t.logo || "") }, platform, posts, round: b.reviewRound || "", createdAt: new Date().toISOString() };
+}
+function newCode() { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, (x) => "abcdefghijkmnpqrstuvwxyz23456789"[x % 32]).join(""); }
+
+/* Planner: choose posts, preview the feed, send, copy the link. */
+function approvalSheet() {
+  const b = brand(); const st = S.ap || (S.ap = { platform: "", pick: null, sent: "" });
+  const plats = brandPlatforms(); if (!st.platform || !plats.includes(st.platform)) st.platform = plats.includes("instagram") ? "instagram" : plats[0];
+  const t = todayISO();
+  const upcoming = items().filter((i) => i.platform === st.platform && i.date >= t && i.status !== "idea" && i.status !== "posted");
+  if (!st.pick) st.pick = upcoming.filter((i) => i.status === "review" || i.status === "ready" || i.status === "drafting").map((i) => i.id);
+  const pk = packetFor(b, st.platform, st.pick);
+  const close = () => { S.ap = null; render(); };
+  const link = S.demo ? approvalLink() : (st.sent ? "Your artifact link + #approve-" + st.sent : "");
+  const send = async () => {
+    if (!st.pick.length) { toast("Pick at least one post"); return; }
+    const round = newCode(); const now = new Date().toISOString();
+    for (const id of st.pick) { const it = items().find((x) => x.id === id); if (it) await saveItem(Object.assign({}, it, { status: "review", reviewSince: now, approval: null }), true); }
+    await patchBrand({ approvals: true, reviewRound: round });
+    b.reviewRound = round; b.approvals = true;
+    if (!S.demo) {
+      try { await S.db.doc("reviews/" + round).set(packetFor(b, st.platform, st.pick)); }
+      catch (e) { toast("Couldn't save the review page. Check the artifact's sharing."); return; }
+      S.settings && patchBrand({ reviewCodes: (b.reviewCodes || []).concat([round]).slice(-10) });
+    }
+    st.sent = round; toast("Sent for approval"); render();
+  };
+  return h("div", { class: "scrim", onclick: (e) => { if (e.target === e.currentTarget) close(); } },
+    h("div", { class: "sheet ap-sheet", role: "dialog", "aria-modal": "true", "aria-labelledby": "ap-h" },
+      h("div", { class: "sheet-h" }, h("h2", { id: "ap-h" }, "Send for approval"), h("button", { class: "btn btn-sm btn-ghost", type: "button", onclick: close }, "Close")),
+      h("div", { class: "row" },
+        h("label", { class: "row" }, h("span", { class: "label" }, "Feed"), h("select", { onchange: (e) => { st.platform = e.target.value; st.pick = null; render(); } }, plats.map((id) => h("option", { value: id, selected: id === st.platform }, plat(id).name)))),
+        h("span", { class: "tag" }, st.pick.length + " selected")),
+      pk.posts.length ? h("div", { class: "rv-grid ap-grid" }, pk.posts.map((p) => {
+        const up = !p.posted && p.date >= t; const on = st.pick.includes(p.id); const m = p.media[0];
+        return h("button", { type: "button", class: "rv-tile" + (on ? " rv-pick" : "") + (up ? "" : " rv-past"), disabled: !up, "aria-pressed": up ? (on ? "true" : "false") : null, title: p.title,
+          onclick: () => { st.pick = on ? st.pick.filter((x) => x !== p.id) : st.pick.concat([p.id]); render(); } },
+          m ? (m.kind === "video" ? h("video", { src: m.url, muted: true, playsinline: true, preload: "metadata" }) : h("img", { src: m.url, alt: "", loading: "lazy" })) : h("span", { class: "tile-ph" }, p.title),
+          up ? h("span", { class: "rv-check" }, on ? "✓" : "") : null,
+          h("span", { class: "tile-tag" + (up ? " planned" : "") }, fmtDate(p.date)));
+      })) : h("p", { class: "muted" }, "No dated posts"),
+      st.sent ? h("div", { class: "ap-link" },
+        h("span", { class: "label" }, "Client link"),
+        h("div", { class: "row", style: "flex-wrap:nowrap" }, h("input", { type: "text", readonly: true, value: link, "aria-label": "Client link" }),
+          S.demo ? h("button", { class: "btn btn-sm", type: "button", onclick: (e) => copyText(link, e.currentTarget) }, "Copy") : h("button", { class: "btn btn-sm", type: "button", onclick: (e) => copyText("#approve-" + st.sent, e.currentTarget) }, "Copy code")),
+        S.demo ? h("a", { class: "btn btn-ghost", href: "#approve", onclick: () => { S.ap = null; } }, "Open client view") : h("p", { class: "sub" }, "Share the artifact with your client from its Share menu, then send its link with #approve-" + st.sent + " on the end. They sign in to Claude to approve."))
+        : h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: send }, "Send " + st.pick.length + " for approval"))));
+}
+
+/* The client's page: brand header, the feed, and a phone-frame post with Approve and Request changes. */
+function reviewPage(pk, answers, respond) {
+  const rv = S.rv || (S.rv = { open: "", idx: 0, note: "" });
+  let who = ""; try { who = localStorage.getItem("cc-reviewer") || ""; } catch (e) {}
+  const waiting = pk.posts.filter((p) => p.review);
+  const stateOf = (p) => answers[p.id]?.state || "";
+  const done = waiting.filter(stateOf).length;
+  const av = (cls) => pk.brand.logo ? h("img", { class: cls, src: pk.brand.logo, alt: "" }) : h("span", { class: cls }, (pk.brand.name || "B").charAt(0).toUpperCase());
+  const tile = (p) => {
+    const m = p.media[0]; const s = p.review ? stateOf(p) : "";
+    return h("button", { type: "button", class: "rv-tile" + (p.review ? " rv-pick" : ""), title: p.title, onclick: () => { rv.open = p.id; rv.idx = 0; rv.note = ""; render(); } },
+      m ? (m.kind === "video" ? h("video", { src: m.url, muted: true, playsinline: true, preload: "metadata" }) : h("img", { src: m.url, alt: m.alt || "", loading: "lazy" })) : h("span", { class: "tile-ph" }, p.title),
+      p.media.length > 1 ? h("span", { class: "rv-multi", "aria-label": p.media.length + " slides" }, "1/" + p.media.length) : m?.kind === "video" ? h("span", { class: "rv-multi" }, "▶") : null,
+      p.review ? h("span", { class: "rv-badge tag " + (s ? APPROVAL[s].cls : "st-review") }, s ? APPROVAL[s].name : "Review") : null);
+  };
+  const open = pk.posts.find((p) => p.id === rv.open);
+  return h("div", { class: "rv-page" },
+    h("header", { class: "rv-head" }, av("rv-av"),
+      h("div", { class: "rv-id" }, h("b", null, pk.brand.handle), h("span", { class: "sub" }, pk.brand.name)),
+      h("span", { class: "tag " + (done === waiting.length && waiting.length ? "st-posted" : "") }, done + " of " + waiting.length + " reviewed")),
+    h("div", { class: "field rv-name" }, h("label", { for: "rv-who" }, "Your name"), h("input", { id: "rv-who", type: "text", value: who, placeholder: "Name", onchange: (e) => { try { localStorage.setItem("cc-reviewer", e.target.value.trim()); } catch (er) {} } })),
+    h("div", { class: "rv-grid" }, pk.posts.map(tile)),
+    open ? phoneModal(pk, open, answers[open.id], av, respond) : null);
+}
+function phoneModal(pk, p, ans, av, respond) {
+  const rv = S.rv; const n = p.media.length; const m = p.media[Math.min(rv.idx, Math.max(0, n - 1))];
+  const close = () => { rv.open = ""; render(); };
+  const act = async (state) => {
+    const who = (document.getElementById("rv-who")?.value || "").trim();
+    if (!who) { toast("Add your name first"); document.getElementById("rv-who")?.focus(); return; }
+    const note = (document.getElementById("rv-note")?.value || "").trim();
+    if (state === "changes" && !note) { toast("Say what to change"); document.getElementById("rv-note")?.focus(); return; }
+    try { localStorage.setItem("cc-reviewer", who); } catch (e) {}
+    if (await respond(p, state, note, who)) { toast(state === "approved" ? "Approved" : "Changes sent"); close(); }
+  };
+  return h("div", { class: "scrim rv-scrim", onclick: (e) => { if (e.target === e.currentTarget) close(); } },
+    h("div", { class: "phone", role: "dialog", "aria-modal": "true", "aria-label": p.title },
+      h("div", { class: "phone-top" }, av("rv-av sm"), h("b", null, pk.brand.handle), h("button", { class: "phone-x", type: "button", "aria-label": "Close", onclick: close }, "×")),
+      h("div", { class: "phone-media" },
+        m ? (m.kind === "video" ? h("video", { src: m.url, controls: true, playsinline: true, loop: true }) : h("img", { src: m.url, alt: m.alt || "" })) : h("div", { class: "tile-ph" }, p.title),
+        n > 1 && rv.idx > 0 ? h("button", { class: "car-btn prev", type: "button", "aria-label": "Previous slide", onclick: () => { rv.idx--; render(); } }, "‹") : null,
+        n > 1 && rv.idx < n - 1 ? h("button", { class: "car-btn next", type: "button", "aria-label": "Next slide", onclick: () => { rv.idx++; render(); } }, "›") : null),
+      n > 1 ? h("div", { class: "car-dots", "aria-hidden": "true" }, p.media.map((_, k) => h("i", { class: k === rv.idx ? "on" : "" }))) : null,
+      h("div", { class: "phone-acts" }, svgEl(IG_ICONS, "ig-icons")),
+      h("p", { class: "phone-cap" }, h("b", null, pk.brand.handle + " "), p.caption || p.title),
+      h("div", { class: "meta" }, h("span", { class: "sub" }, fmtDate(p.date, { month: "long", day: "numeric" }) + (p.time ? " · " + p.time : "")), p.pillar ? h("span", { class: "tag" }, p.pillar) : null,
+        p.review ? h("span", { class: "tag " + (ans ? APPROVAL[ans.state].cls : "st-review") }, ans ? APPROVAL[ans.state].name : "For review") : h("span", { class: "tag" }, p.posted ? "Published" : "Scheduled")),
+      ans && ans.note ? h("p", { class: "sub" }, "“" + ans.note + "” · " + (ans.by || "")) : null,
+      p.review ? [h("textarea", { id: "rv-note", rows: "2", placeholder: "Comment", "aria-label": "Comment" }),
+        h("div", { class: "phone-btns" }, h("button", { class: "btn btn-ghost", type: "button", onclick: () => act("changes") }, "Request changes"), h("button", { class: "btn", type: "button", onclick: () => act("approved") }, "Approve"))] : null));
+}
+
+/* Demo and owner preview: the packet comes from the plan; answers write straight to the posts. */
 function approvalLink() { return location.origin + location.pathname + location.search + "#approve"; }
 function approveView() {
   const b = brand(); if (!b) return h("p", { class: "muted" }, "Loading…");
-  const list = items().filter((i) => i.status === "review").sort((a, z) => (a.date || "").localeCompare(z.date || ""));
-  let name = ""; try { name = localStorage.getItem("cc-reviewer") || ""; } catch (e) {}
-  const notes = {};
-  const act = async (x, approve) => {
-    const who = (document.getElementById("ap-name")?.value || "").trim();
-    if (!who) { toast("Add your name first"); document.getElementById("ap-name")?.focus(); return; }
-    const note = (notes[x.id] || "").trim();
-    if (!approve && !note) { toast("Say what to change"); document.getElementById("ap-note-" + x.id)?.focus(); return; }
-    try { localStorage.setItem("cc-reviewer", who); } catch (e) {}
-    const ok = await saveItem(Object.assign({}, x, approve ? { status: "ready", reviewer: who, reviewNote: note, approvedBy: who, approvedAt: new Date().toISOString() } : { status: "drafting", reviewer: who, reviewNote: note }), true);
-    if (ok) toast(approve ? "Approved. Thank you." : "Sent back with your note.");
+  const plats = brandPlatforms(); const platform = plats.includes("instagram") ? "instagram" : plats[0];
+  const pk = packetFor(b, platform);
+  const answers = {}; itemsOf(b).forEach((i) => { if (i.approval && inRound(b, i)) answers[i.id] = i.approval; });
+  const respond = (p, state, note, who) => {
+    const it = items().find((x) => x.id === p.id); if (!it) return false;
+    return saveItem(Object.assign({}, it, { status: state === "approved" ? "ready" : "drafting", reviewer: who, reviewNote: note, approval: { state, note, by: who, at: new Date().toISOString(), round: b.reviewRound || "" } }), true);
   };
-  return h("div", { class: "approve-page" },
-    S.demo ? h("div", { class: "banner", role: "note" }, h("span", null, "Reviewer view"), h("a", { href: "#planner" }, "Back to Planner")) : null,
-    h("header", { class: "approve-head" }, brandMark(b, "ap-mark"), h("div", null, h("h1", null, b.name + ": posts for your approval"), h("span", { class: "tag" }, list.length ? list.length + " waiting" : "All done"))),
-    h("div", { class: "field", style: "max-width:320px" }, h("label", { for: "ap-name" }, "Your name"), h("input", { id: "ap-name", type: "text", value: name, placeholder: "So the team knows who approved" })),
-    list.map((x) => h("article", { class: "approve-card" },
-      h("div", { class: "meta" }, h("span", { class: "tag" }, plat(x.platform).name), x.date ? h("span", null, fmtDate(x.date, { weekday: "short", month: "short", day: "numeric" }) + (x.time ? " at " + x.time : "")) : h("span", null, "No date yet"), pillarById(x.pillar) ? h("span", { class: "tag" }, pillarById(x.pillar).name) : null),
-      h("h2", null, x.title), preview(x),
-      x.reviewNote ? h("p", { class: "sub" }, "Earlier note: " + x.reviewNote) : null,
-      h("div", { class: "field" }, h("label", { for: "ap-note-" + x.id }, "Notes"), h("textarea", { id: "ap-note-" + x.id, rows: "2", oninput: (e) => { notes[x.id] = e.target.value; } })),
-      h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: () => act(x, true) }, "Approve"), h("button", { class: "btn btn-ghost", type: "button", onclick: () => act(x, false) }, "Request changes")))),
-    null);
+  return [S.demo ? h("div", { class: "banner", role: "note" }, h("span", null, "Client view"), h("a", { href: "#planner" }, "Back to Planner")) : null, reviewPage(pk, answers, respond)];
+}
+
+/* Real artifact, client side: read the packet and write answers to the shared responses path. */
+function clientView() {
+  const pk = S.packet;
+  if (S.packetState === "missing") return h("div", { class: "panel" }, h("h2", null, "This review link has expired"));
+  if (!pk) return h("p", { class: "muted" }, spin(), " Loading…");
+  const respond = async (p, state, note, who) => {
+    try { await S.db.doc("responses/" + S.reviewCode + "__" + p.id).set({ code: S.reviewCode, post: p.id, state, note, by: who, at: new Date().toISOString() }); return true; }
+    catch (e) { toast("Couldn't save. Ask for edit access to this page."); return false; }
+  };
+  return reviewPage(pk, S.answers || {}, respond);
+}
+function watchReview(code) {
+  S.reviewCode = code; S.answers = {};
+  S.db.doc("reviews/" + code).onSnapshot((snap) => { S.packet = snap.exists ? snap.data() : null; S.packetState = snap.exists ? "ok" : "missing"; render(); }, () => { S.packetState = "missing"; render(); });
+  S.db.collection("responses").where("code", "==", code).onSnapshot((snap) => { S.answers = {}; snap.docs.forEach((d) => { const r = d.data(); S.answers[r.post] = r; }); render(); }, () => {});
+}
+/* Real artifact, owner side: apply each client answer to its post once. */
+function watchResponses() {
+  S.db.collection("responses").onSnapshot((snap) => {
+    const codes = new Set(allBrands().flatMap((b) => b.reviewCodes || []));
+    snap.docs.forEach((d) => {
+      const r = d.data(); if (!r || !codes.has(r.code) || !APPROVAL[r.state]) return;
+      const it = S.allItems.find((x) => x.id === r.post); if (!it || (it.approval && it.approval.at === r.at)) return;
+      saveItem(Object.assign({}, it, { status: r.state === "approved" ? "ready" : "drafting", reviewer: String(r.by || "").slice(0, 80), reviewNote: String(r.note || "").slice(0, 2000), approval: { state: r.state, note: String(r.note || "").slice(0, 2000), by: String(r.by || "").slice(0, 80), at: r.at, round: r.code } }), true);
+    });
+  }, () => {});
 }
 
 /* ---------- Overview: every brand or client at once ---------- */
@@ -2157,10 +2339,12 @@ function planner() {
     stationHead("Planner", "",
       canEdit() ? h("div", { class: "row" },
         S.sample || S.demo ? h("button", { class: "btn btn-ghost", type: "button", onclick: planWeek, disabled: S.weekBusy }, S.weekBusy ? [spin(), " Planning"] : "Plan my week") : null,
+        h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.ap = { platform: "", pick: null, sent: "" }; render(); } }, "Send for approval"),
         h("button", { class: "btn", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post")) : null),
-    S.demo && items().some((i) => i.status === "review") ? h("div", { class: "banner approve-banner", role: "note" },
-      h("span", null, h("b", null, items().filter((i) => i.status === "review").length + " in review")),
-      h("span", { class: "row" }, h("button", { type: "button", onclick: (e) => copyText(approvalLink(), e.currentTarget) }, "Copy approval link"), h("a", { href: "#approve" }, "Preview it"))) : null,
+    (() => { const b = brand(); const rc = roundCounts(b, items()); if (!rc.waiting && !rc.approved && !rc.changes) return null;
+      return h("div", { class: "ap-strip", role: "status" }, h("b", null, "Client approval"),
+        h("span", { class: "tag st-review" }, rc.waiting + " waiting"), h("span", { class: "tag st-posted" }, rc.approved + " approved"), h("span", { class: "tag tag-late" }, rc.changes + " need changes"),
+        h("a", { class: "link-sm", href: "#approve" }, "Client view")); })(),
     S.weekError ? h("p", { class: "flag" }, S.weekError) : null,
     attention_,
     h("div", { class: "sec" }, h("div", { class: "panel-h" }, secH("Calendar"), switcher), view),
@@ -2281,7 +2465,8 @@ function card(p) {
       pil ? h("span", { class: "row", style: "gap:4px" }, h("span", { class: "pdot", style: "margin:0;background:" + pillarColor(p.pillar) }), pil.name) : null,
       p.date ? h("span", { class: "num" }, fmtDate(p.date)) : null,
       (p.media || []).length ? h("span", { class: "num" }, (p.media || []).length + " media") : null,
-      p.sentToMetricool ? h("span", { class: "tag tag-ice" }, S.demo ? "Sent for review" : "In Metricool") : null));
+      p.sentToMetricool ? h("span", { class: "tag tag-ice" }, S.demo ? "Sent for review" : "In Metricool") : null),
+    p.approval && APPROVAL[p.approval.state] ? h("span", { class: "ap-note" }, h("span", { class: "tag " + APPROVAL[p.approval.state].cls }, APPROVAL[p.approval.state].name + (p.approval.by ? " · " + p.approval.by : "")), p.approval.note ? h("span", { class: "sub" }, "“" + p.approval.note + "”") : null) : null);
 }
 
 function openEditor(p) { S.editing = clone(p); S.editing.media = S.editing.media || []; render(); setTimeout(() => document.getElementById("ed-title")?.focus(), 0); }
@@ -2400,6 +2585,7 @@ function editor() {
       h("div", { class: "field" }, h("label", { for: "ed-time" }, "Time"), h("input", { id: "ed-time", type: "time", value: e.time || "", onchange: set("time") }))),
     VIDEO_PLATS.includes(e.platform) ? h("div", { class: "field" }, h("label", { for: "ed-hook" }, "Hook"), h("input", { id: "ed-hook", type: "text", value: e.hook || "", placeholder: "First line said or shown on screen", oninput: (ev) => { e.hook = ev.target.value; refresh(); } })) : null,
     (e.used || []).length ? usedTags(e.used) : null,
+    e.approval && APPROVAL[e.approval.state] ? h("div", { class: "ap-note" }, h("span", { class: "tag " + APPROVAL[e.approval.state].cls }, APPROVAL[e.approval.state].name + (e.approval.by ? " · " + e.approval.by : "") + (e.approval.at ? " · " + fmtDate(e.approval.at.slice(0, 10)) : "")), e.approval.note ? h("span", null, "“" + e.approval.note + "”") : null) : null,
     e.status === "review" ? h("div", { class: "review-box" },
       h("div", { class: "fields-3" },
         h("div", { class: "field" }, h("label", { for: "ed-reviewer" }, "Reviewer"), h("input", { id: "ed-reviewer", type: "text", value: e.reviewer || "", placeholder: "Client contact, legal, or your manager", oninput: set("reviewer") }))),
