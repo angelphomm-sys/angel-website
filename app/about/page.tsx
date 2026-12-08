@@ -5,6 +5,7 @@ import Image from "next/image";
 import { YouTube } from "@/components/Media";
 import { TrackLink } from "@/components/Track";
 import { Shelf } from "@/components/Shelf";
+import { Screen } from "@/components/Screen";
 import { shelf } from "@/lib/shelf";
 import { BrandMark } from "@/components/Logo";
 import { ResumeButton, ResumePreview } from "@/components/ResumePreview";
@@ -33,7 +34,7 @@ const bring = [
   { title: "SEO", line: "I find what people are searching for, plan content around it, and write and optimize blog posts so search engines and readers can find them." },
   { title: "Social media strategy", line: "Strategy and content for Instagram, LinkedIn, and YouTube, for both B2B and consumer brands." },
   { title: "Performance analysis and testing", line: "I run YouTube ad A/B tests, read the campaign data, and use what I learn to refine the creative." },
-  { title: "AI-assisted marketing", line: "I use Claude for keyword research, content briefs, and building marketing tools, then check the work myself." },
+  { title: "AI and building", line: "I build Claude skills, workflows, and tools: a blog writer and reviewer for my agency, this website, and a social command center in progress. I check every output myself." },
   { title: "Photo and video production", line: "Eight years as a professional photographer. I shoot and edit the photos and video a campaign needs." },
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
@@ -52,6 +53,7 @@ export default function About() {
             <div className="flex flex-col gap-4 text-[18px] md:text-[19px] leading-relaxed max-w-[600px]">
               <p>I&rsquo;m Angel Phommachan, a digital marketing specialist in Utah working across search, email, social, and content.</p>
               <p>I&rsquo;m first generation, and I&rsquo;ll graduate with a B.S. in Digital Marketing from Utah Valley University in May 2027. I&rsquo;ve done marketing for a B2B supply chain company, an online rental marketplace, UVU Athletics, a scholarship program, and local businesses through a campus agency. I also ran my own photography business for eight years.</p>
+              <p>I build with AI, too. I coded this website in Claude Code, built Claude skills my agency team used to draft and fact-check client blogs, and I&rsquo;m building a social media command center now.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -109,9 +111,12 @@ export default function About() {
       </Section>
 
 
-      {/* What shapes how I think: the books on my shelf, each opening to a favorite quote and what it taught me. */}
+      {/* What shapes how I think: the books on my shelf, then the films on my screen (back 2026-12-08), each opening to a favorite quote. */}
       <Section title="What shapes how I think" id="shelf">
+        <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em]">On my shelf</h3>
         <Shelf books={shelf.filter((b) => b.kind === "book")} />
+        <h3 id="screen" className="text-[13px] font-semibold uppercase tracking-[0.08em] mt-6 scroll-mt-24">On my screen</h3>
+        <Screen picks={shelf.filter((b) => b.kind === "film" || b.kind === "show")} />
       </Section>
     </div>
   );

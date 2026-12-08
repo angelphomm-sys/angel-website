@@ -4,10 +4,10 @@ export const site = {
   role: "Digital marketing specialist",
   tagline: "Digital marketing specialist",
   description:
-    "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content. Utah Valley University, Woodbury School of Business.",
+    "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content, and builds marketing tools with AI. Utah Valley University, Woodbury School of Business.",
   // Search-result length (140 to 155 characters). `description` above stays the long form for About and JSON-LD.
   seoDescription:
-    "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content.",
+    "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content, and builds with AI.",
   // The one-line positioning, shown under the role on home. Source: .harness/brand-platform.md. Provisional: Angel may swap it.
   positioning: "I write it, shoot it, build it, and check the number. One person, the whole campaign.",
   // The channels, under the hero. Every one has work behind it on the site.
@@ -125,7 +125,7 @@ export type Discipline = keyof typeof disciplines;
 // A card's link, one verb per discipline, so a page of cards never repeats one line four times.
 export const workLinks: Record<Discipline, string> = {
   "paid-search": "See the campaign →",
-  tools: "Try the demo →",
+  tools: "See what I'm building →",
   email: "See the emails →",
   "brand-campaign": "See the campaign →",
   "landing-page": "See the page →",
@@ -145,5 +145,6 @@ export const provenance = {
   concept: "concept, self-initiated",
   class: "class project",
   "class-client": "class project, real client",
+  "in-progress": "in progress, a tool I'm building",
 } as const;
 export type Provenance = keyof typeof provenance;

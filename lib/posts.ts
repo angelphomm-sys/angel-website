@@ -77,6 +77,25 @@ export function getAllPosts({ includeDrafts = process.env.NODE_ENV !== "producti
     .filter((p) => includeDrafts || !p.draft).sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+// Search Console order (Angel, 2026-12-08): the posts getting the most traction go first, working down.
+// Ranked by clicks, then impressions, for Oct 12 to Dec 6, 2026 (Search Console, Performance, Pages).
+// Posts not on this list follow, newest first. Refresh the list from Search Console every month or so.
+// The old 10-brand-moments URL redirects to experiential-marketing-examples, so their numbers count together.
+// behind-the-strategy-ghia (9 clicks) was taken down and redirects to /blog.
+export const tractionOrder = [
+  "experiential-marketing-examples", // 26 clicks, 310 impressions (with its old URL)
+  "bloom-nutrition-marketing-strategy", // 6 clicks, 234 impressions
+  "fishwife-marketing-strategy", // 2 clicks, 50 impressions
+  "utah-mammoth-name", // 149 impressions
+  "behind-the-strategy-graza", // 74 impressions
+  "how-to-write-an-seo-content-brief", // 58 impressions
+];
+
+export function getPostsByTraction(opts?: { includeDrafts?: boolean }): Post[] {
+  const rank = (slug: string) => { const i = tractionOrder.indexOf(slug); return i === -1 ? Infinity : i; };
+  return getAllPosts(opts).map((p, i) => ({ p, i })).sort((a, b) => rank(a.p.slug) - rank(b.p.slug) || a.i - b.i).map(({ p }) => p);
+}
+
 export function getPost(slug: string): Post | undefined {
   const file = [`${slug}.mdx`, `${slug}.md`].find((f) => fs.existsSync(path.join(POSTS_DIR, f)));
   return file ? read(file) : undefined;

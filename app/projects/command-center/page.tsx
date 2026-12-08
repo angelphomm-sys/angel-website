@@ -1,38 +1,39 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { pageMeta } from "@/lib/seo";
 import { TrackView } from "@/components/Track";
-import { KitFrame } from "@/components/KitFrame";
 
-export const metadata: Metadata = pageMeta({
-  title: "Social Media Command Center: Watch It Work, Then Build Your Own",
-  description: "A social media command center built in Claude: plan, approve, and measure posts in one place. Watch the walkthrough, then build your own with the free kit.",
-  path: "/projects/command-center",
-});
+export const metadata: Metadata = {
+  ...pageMeta({
+    title: "Social Media Command Center: In Progress",
+    description: "A social media workspace Angel Phommachan is building in Claude, for planning posts, client approvals, and results in one place. Coming soon.",
+    path: "/projects/command-center",
+  }),
+  robots: { index: false, follow: true },
+};
 
-// One page (Angel, 2026-12-08): the header, the walkthrough video, then the free kit. The website demo and the
-// separate /kit page came off; /projects/command-center/kit redirects to #kit.
+// In progress (Angel, 2026-12-08): off the portfolio until it's fully done. The walkthrough video, the website demo,
+// and the kit came off the site; their files live in ~/projects/command-center and in git history (e397fd5).
+// /projects/command-center/kit redirects here. Bring the page back to the sitemap and index when it launches.
 export default function CommandCenterPage() {
   return (
-    <article className="flex flex-col">
+    <article className="mx-auto w-full max-w-[1120px] px-5 md:px-10 pt-10 md:pt-14 pb-16 flex flex-col gap-8">
       <TrackView event="case_view_command-center" />
-      <div className="mx-auto w-full max-w-[1240px] px-5 md:px-12 pt-10 md:pt-14 flex flex-col gap-8">
-        <div className="text-[13px] flex gap-2"><Link href="/work" className="hover:text-accent-deep">Work</Link><span>/</span><span>Social command center</span></div>
-        <header className="flex flex-col gap-4 max-w-[760px]">
-          <h1 className="text-[38px] md:text-[56px] font-display font-semibold tracking-[-0.02em] leading-[1.04] text-balance">Social command center</h1>
-          <p className="text-[19px] leading-relaxed">A social media workspace that knows your brand. It plans your posts, pulls your real numbers, and backs every idea with data. You stay the marketer: it brings the research, you make the call.</p>
-        </header>
-        <section aria-label="Walkthrough video" className="flex flex-col gap-3">
-          <video controls playsInline preload="metadata" poster="/videos/command-center-demo-poster.jpg" className="block w-full rounded-xl border border-line bg-[#F7F7F5] shadow-[0_1px_2px_rgba(0,0,0,.05),0_8px_24px_rgba(0,0,0,.06)]">
-            <source src="/videos/command-center-demo.mp4" type="video/mp4" />
-          </video>
-          <p className="text-[14px]">84 seconds. The walkthrough uses example data and sample photos from Pexels.</p>
-        </section>
+      <div className="text-[13px] flex gap-2"><Link href="/work" className="hover:text-accent-deep">Work</Link><span>/</span><span>Social command center</span></div>
+      <header className="flex flex-col gap-4 max-w-[760px]">
+        <span className="self-start rounded-full bg-red text-cream px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.08em]">In progress</span>
+        <h1 className="text-[38px] md:text-[56px] font-display font-semibold tracking-[-0.02em] leading-[1.04] text-balance">Social command center</h1>
+        <p className="text-[19px] leading-relaxed">A tool I&rsquo;m building in Claude for social media managers. It keeps planning, client approvals, and results in one place, and it learns your brand so the ideas sound like you.</p>
+        <p className="text-[17px] leading-relaxed">I&rsquo;m testing it now. It goes up here when it&rsquo;s ready.</p>
+      </header>
+      <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-mist">
+        <Image src="/images/work/command-center-poster.jpg" alt="A first look at the social command center's home screen" fill sizes="(min-width: 1120px) 1040px, 100vw" className="object-cover object-left-top blur-[2px] scale-[1.02]" />
+        <span className="absolute inset-0 grid place-items-center bg-cream/40">
+          <span className="rounded-full bg-ink text-cream px-5 py-2.5 text-[15px] font-semibold">Coming soon</span>
+        </span>
       </div>
-      <section id="kit" aria-label="Free kit" className="scroll-mt-20 mt-10">
-        <h2 className="sr-only">Build your own: the free kit</h2>
-        <KitFrame />
-      </section>
+      <Link href="/work" className="hit self-start text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">← Back to all work</Link>
     </article>
   );
 }

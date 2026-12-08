@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { abs, pageMeta } from "@/lib/seo";
-import { getAllPosts } from "@/lib/posts";
+import { getPostsByTraction } from "@/lib/posts";
 import { PostCard } from "@/components/PostCard";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -10,8 +10,8 @@ const description = "I break down the marketing behind Graza, Fishwife, and Duol
 export const metadata: Metadata = { ...pageMeta({ title, description, path: "/blog" }), title: { absolute: title } };
 
 export default function Journal() {
-  const posts = getAllPosts();
-  const published = getAllPosts({ includeDrafts: false });
+  const posts = getPostsByTraction();
+  const published = getPostsByTraction({ includeDrafts: false });
   const collection = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -21,7 +21,7 @@ export default function Journal() {
     inLanguage: "en-US",
     mainEntity: {
       "@type": "ItemList",
-      itemListOrder: "https://schema.org/ItemListOrderDescending",
+      itemListOrder: "https://schema.org/ItemListUnordered",
       numberOfItems: published.length,
       itemListElement: published.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: abs(`/blog/${p.slug}`), name: p.title })),
     },

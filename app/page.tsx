@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllPosts, formatDate } from "@/lib/posts";
+import { getPostsByTraction, formatDate } from "@/lib/posts";
 import { work } from "@/lib/work";
 import { WorkCard, cardFor } from "@/components/ProjectList";
-import { byDiscipline } from "@/lib/work";
 import { site } from "@/lib/site";
 import { og, person } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -35,10 +34,11 @@ const arrow = "hit text-[15px] font-semibold border-b-2 border-accent hover:text
 // Home stays short and work-first: who, the work with its proof, the latest posts.
 // Every line here comes from lib/site.ts, so About and the footer say the same thing the same way.
 export default function Home() {
-  const posts = getAllPosts().filter((p) => !p.draft).slice(0, 3);
-  // One card per discipline, in discipline order: paid search, email, events, landing page.
-  // Print and Presentations (the Hope Scholars pieces) live on /work only, so home keeps its current cards.
-  const cards = byDiscipline(work).filter((w, i, all) => (w.caseStudy || w.slug === "command-center") && w.discipline !== "print" && w.discipline !== "presentations" && w.discipline !== "program" && w.discipline !== "strategy" && all.findIndex((x) => x.discipline === w.discipline) === i).slice(0, 4);
+  const posts = getPostsByTraction().filter((p) => !p.draft).slice(0, 3);
+  // Three cards, in Angel's order (2026-12-08): Google Ads, the command center (in progress), Kent's Camera Castle.
+  // Everything else lives on /work.
+  const homeSlugs = ["thai-google-ads", "command-center", "kents-camera-castle-landing-page"];
+  const cards = homeSlugs.map((s) => work.find((w) => w.slug === s)).filter((w): w is (typeof work)[number] => !!w);
   return (
     <>
     <JsonLd data={{ "@context": "https://schema.org", ...person }} />
@@ -52,15 +52,15 @@ export default function Home() {
             <span className="sr-only">{site.name}, {site.role.toLowerCase()}</span>
             <BrandMark variant="stacked" className="w-full max-w-[860px] text-cream" />
           </h1>
-          <p className="max-w-[40ch] text-[19px] md:text-[23px] leading-snug font-medium tracking-[-0.01em]">I&apos;m a first-generation {site.role.toLowerCase()} who works across search, email, social, and content.</p>
+          <p className="max-w-[40ch] text-[19px] md:text-[23px] leading-snug font-medium tracking-[-0.01em]">I&apos;m a first-generation {site.role.toLowerCase()} who works across search, email, social, and content. I build my own AI tools to do the work better.</p>
         </div>
       </div>
     </section>
 
     <div className="mx-auto max-w-[1440px] px-5 md:px-20">
-      {/* 2 work: four cards, each with where it came from and its one proof line. The full set lives on /work. */}
+      {/* 2 work: three cards, each with where it came from and its one proof line. The full set lives on /work. */}
       <Section title="Work" id="work" aside={<Link href="/work" className={arrow}>All the work →</Link>}>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {cards.map((w) => <WorkCard key={w.slug} card={cardFor(w)} layout="stack" small />)}
         </div>
       </Section>
