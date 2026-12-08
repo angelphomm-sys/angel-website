@@ -625,7 +625,7 @@ tr.you-row td { background: var(--soft); }
   const RIQ = "Rival IQ 2025";
   const bm = (rate, ppw, label, basis, source) => ({ rate, postsPerWeek: ppw, label, basis: basis || "followers", source: source || RIQ });
   const BR = {
-    cafe: { id: "cafe", brief: { positioning: "The neighborhood cafe that bakes in house every morning.", persona: "Remote workers and neighbors, 25 to 45, who want a reliable spot to work or meet and come back weekly.", offers: "Free refill on drip coffee. Oat milk made in house. Saturday-only cardamom buns.", avoid: "No health claims. Never mention other cafes by name. No fake urgency.", worked: "Behind-the-bar posts and regulars' stories get the most saves." }, name: "Corner Cup Coffee", industry: "Food & Beverage", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 3,
+    cafe: { id: "cafe", brief: { positioning: "The neighborhood cafe that bakes in house every morning.", persona: "Remote workers and neighbors, 25 to 45, who want a reliable spot to work or meet and come back weekly.", offers: "Free refill on drip coffee. Oat milk made in house. Saturday-only cardamom buns.", avoid: "No health claims. Never mention other cafes by name. No fake urgency.", worked: "Behind-the-bar posts and regulars' stories get the most saves." }, name: "Corner Cup Coffee", industry: "Food & Beverage", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 5,
       pillars: [{ id: "c1", name: "Behind the bar", desc: "How drinks and food get made." }, { id: "c2", name: "New on the menu", desc: "Seasonal drinks and specials." }, { id: "c3", name: "Regulars", desc: "Customers and neighbors, with permission." }, { id: "c4", name: "Events", desc: "Open mics, tastings, pop-ups." }],
       voice: voice.concat(["Sound like a friendly neighbor, not an ad."]),
       samples: "Fresh batch of cardamom buns just came out. They go fast on Saturdays, so come early.\n\nOur oat milk is now made in house. Same price, better foam.",
@@ -939,7 +939,7 @@ tr.you-row td { background: var(--soft); }
   }
 
   window.CC_DEMO = {
-    role, version: 7, storageKey: "cc-demo-" + role, bannerText: R.banner,
+    role, version: 8, storageKey: "cc-demo-" + role, bannerText: R.banner,
     seed: () => {
       const brands = R.brands.map((k) => Object.assign(JSON.parse(JSON.stringify(BR[k])), { approvals: !!R.approvals }));
       /* Example follower history: four monthly pulls ending today. */
