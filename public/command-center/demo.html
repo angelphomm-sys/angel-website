@@ -582,6 +582,33 @@ tr.you-row td { background: var(--soft); }
 .phone-cap { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .phone-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .phone textarea { min-height: 60px; }
+/* ---------- Round 9: five tabs ---------- */
+.seg-lg { justify-self: start; }
+.seg-lg button { padding: 8px 16px; font-size: 14px; }
+.seg-n { margin-left: 6px; color: var(--ink-2); }
+.sub-head { justify-content: flex-end; margin-top: -8px; }
+.wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.wk-day { border: 1px solid var(--line); border-radius: var(--r2); background: var(--surface); padding: 8px; display: grid; gap: 6px; align-content: start; min-height: 120px; min-width: 0; }
+.wk-day.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.wk-d { font-size: 12px; color: var(--ink-2); }
+.wk-post { appearance: none; border: 0; padding: 0; background: none; text-align: left; display: grid; gap: 4px; cursor: pointer; font: inherit; color: inherit; min-width: 0; }
+.wk-post img, .wk-ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); display: block; }
+.wk-t { font-size: 12.5px; font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wk-post .tag { justify-self: start; font-size: 11px; }
+.wk-empty { color: var(--line-strong); text-align: center; padding-top: 30px; }
+@media (max-width: 860px) { .wk { grid-template-columns: repeat(7, 140px); overflow-x: auto; padding-bottom: 4px; } }
+.ap-list { gap: 0; padding: 4px 8px; }
+.ap-row { appearance: none; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: inherit; text-align: left; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 6px; cursor: pointer; }
+.ap-row:last-child { border-bottom: 0; }
+.ap-row:hover { background: var(--hover); }
+.ap-row img, .ap-row .thumb-ph { width: 48px; height: 48px; border-radius: var(--r); object-fit: cover; }
+.ap-b { display: grid; min-width: 0; }
+.ap-res { display: grid; justify-items: end; gap: 2px; max-width: 260px; }
+.ap-q { text-align: right; }
+.ap-empty { justify-items: start; }
+.ktile.warn { background: var(--t-yellow); }
+@media (max-width: 560px) { .ap-row { grid-template-columns: 48px minmax(0, 1fr); } .ap-res { grid-column: 2; justify-items: start; } .ap-q { text-align: left; } }
+.page > * { min-width: 0; }
 </style></head><body><div id="app"></div><script>/* Sample brands for the website demo. Everything here is made up and labeled as example data in the page. */
 (() => {
   const role = (new URLSearchParams(location.search).get("role") || "business").toLowerCase();
@@ -976,17 +1003,17 @@ const plat = (id) => PLATFORMS.find((p) => p.id === id) || { id, name: id || "Un
 const PILLAR_COLORS = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)", "var(--p6)"];
 const ROUTES = [
   { id: "overview", name: "Overview" },
-  { id: "home", name: "Home", group: "Results" },
-  { id: "analyst", name: "Analytics", group: "Results" },
-  { id: "planner", name: "Planner", group: "Content" },
-  { id: "ideas", name: "Ideas", group: "Content" },
-  { id: "replies", name: "Replies", group: "Content" },
-  { id: "repurposer", name: "Repurposer", group: "Content" },
-  { id: "brief", name: "Brief", group: "Brand" },
-  { id: "brandkit", name: "Brand kit", group: "Brand" },
-  { id: "setup", name: "Settings", group: "Brand" },
+  { id: "home", name: "Home" },
+  { id: "content", name: "Content" },
+  { id: "approvals", name: "Approvals" },
+  { id: "insights", name: "Insights" },
+  { id: "brand", name: "Brand" },
+  { id: "replies", name: "Replies", hidden: true },
+  { id: "repurposer", name: "Repurposer", hidden: true },
   { id: "approve", name: "Approval", hidden: true },
 ];
+/* Older links still work: they open the tab that holds that page now. */
+const LEGACY = { planner: ["content"], ideas: ["content", "ideas"], analyst: ["insights"], brief: ["brand", "brief"], brandkit: ["brand", "look"], setup: ["brand", "settings"] };
 const BANNED_DEFAULT = ["elevate", "unlock", "leverage", "seamless", "game-changer", "delve"];
 
 /* ---------- tiny DOM helper: strings always become text nodes ---------- */
@@ -1082,7 +1109,11 @@ function pillarColor(id) { const i = pillars().findIndex((p) => p.id === id); re
 const brandPlatforms = () => (brand()?.platforms?.length ? brand().platforms : ["linkedin", "instagram"]);
 
 /* ---------- routing ---------- */
-function readRoute() { const r = (location.hash || "").slice(1); S.route = ROUTES.some((x) => x.id === r) ? r : "home"; }
+function readRoute() {
+  const r = (location.hash || "").slice(1);
+  if (LEGACY[r]) { S.route = LEGACY[r][0]; if (LEGACY[r][1]) { if (S.route === "content") S.contentView = LEGACY[r][1]; else S.brandView = LEGACY[r][1]; } return; }
+  S.route = ROUTES.some((x) => x.id === r) ? r : "home";
+}
 function openBrand(id, route) { const next = Object.assign(clone(S.settings), { activeBrand: id }); S.settings.activeBrand = id; saveSettings(next); if (route) location.hash = "#" + route; render(); }
 window.addEventListener("hashchange", () => { readRoute(); render(); });
 
@@ -1239,16 +1270,13 @@ function statusEl() {
 }
 function navItems() {
   if (S.mode === "loading" || !brand()) return [];
-  const it = items();
-  const counts = { planner: it.filter((i) => i.status !== "idea" && i.status !== "posted").length, ideas: it.filter((i) => i.status === "idea").length };
-  const att = attention().length;
+  const it = items(); const b = brand();
+  const att = attention().length; const rc = roundCounts(b, it);
   const multi = allBrands().length > 1;
-  let grp = "";
-  const waiting = openComments().length, late = lateComments().length;
-  return ROUTES.filter((r) => !r.hidden && ((r.id !== "setup" && r.id !== "brandkit") || canEdit()) && (r.id !== "overview" || multi)).map((r) => [r.group && r.group !== grp ? h("span", { class: "nav-group", "aria-hidden": "true" }, (grp = r.group)) : null, h("a", { href: "#" + r.id, "aria-current": S.route === r.id ? "page" : null },
+  const badge = { home: att ? [att, true] : null, content: [it.filter((i) => i.status !== "idea" && i.status !== "posted").length, false], approvals: rc.waiting || rc.changes ? [rc.waiting + rc.changes, !!rc.changes] : null };
+  return ROUTES.filter((r) => !r.hidden && (r.id !== "brand" || canEdit()) && (r.id !== "overview" || multi)).map((r) => h("a", { href: "#" + r.id, "aria-current": S.route === r.id ? "page" : null },
     h("span", null, r.id === "overview" ? "All " + brandWord().toLowerCase() : r.name),
-    r.id === "replies" && waiting ? h("small", { class: "num" + (late ? " badge-warn" : ""), title: waiting + " waiting" + (late ? ", " + late + " past your alert time" : "") }, waiting) :
-    r.id === "planner" && att ? h("small", { class: "num badge-warn", title: att + " things need attention" }, att) : counts[r.id] ? h("small", { class: "num" }, counts[r.id]) : null)]);
+    badge[r.id] && badge[r.id][0] ? h("small", { class: "num" + (badge[r.id][1] ? " badge-warn" : "") }, badge[r.id][0]) : null));
 }
 function brandSwitch(id) {
   const brands = canEdit() ? S.settings?.brands || [] : [];
@@ -1307,13 +1335,48 @@ function station() {
   if (S.mode === "owner" && !S.loaded) return h("p", { class: "muted" }, S.slow ? "Still loading. Check your connection." : "Loading…");
   if (S.mode === "owner" && !brand()) return firstRun();
   if (S.mode !== "owner" && !SNAP) return h("div", { class: "panel" }, h("h2", null, "Nothing published yet"));
-  if ((S.route === "setup" || S.route === "brandkit") && !canEdit()) return home();
-  if (S.route === "overview" && allBrands().length < 2) return planner();
-  return ({ overview, home, planner, brief, brandkit, ideas, replies, repurposer, analyst, setup })[S.route]();
+  if (S.route === "brand" && !canEdit()) return home();
+  if (S.route === "overview" && allBrands().length < 2) return home();
+  return ({ overview, home, content, approvals: approvalsPage, insights, brand: brandPage, replies, repurposer })[S.route]();
 }
 
 function stationHead(title, blurb, actions) {
+  /* Inside the Brand tab, a sub-page's head is a row of actions under the tab's own title. */
+  if (S.inSub) return actions ? h("div", { class: "page-head sub-head" }, h("span"), h("div", { class: "row" }, actions)) : null;
   return h("div", { class: "page-head" }, h("h1", null, title), actions ? h("div", { class: "row" }, actions) : null);
+}
+
+/* ---------- Brand: brief, look, and settings in one tab ---------- */
+function brandPage() {
+  const v = S.brandView || "brief";
+  const tabs = h("div", { class: "seg seg-lg", role: "tablist", "aria-label": "Brand" },
+    [["brief", "Brief"], ["look", "Look"], ["settings", "Settings"]].map(([id, name]) => h("button", { type: "button", role: "tab", "aria-selected": v === id ? "true" : "false", class: v === id ? "on" : null, onclick: () => { S.brandView = id; render(); } }, name)));
+  S.inSub = true;
+  let body; try { body = v === "look" ? brandkit() : v === "settings" ? setup() : brief(); } finally { S.inSub = false; }
+  return [h("div", { class: "page-head" }, h("h1", null, "Brand")), tabs, body];
+}
+
+/* ---------- Approvals: what's out with clients or the team, and what came back ---------- */
+function approvalsPage() {
+  const b = brand(); const it = items(); const rc = roundCounts(b, it);
+  const round = it.filter((i) => inRound(b, i)).sort((a, z) => (a.date || "").localeCompare(z.date || ""));
+  const internal = it.filter((i) => i.status === "review" && i.reviewer && !inRound(b, i));
+  const row = (i) => { const im = (i.media || []).find((m) => m.kind === "image"); const a = i.approval && APPROVAL[i.approval.state] ? i.approval : null;
+    return h("button", { type: "button", class: "ap-row", onclick: () => openEditor(i) },
+      im ? h("img", { src: im.url, alt: "" }) : h("span", { class: "thumb-ph" }, plat(i.platform).short),
+      h("span", { class: "ap-b" }, h("b", null, i.title), h("span", { class: "sub" }, plat(i.platform).name + (i.date ? " · " + fmtDate(i.date) : ""))),
+      a ? h("span", { class: "ap-res" }, h("span", { class: "tag " + APPROVAL[a.state].cls }, APPROVAL[a.state].name), a.by ? h("span", { class: "sub" }, a.by) : null, a.note ? h("span", { class: "sub ap-q" }, "“" + a.note + "”") : null)
+        : h("span", { class: "tag st-review" }, "Waiting")); };
+  return [
+    stationHead("Approvals", "", canEdit() ? h("div", { class: "row" }, round.length ? h("a", { class: "btn btn-ghost", href: "#approve" }, "Client view") : null,
+      h("button", { class: "btn", type: "button", onclick: () => { S.ap = { platform: "", pick: null, sent: "" }; render(); } }, "Send for approval")) : null),
+    h("div", { class: "kpi-row" },
+      h("div", { class: "ktile k1" }, h("span", { class: "label" }, "Waiting"), h("span", { class: "v" }, rc.waiting)),
+      h("div", { class: "ktile k2" }, h("span", { class: "label" }, "Approved"), h("span", { class: "v" }, rc.approved)),
+      h("div", { class: "ktile k3" + (rc.changes ? " warn" : "") }, h("span", { class: "label" }, "Need changes"), h("span", { class: "v" }, rc.changes))),
+    round.length ? h("section", { class: "panel ap-list" }, round.map(row)) : h("section", { class: "panel ap-empty" }, h("h2", null, "Nothing out for approval"), canEdit() ? h("button", { class: "btn", type: "button", onclick: () => { S.ap = { platform: "", pick: null, sent: "" }; render(); } }, "Send for approval") : null),
+    internal.length ? h("div", { class: "sec" }, secH("Team review"), h("section", { class: "panel ap-list" }, internal.map(row))) : null,
+  ];
 }
 
 /* ---------- first run ---------- */
@@ -1649,7 +1712,7 @@ function gauge(pct, label) {
   const svg = '<svg viewBox="0 0 180 100" role="img" aria-label="' + label + '"><path d="M20 86 A70 70 0 0 1 160 86" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>' + (p > 0 ? '<path d="M20 86 A70 70 0 0 1 ' + ex.toFixed(1) + " " + ey.toFixed(1) + '" fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"/>' : "") + '<text x="90" y="80" text-anchor="middle" font-size="26" font-weight="600" fill="var(--ink)">' + Math.round(p * 100) + "%</text></svg>";
   const w = h("div", { class: "gauge" }); w.innerHTML = svg; return w;
 }
-function home() {
+function home(mode) {
   const b = brand(); const A = b.analytics; const nets = A?.networks || []; const t = todayISO();
   const allPosts = A?.posts || []; const posts = allPosts.filter((p) => p.date >= addDays(t, -29));
   const hr = new Date().getHours(); const hello = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
@@ -1674,8 +1737,8 @@ function home() {
 
   const head = h("div", { class: "home-head" },
     h("div", { class: "row" }, h("h1", null, hello + ", " + b.name), ex),
-    h("div", { class: "row" }, homeSearch(), A ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null,
-      S.sample || S.demo ? h("button", { class: "btn", type: "button", onclick: () => { location.hash = "#planner"; setTimeout(planWeek, 0); } }, "Plan my week") : null));
+    h("div", { class: "row" }, homeSearch(),
+      canEdit() ? h("button", { class: "btn", type: "button", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post") : null));
 
   /* ----- Today: what to do first ----- */
   const next = it.filter((i) => i.date >= t && i.status !== "idea" && i.status !== "posted").sort((a, z) => (a.date + a.time).localeCompare(z.date + z.time))[0];
@@ -1687,12 +1750,12 @@ function home() {
     img ? h("img", { src: img, alt: "" }) : h("span", { class: "act-n num" }, big),
     h("span", { class: "act-b" }, h("span", { class: "label" }, label), h("span", { class: "act-t" }, line)));
   const today = h("section", { class: "today" },
-    act(att.length ? "warn" : "", "#planner", null, att.length, "Needs attention", att.length ? att[0].text : "All clear"),
-    next ? act("", null, () => openEditor(next), "", "Next up · " + fmtDate(next.date, { weekday: "short", month: "short", day: "numeric" }), next.title, nextImg ? nextImg.url : "") : act("", "#planner", null, "0", "Next up", "Nothing scheduled"),
+    act(att.length ? "warn" : "", "#content", null, att.length, "Needs attention", att.length ? att[0].text : "All clear"),
+    next ? act("", null, () => openEditor(next), "", "Next up · " + fmtDate(next.date, { weekday: "short", month: "short", day: "numeric" }), next.title, nextImg ? nextImg.url : "") : act("", "#content", null, "0", "Next up", "Nothing scheduled"),
     act(late.length ? "warn" : "", "#replies", null, waiting.length, "Replies waiting", late.length ? late.length + " past " + (Number(b.replyAlertHours) || 24) + " hours" : waiting.length ? "Up to date" : "Inbox clear"),
-    (() => { const rc = roundCounts(b, it); return b.approvals || rc.approved || rc.changes ? act(rc.changes ? "warn" : "", "#planner", null, rc.waiting, "Client approval", rc.approved + " approved · " + rc.changes + " need changes") : null; })());
+    (() => { const rc = roundCounts(b, it); return b.approvals || rc.approved || rc.changes ? act(rc.changes ? "warn" : "", "#content", null, rc.waiting, "Client approval", rc.approved + " approved · " + rc.changes + " need changes") : null; })());
   const counts = statusesFor(b).map((s) => ({ s, n: it.filter((i) => i.status === s.id).length }));
-  const pipe = h("div", { class: "pipe-strip" }, counts.map((c) => h("a", { href: "#planner", class: "pipe-step" }, h("span", { class: "tag st-" + c.s.id }, c.s.name), h("b", { class: "num" }, c.n))));
+  const pipe = h("div", { class: "pipe-strip" }, counts.map((c) => h("a", { href: "#content", class: "pipe-step" }, h("span", { class: "tag st-" + c.s.id }, c.s.name), h("b", { class: "num" }, c.n))));
 
   /* ----- Last 30 days ----- */
   const story = [];
@@ -1701,7 +1764,7 @@ function home() {
     if (lead) story.push(plat(lead.n.platform).name + " is " + (lead.ratio >= 1.15 ? "above" : lead.ratio <= .85 ? "below" : "at") + " the " + lead.n.benchmark.label + ".");
     if (bd && bd.top >= 0 && bd.total >= 8) story.push(DOW[bd.top] + " posts did best.");
   }
-  const hero = story.length ? h("div", { class: "hero-bar" }, h("div", null, h("b", null, story[0]), story.length > 1 ? h("span", null, story.slice(1).join(" ")) : null), h("a", { class: "btn btn-sm hero-btn", href: "#analyst" }, "Analytics")) : null;
+  const hero = story.length ? h("div", { class: "hero-bar" }, h("div", null, h("b", null, story[0]), story.length > 1 ? h("span", null, story.slice(1).join(" ")) : null), h("a", { class: "btn btn-sm hero-btn", href: "#insights" }, "Analytics")) : null;
   const firstNet = lead?.n || nets[0];
   const fr = firstNet ? engRate(firstNet) : null;
   const tiles = h("div", { class: "kpi-row" },
@@ -1749,11 +1812,22 @@ function home() {
       h("a", { href: "#ideas" }, "Get ideas"));
   const pexels = posts.some((p) => p.img && /pexels/.test(p.img));
 
+  if (mode === "insights") return { topPanel, chartPanel, bestPanel, pexels };
+  /* This week: the next seven days, so the plan is visible without opening Content. */
+  const days = [0, 1, 2, 3, 4, 5, 6].map((k) => addDays(t, k));
+  const week = h("div", { class: "wk" }, days.map((d) => {
+    const list = it.filter((i) => i.date === d && i.status !== "idea");
+    return h("div", { class: "wk-day" + (d === t ? " today" : "") },
+      h("span", { class: "wk-d" }, h("b", null, fmtDate(d, { weekday: "short" })), " ", h("span", { class: "num" }, d.slice(8).replace(/^0/, ""))),
+      list.length ? list.map((i) => { const im = (i.media || []).find((m) => m.kind === "image");
+        return h("button", { type: "button", class: "wk-post", onclick: () => openEditor(i), title: i.title },
+          im ? h("img", { src: im.url, alt: "", loading: "lazy" }) : h("span", { class: "wk-ph", style: "background:" + pillarColor(i.pillar) }),
+          h("span", { class: "wk-t" }, i.title), h("span", { class: "tag st-" + i.status }, statusName(i.status))); }) : h("span", { class: "wk-empty" }, "·"));
+  }));
   return [head,
-    h("div", { class: "sec" }, secH("Today"), today, pipe),
-    h("div", { class: "sec" }, secH("Last 30 days", pexels ? info("Example data set to industry medians. Sample photos from Pexels, free to use.") : null), tiles, hero),
-    h("div", { class: "sec" }, secH("Performance"), h("div", { class: "home-grid" }, chartPanel, bestPanel, topPanel, audPanel, conPanel, fmtPanel, webPanel(true))),
-    h("div", { class: "sec" }, secH("Research"), h("div", { class: "home-grid" }, trend, industryPanel(true)))];
+    h("div", { class: "sec" }, secH("Today"), today),
+    h("div", { class: "sec" }, secH("Last 30 days", pexels ? info("Example data set to industry medians. Sample photos from Pexels, free to use.") : null), tiles),
+    h("div", { class: "sec" }, h("div", { class: "panel-h" }, secH("This week"), h("a", { class: "link-sm", href: "#content" }, "Open calendar")), week)];
 }
 
 /* ---------- What's working in your industry: recent outlier posts from vidIQ ---------- */
@@ -2006,7 +2080,7 @@ function webPanel(compact) {
   const engFor = (r) => posts.find((p) => p.title === r.title && p.platform === r.platform)?.engagements;
   const head = h("div", { class: "panel-h" }, h("h2", null, "Clicks and sales from social"), W?.example ? h("span", { class: "tag tag-ex" }, "Example data") : W ? h("span", { class: "tag" }, (W.source || "Google Analytics") + " · " + fmtDate(W.asOf)) : null, info("Visits and sales from posts with tagged links, from Google Analytics. Engagement shows who noticed a post; visits and sales show what it did for the business."));
   if (!W) return h("section", { class: "panel" + (compact ? "" : "") }, head,
-    compact ? h("a", { class: "link-sm", href: "#analyst" }, "Connect Google Analytics") : webImport());
+    compact ? h("a", { class: "link-sm", href: "#insights" }, "Connect Google Analytics") : webImport());
   const rows = W.rows.slice().sort((a, z) => (z.keyEvents || 0) - (a.keyEvents || 0) || z.sessions - a.sessions);
   return h("section", { class: "panel" + (compact ? " span3" : "") }, head,
     h("div", { class: "kpi-row mini3" },
@@ -2170,7 +2244,7 @@ function approveView() {
     const it = items().find((x) => x.id === p.id); if (!it) return false;
     return saveItem(Object.assign({}, it, { status: state === "approved" ? "ready" : "drafting", reviewer: who, reviewNote: note, approval: { state, note, by: who, at: new Date().toISOString(), round: b.reviewRound || "" } }), true);
   };
-  return [S.demo ? h("div", { class: "banner", role: "note" }, h("span", null, "Client view"), h("a", { href: "#planner" }, "Back to Planner")) : null, reviewPage(pk, answers, respond)];
+  return [S.demo ? h("div", { class: "banner", role: "note" }, h("span", null, "Client view"), h("a", { href: "#content" }, "Back to Planner")) : null, reviewPage(pk, answers, respond)];
 }
 
 /* Real artifact, client side: read the packet and write answers to the shared responses path. */
@@ -2298,7 +2372,7 @@ async function planWeek() {
 }
 
 /* ---------- Planner ---------- */
-function planner() {
+function content() {
   const all = items(); const t = todayISO();
   const by = (s) => all.filter((i) => i.status === s);
   const att = attention();
@@ -2332,23 +2406,21 @@ function planner() {
       return h("div", { class: "col" },
         h("div", { class: "col-h" }, h("span", { class: "tag st-" + s.id }, s.name), h("span", { class: "num" }, list.length)),
         shown.length ? shown.map(card) : h("p", { class: "empty-col" }, "None"),
-        list.length > shown.length ? h("a", { href: s.id === "idea" ? "#ideas" : "#planner", class: "more" }, (list.length - shown.length) + " more") : null);
+        list.length > shown.length ? h("a", { href: s.id === "idea" ? "#ideas" : "#content", class: "more" }, (list.length - shown.length) + " more") : null);
     }));
 
+  const cv = S.contentView || "week";
+  const tabs = h("div", { class: "seg seg-lg", role: "tablist", "aria-label": "View" },
+    [["week", "Week"], ["month", "Month"], ["board", "Board"], ["feed", "Feed"], ["ideas", "Ideas"]].map(([id, name]) => h("button", { type: "button", role: "tab", "aria-selected": cv === id ? "true" : "false", class: cv === id ? "on" : null, onclick: () => { S.contentView = id; render(); } }, name, id === "ideas" && by("idea").length ? h("small", { class: "num seg-n" }, by("idea").length) : null)));
+  const body = cv === "ideas" ? ideas() : cv === "board" ? board : cv === "feed" ? gridView(all) : cv === "month" ? monthView(all) : weeksView(all, mon);
   return [
-    stationHead("Planner", "",
+    stationHead("Content", "",
       canEdit() ? h("div", { class: "row" },
+        h("a", { class: "btn btn-ghost", href: "#repurposer" }, "From a long post"),
         S.sample || S.demo ? h("button", { class: "btn btn-ghost", type: "button", onclick: planWeek, disabled: S.weekBusy }, S.weekBusy ? [spin(), " Planning"] : "Plan my week") : null,
-        h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.ap = { platform: "", pick: null, sent: "" }; render(); } }, "Send for approval"),
         h("button", { class: "btn", onclick: () => openEditor({ status: "drafting", platform: brandPlatforms()[0], pillar: pillars()[0]?.id || "" }) }, "New post")) : null),
-    (() => { const b = brand(); const rc = roundCounts(b, items()); if (!rc.waiting && !rc.approved && !rc.changes) return null;
-      return h("div", { class: "ap-strip", role: "status" }, h("b", null, "Client approval"),
-        h("span", { class: "tag st-review" }, rc.waiting + " waiting"), h("span", { class: "tag st-posted" }, rc.approved + " approved"), h("span", { class: "tag tag-late" }, rc.changes + " need changes"),
-        h("a", { class: "link-sm", href: "#approve" }, "Client view")); })(),
     S.weekError ? h("p", { class: "flag" }, S.weekError) : null,
-    attention_,
-    h("div", { class: "sec" }, h("div", { class: "panel-h" }, secH("Calendar"), switcher), view),
-    h("div", { class: "sec" }, secH("Pipeline"), summary, board),
+    tabs, body,
   ];
 }
 
@@ -2757,12 +2829,9 @@ function ideas() {
             h("button", { class: "btn btn-sm btn-ghost", onclick: () => openEditor(x) }, "Edit")) : null)));
     }) : h("p", { class: "muted" }, "No ideas yet"));
 
-  return [stationHead("Ideas", "", canEdit() && (S.sample || S.demo) ? h("button", { class: "btn", type: "button", onclick: suggestIdeas, disabled: S.ideaBusy }, S.ideaBusy ? [spin(), " Thinking"] : "Suggest 5 ideas") : null),
+  return [h("div", { class: "row" }, canEdit() && (S.sample || S.demo) ? h("button", { class: "btn btn-ghost", type: "button", onclick: suggestIdeas, disabled: S.ideaBusy }, S.ideaBusy ? [spin(), " Thinking"] : "Suggest 5 ideas") : null),
     canEdit() && !S.demo ? briefGate() : null,
-    h("div", { class: "sec" }, secH("New"), h("div", { class: "ideas-top" }, add, suggest)),
-    h("div", { class: "sec" }, secH("Idea bank", h("span", { class: "tag" }, String(list.length))), grouped),
-    h("div", { class: "sec" }, secH("Research"), industryPanel(false)),
-    h("div", { class: "sec" }, secH("Pillars"), pillarCards)];
+    add, S.suggestions.length || S.ideaBusy || S.ideaError ? suggest : null, grouped];
 }
 
 function researchOf(b) { return Object.assign({ seeds: "", country: "US", search: true, trend: true }, b.research || {}); }
@@ -3025,7 +3094,7 @@ async function runRepurpose() {
 }
 
 /* ---------- Analyst ---------- */
-function analyst() {
+function insights() {
   const b = brand(); const A = b.analytics; const owner = canEdit();
   const nets = A?.networks || [];
   const kpiFor = (n) => {
@@ -3043,7 +3112,7 @@ function analyst() {
       h("div", { class: "kpis" },
         h("div", { class: "kpi" }, h("span", { class: "label" }, r ? r.label : "Engagement rate"), h("span", { class: "v" + (r ? "" : " blank") }, r ? fmtPct(r.value) : "___"), compare),
         cards.map(([l, v]) => h("div", { class: "kpi" }, h("span", { class: "label" }, l), h("span", { class: "v" + (v == null ? " blank" : "") }, fmtNum(v))))),
-      bm ? h("div", { class: "meta" }, h("span", { class: "tag" }, "Median " + fmtPct(bm.rate)), info("Benchmark: " + fmtPct(bm.rate) + (bm.basis === "impressions" ? " by impressions" : " per post") + (bm.postsPerWeek ? " and " + bm.postsPerWeek + " posts a week" : "") + ", " + bm.label + " (" + bm.source + ")." + (m.posts != null && bm.postsPerWeek ? " You posted " + (m.posts / 30 * 7).toFixed(1) + " a week." : ""))) : null);
+      bm ? h("div", { class: "meta" }, info("Benchmark: " + fmtPct(bm.rate) + (bm.basis === "impressions" ? " by impressions" : " per post") + (bm.postsPerWeek ? " and " + bm.postsPerWeek + " posts a week" : "") + ", " + bm.label + " (" + bm.source + ")." + (m.posts != null && bm.postsPerWeek ? " You posted " + (m.posts / 30 * 7).toFixed(1) + " a week." : ""))) : null);
   };
 
   const source = A && A.example ? h("span", { class: "row" }, h("span", { class: "tag tag-ex" }, "Example data"), info("A sample brand set to its industry's median results, from Rival IQ's 2025 benchmark report (brands with 25,000 to 1,000,000 Facebook fans) and Socialinsider's 2025 LinkedIn study.")) : A ? h("span", { class: "row" },
@@ -3063,7 +3132,7 @@ function analyst() {
 
   const newAcct = A && !(A.posts || []).length ? h("section", { class: "panel" }, h("h2", null, "No posts yet")) : null;
 
-  const insights = (A?.insights || []).length ? h("section", { class: "panel" }, h("h2", null, "Insights"),
+  const insightList = (A?.insights || []).length ? h("section", { class: "panel" }, h("h2", null, "Insights"),
     h("ul", { class: "insights" }, A.insights.map((i) => h("li", { class: "ins-" + (i.kind || "note") }, h("b", null, i.kind === "working" ? "Working: " : i.kind === "not" ? "Not working: " : ""), i.text)))) : null;
 
   const best = (A?.bestTimes || []).length ? h("section", { class: "panel" }, h("h2", null, "Best times to post"),
@@ -3101,13 +3170,14 @@ function analyst() {
     }) : h("p", { class: "muted" }, "No goals yet"));
 
   return [
-    stationHead("Analytics", "", h("div", { class: "row" }, refresh, A || owner ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null)),
-    source ? h("div", { class: "row" }, source) : null, connect,
+    stationHead("Insights", "", h("div", { class: "row" }, source, refresh, A || owner ? h("button", { class: "btn btn-ghost", type: "button", onclick: () => { S.report = true; render(); } }, "Monthly report") : null)),
+    connect,
     nets.length ? h("div", { class: "sec" }, secH("Accounts"), h("div", { class: "kpi-stack" }, nets.map(kpiFor))) : null, newAcct,
-    h("div", { class: "sec" }, secH("Goals and insights"), h("div", { class: "two-col" }, goalPanel, insights)),
-    h("div", { class: "sec" }, secH("Business results"), webPanel(false)),
-    A ? h("div", { class: "sec" }, secH("Growth and competitors"), growthPanel(b), competitorsPanel()) : null,
-    best, table ? h("div", { class: "sec" }, secH("Post data"), table) : null,
+    A && (A.posts || []).length ? (() => { const P = home("insights"); return h("div", { class: "sec" }, secH("Posts"), P.topPanel, h("div", { class: "two-col" }, P.chartPanel, P.bestPanel)); })() : null,
+    h("div", { class: "sec" }, secH("Goals and results"), goalPanel, webPanel(false)),
+    A ? h("div", { class: "sec" }, secH("Audience"), growthPanel(b), competitorsPanel()) : null,
+    h("div", { class: "sec" }, secH("Trends"), industryPanel(false)),
+    table ? h("div", { class: "sec" }, secH("All posts"), table) : null,
   ];
 }
 /* Engagement per post as a share of followers, the way Rival IQ benchmarks it.
