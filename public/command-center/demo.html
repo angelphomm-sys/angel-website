@@ -625,7 +625,7 @@ tr.you-row td { background: var(--soft); }
   const RIQ = "Rival IQ 2025";
   const bm = (rate, ppw, label, basis, source) => ({ rate, postsPerWeek: ppw, label, basis: basis || "followers", source: source || RIQ });
   const BR = {
-    cafe: { id: "cafe", brief: { positioning: "The neighborhood cafe that bakes in house every morning.", persona: "Remote workers and neighbors, 25 to 45, who want a reliable spot to work or meet and come back weekly.", offers: "Free refill on drip coffee. Oat milk made in house. Saturday-only cardamom buns.", avoid: "No health claims. Never mention other cafes by name. No fake urgency.", worked: "Behind-the-bar posts and regulars' stories get the most saves." }, name: "Corner Cup Coffee", industry: "Food & Beverage", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 5,
+    cafe: { id: "cafe", brief: { positioning: "The neighborhood cafe that bakes in house every morning.", persona: "Remote workers and neighbors, 25 to 45, who want a reliable spot to work or meet and come back weekly.", offers: "Free refill on drip coffee. Oat milk made in house. Saturday-only cardamom buns.", avoid: "No health claims. Never mention other cafes by name. No fake urgency.", worked: "Behind-the-bar posts and regulars' stories get the most saves." }, name: "Corner Cup Coffee", industry: "Food & Beverage", platforms: ["instagram", "facebook"], language: "English", postsPerWeek: 6,
       pillars: [{ id: "c1", name: "Behind the bar", desc: "How drinks and food get made." }, { id: "c2", name: "New on the menu", desc: "Seasonal drinks and specials." }, { id: "c3", name: "Regulars", desc: "Customers and neighbors, with permission." }, { id: "c4", name: "Events", desc: "Open mics, tastings, pop-ups." }],
       voice: voice.concat(["Sound like a friendly neighbor, not an ad."]),
       samples: "Fresh batch of cardamom buns just came out. They go fast on Saturdays, so come early.\n\nOur oat milk is now made in house. Same price, better foam.",
@@ -693,6 +693,20 @@ tr.you-row td { background: var(--soft); }
       item("cf6", "cafe", "Holiday hours", "ready", "facebook", "c4", null, "Holiday hours: closed the 25th, open 8 to 2 on the 24th and 31st."),
       item("cf7", "cafe", "Latte art class sign-ups", "idea", "instagram", "c4"),
       item("cf8", "cafe", "Where our beans come from", "idea", "instagram", "c1"),
+      item("cf10", "cafe", "Croissants, fresh at 7", "posted", "instagram", "c1", -9, "Butter croissants come out of the oven at 7. The first tray is gone by 8."),
+      item("cf11", "cafe", "Pour-over, slowed down", "posted", "instagram", "c1", -12, "Four minutes, one cup, our single-origin of the month. Ask for it at the bar."),
+      item("cf12", "cafe", "Our window seat", "posted", "instagram", "c3", -15, "The best seat in the house. Bring a book and stay a while."),
+      item("cf13", "cafe", "Meet the morning crew", "posted", "instagram", "c3", -18, "Say hi to the people who open the doors at 6 every morning."),
+      item("cf14", "cafe", "The pastry case at 8 am", "posted", "instagram", "c2", -21, "Everything in the case is baked here, this morning."),
+      item("cf15", "cafe", "Rainy day, warm seats", "posted", "instagram", "c3", -24, "Rain outside, warm drinks inside. Doors open until 6."),
+      item("cf16", "cafe", "Weekend pastry lineup", "ready", "instagram", "c2", 2, "This weekend's case: cardamom buns, morning buns, and the first cherry danish of the season. Swipe for all three."),
+      item("cf17", "cafe", "Latte art, up close", "drafting", "instagram", "c1", 9, "What a rosetta takes: steamed milk, a steady pour, and about a thousand practice cups."),
+      item("cf18", "cafe", "Behind the bar: Saturday rush", "ready", "instagram", "c1", 11, "Saturday at 10: three baristas, one line, and a lot of oat milk."),
+      item("cf19", "cafe", "Holiday drinks menu", "drafting", "instagram", "c2", 8, "Three holiday drinks, back for December. Which one are you ordering first?"),
+      item("cf20", "cafe", "Regulars: what's your usual?", "ready", "instagram", "c3", 10, "We asked our regulars for their usual in one word. Most popular answer: cortado."),
+      item("cf21", "cafe", "Cherry danish, this week only", "drafting", "instagram", "c2", 12, "Cherry danish is here for one week. Saturday batches sell out first."),
+      item("cf22", "cafe", "Live music Friday", "ready", "facebook", "c4", 13, "Live music this Friday at 7. Free, and the kitchen stays open late."),
+      item("cf23", "cafe", "Cold brew, explained", "idea", "instagram", "c1"),
       item("cf9", "cafe", "Gift card bundle for the holidays", "review", "instagram", "c2", 5, "Give the gift of a morning out. Gift cards are at the register, any amount.", { reviewer: "Owner", reviewSince: since(1) }),
     ],
     bikes: [
@@ -893,15 +907,16 @@ tr.you-row td { background: var(--soft); }
   /* Photos for the sample posts: free-license stock from Pexels, linked (not copied) and credited in the page.
      Each brand maps post ids to a Pexels photo id. Sizes follow Instagram's 4:5 and TikTok's 9:16. */
   const PHOTO = { cf1: 33650320, cf2: 27429806, cf3: 40408024, cf4: 459489, cf5: 29516134, cf6: 34686217, cf9: 30427444,
+    cf10: 13743229, cf11: 5461657, cf12: 9510492, cf13: 2101154, cf14: 10752710, cf15: 17108324, cf16: [14131856, 29650140, 33650320], cf17: 34255748, cf18: 31851151, cf19: 35464065, cf20: 4921263, cf21: 12528178, cf22: 40408024,
     bk1: 10263879, bk2: 33723004, bk3: 5803350, bk5: 34185192,
     fu1: 38615519, fu2: 1640771, fu3: 13863727, fu4: 12890879, fu5: 1640775, fu6: 14466951, fu7: 3764533,
     rg1: 10772123, rg2: 2526025, rg4: 18266098, rg5: 19187316 };
   function withMedia(list) {
     return list.map((it) => {
-      const id = PHOTO[it.id];
-      if (!id || it.status === "idea" || !["instagram", "tiktok", "facebook"].includes(it.platform)) return it;
+      const ids = PHOTO[it.id] ? [].concat(PHOTO[it.id]) : [];
+      if (!ids.length || it.status === "idea" || !["instagram", "tiktok", "facebook"].includes(it.platform)) return it;
       const tall = it.platform === "tiktok"; const w = tall ? 540 : 720, hh = tall ? 960 : 900;
-      return Object.assign({}, it, { media: [{ kind: "image", url: px(id, w, hh), name: "pexels-" + id + ".jpg", type: "image/jpeg", size: 90000, w, h: hh, alt: it.title, credit: "Pexels photo " + id, creditUrl: "https://www.pexels.com/photo/" + id + "/" }] });
+      return Object.assign({}, it, { media: ids.map((id) => ({ kind: "image", url: px(id, w, hh), name: "pexels-" + id + ".jpg", type: "image/jpeg", size: 90000, w, h: hh, alt: it.title, credit: "Pexels photo " + id, creditUrl: "https://www.pexels.com/photo/" + id + "/" })) });
     });
   }
   /* Example post history: fills each network's post count for the last 30 days so Home can chart it.
@@ -938,8 +953,21 @@ tr.you-row td { background: var(--soft); }
     return A;
   }
 
+  /* More sample posts with photos for the other brands, so their feeds and calendars look in use. Example data. */
+  ["bikes", "fuel", "ridgeline"].forEach((k) => {
+    const pool = POOL[k]; const pil = BR[k].pillars;
+    [-8, -11, -14, -17, -20, -23].forEach((d, n) => { const id = k.slice(0, 2) + "x" + n; ITEMS[k].push(item(id, k, pool.titles[n], "posted", "instagram", pil[n % pil.length].id, d, pool.titles[n] + ".")); PHOTO[id] = pool.photos[n]; });
+    [9, 11, 13].forEach((d, j) => { const n = 6 + j; const id = k.slice(0, 2) + "x" + n; ITEMS[k].push(item(id, k, pool.titles[n], j === 1 ? "drafting" : "ready", "instagram", pil[n % pil.length].id, d, pool.titles[n] + ".")); PHOTO[id] = pool.photos[n]; });
+  });
+  /* Simple sample logos, so each brand looks set up. */
+  const LOGO = (bg, fg, txt, font) => "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='" + bg + "'/><text x='32' y='42' font-family='" + (font || "Georgia, serif") + "' font-size='" + (txt.length > 2 ? 19 : 26) + "' font-weight='700' fill='" + fg + "' text-anchor='middle'>" + txt + "</text></svg>");
+  BR.cafe.theme = { logo: LOGO("#6B3E26", "#F3E3CF", "CC") };
+  BR.bikes.theme = { logo: LOGO("#2F6B4F", "#EAF4EC", "TB", "Arial, sans-serif") };
+  BR.fuel.theme = { logo: LOGO("#E0592A", "#FFF4EC", "F&amp;F", "Arial, sans-serif") };
+  BR.ridgeline.theme = { logo: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#1F3A5F'/><path d='M10 46 L26 22 L34 34 L40 26 L54 46 Z' fill='#DCE8F4'/></svg>") };
+
   window.CC_DEMO = {
-    role, version: 8, storageKey: "cc-demo-" + role, bannerText: R.banner,
+    role, version: 9, storageKey: "cc-demo-" + role, bannerText: R.banner,
     seed: () => {
       const brands = R.brands.map((k) => Object.assign(JSON.parse(JSON.stringify(BR[k])), { approvals: !!R.approvals }));
       /* Example follower history: four monthly pulls ending today. */

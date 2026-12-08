@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     // Every page that moved. The /blog/* ones also get a /journal/* alias below that goes to the final page in one hop.
     const moved = [
       // The Yoodlize post was folded into the case study, and the case study was archived 2026-09-24.
+      // The kit moved onto the command center page, 2026-12-08.
+      { source: "/projects/command-center/kit", destination: "/projects/command-center#kit", permanent: true },
       { source: "/blog/yoodlize-youtube-campaign", destination: "/work", permanent: true },
       { source: "/case/yoodlize-party", destination: "/work", permanent: true },
       // Nine posts removed at Angel's request, 2026-09-23. Old links still resolve.

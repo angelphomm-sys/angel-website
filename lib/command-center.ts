@@ -6,7 +6,7 @@
 // Connector list checked against Claude's connector directory on 2026-12-03 (search tools added 2026-12-04). No Hootsuite, Sprout Social,
 // Later, or Planable connector was listed; Sprout and Sprinklr data can come through Supermetrics.
 
-export const KIT_URL = "/projects/command-center/kit";
+export const KIT_URL = "/projects/command-center#kit";
 export const LIVE_URL = "https://claude.ai/artifact/8kRrjX8GDyujyWvtUeYJVh";
 // Set once the LinkedIn post is live. Until then the page shows a pending note.
 export const LINKEDIN_POST_URL = "";
