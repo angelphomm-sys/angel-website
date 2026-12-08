@@ -1115,7 +1115,7 @@ function readRoute() {
   S.route = ROUTES.some((x) => x.id === r) ? r : "home";
 }
 function openBrand(id, route) { const next = Object.assign(clone(S.settings), { activeBrand: id }); S.settings.activeBrand = id; saveSettings(next); if (route) location.hash = "#" + route; render(); }
-window.addEventListener("hashchange", () => { readRoute(); render(); });
+window.addEventListener("hashchange", () => { S.ap = null; readRoute(); render(); });
 
 /* ---------- boot ---------- */
 readRoute(); render(); boot();
