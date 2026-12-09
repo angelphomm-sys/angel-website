@@ -136,8 +136,8 @@ export default function About() {
       </Section>
 
 
-      {/* What shapes how I think: the books on my shelf, then the films on my screen (back 2026-12-08), each opening to a favorite quote. */}
-      <Section title="What shapes how I think" id="shelf">
+      {/* Off the clock (renamed 2026-12-08, was "What shapes how I think"): the books on my shelf, then the films on my screen (back 2026-12-08), each opening to a favorite quote. */}
+      <Section title="Off the clock" id="shelf">
         <h3 className="text-[13px] font-semibold uppercase tracking-[0.08em]">On my shelf</h3>
         <Shelf books={shelf.filter((b) => b.kind === "book")} />
         <h3 id="screen" className="text-[13px] font-semibold uppercase tracking-[0.08em] mt-6 scroll-mt-24">On my screen</h3>

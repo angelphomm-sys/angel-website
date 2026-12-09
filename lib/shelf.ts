@@ -1,6 +1,6 @@
 import type { Book } from "@/components/Shelf";
 
-// "What shapes how I think" on About: books that open to a favorite quote, then the films on my screen.
+// "Off the clock" on About: books that open to a favorite quote, then the films on my screen.
 // Films came back 2026-12-08 (Angel): quote only, no lesson. A film without a confirmed quote shows none until she picks one.
 // `quote` is word-for-word from the work, checked against more than one source; `quoteBy` names the speaker.
 // `lesson` is what it taught her, in her voice (personal, not forced to marketing): drafts for her to edit.
