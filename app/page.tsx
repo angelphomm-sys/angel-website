@@ -52,7 +52,7 @@ export default function Home() {
             <span className="sr-only">{site.name}, {site.role.toLowerCase()}</span>
             <BrandMark variant="stacked" className="w-full max-w-[860px] text-cream" />
           </h1>
-          <p className="max-w-[40ch] text-[19px] md:text-[23px] leading-snug font-medium tracking-[-0.01em]">I&apos;m a first-generation {site.role.toLowerCase()} who works across search, email, social, and content. I build my own AI tools to do the work better.</p>
+          <p className="max-w-[40ch] text-[19px] md:text-[23px] leading-snug font-medium tracking-[-0.01em]">I&apos;m a first-generation, AI-forward {site.role.toLowerCase()} who works across search, email, social, and content.</p>
         </div>
       </div>
     </section>
