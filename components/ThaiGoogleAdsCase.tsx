@@ -434,104 +434,111 @@ const FEED_SECONDS = 3.2;
 const FEED_LINES = 14;
 
 // A thermal receipt printer, synthesized with Web Audio: no audio file, nothing to license.
-// The sound of a POS printer is its stepper motor: a buzzy, pitched whine in short line bursts ("bzzt-bzzt-bzzzzt"),
-// then the auto-cutter's "chk". Each burst is a square wave chopped by a faster square (the motor's steps), through a
-// bandpass, with a little paper-friction noise under it. Bursts line up with the paper's line steps in @keyframes feed;
-// the line that brings TOTAL SPENT out runs a little longer. Browsers block sound without a user action, so this only
-// runs from the button (the automatic print on scroll stays silent).
+// What you hear from a POS thermal printer is its paper-feed stepper motor, not the print head: thousands of tiny
+// mechanical steps a second, which blur into a gritty, buzzy "zzzrrrt". So this builds the motor as a train of clicks
+// (one per step, in a four-phase pattern of strengths, the way a stepper's coils fire), rings them through two
+// resonances for the plastic housing, and adds a little paper friction. Printed lines run the motor a touch slower
+// than blank feed, each run spins up for a few milliseconds, and the head pauses between some lines. It ends on the
+// auto-cutter: a short whir, a sharp "chk", and a low thunk. Bursts line up with the paper's line steps in
+// @keyframes feed. Browsers block sound without a user action, so this only runs from the button.
 // sound:start and sound:end mark this block so it can be rendered offline (OfflineAudioContext) for a waveform check.
 function scheduleReceiptSound(ctx: BaseAudioContext, dest: AudioNode, t0: number, seconds: number, lines: number) {
-  const bus = ctx.createDynamicsCompressor();
-  bus.threshold.value = -16;
-  bus.knee.value = 6;
-  bus.ratio.value = 8;
-  bus.attack.value = 0.002;
-  bus.release.value = 0.06;
-  const master = ctx.createGain();
-  master.gain.value = 0.12;
-  bus.connect(master).connect(dest);
-
-  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-  const data = noise.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-
-  // A gain that clicks on and off in 5ms, holding in between.
-  const envelope = (at: number, len: number, level: number) => {
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, at);
-    g.gain.linearRampToValueAtTime(level, at + 0.005);
-    g.gain.setValueAtTime(level, at + len - 0.005);
-    g.gain.linearRampToValueAtTime(0, at + len);
-    return g;
-  };
-
-  // One printed line: the motor whine, chopped by its steps, plus paper friction.
-  const pitch = 820 + Math.random() * 160;
-  const stepRate = 200 + Math.random() * 40;
-  const line = (at: number, len: number) => {
-    const tone = ctx.createOscillator();
-    tone.type = "square";
-    tone.frequency.value = pitch * (0.95 + Math.random() * 0.1);
-    const chop = ctx.createGain();
-    chop.gain.value = 0.5;
-    const steps = ctx.createOscillator();
-    steps.type = "square";
-    steps.frequency.value = stepRate * (0.93 + Math.random() * 0.14);
-    const depth = ctx.createGain();
-    depth.gain.value = 0.5;
-    steps.connect(depth).connect(chop.gain);
-    const band = ctx.createBiquadFilter();
-    band.type = "bandpass";
-    band.frequency.value = 2200;
-    band.Q.value = 1.6;
-    tone.connect(chop).connect(band).connect(envelope(at, len, 0.9)).connect(bus);
-
-    const paper = ctx.createBufferSource();
-    paper.buffer = noise;
-    const hiss = ctx.createBiquadFilter();
-    hiss.type = "bandpass";
-    hiss.frequency.value = 4000;
-    hiss.Q.value = 0.8;
-    paper.connect(hiss).connect(envelope(at, len, 0.12)).connect(bus);
-
-    for (const src of [tone, steps]) { src.start(at); src.stop(at + len + 0.01); }
-    paper.start(at, Math.random() * 0.8, len + 0.01);
-  };
-
+  const sr = ctx.sampleRate;
   const per = (seconds * 0.94) / lines;
+  const cutAt = lines * per + 0.06; // seconds from t0
+  const total = cutAt + 0.2;
+  const buf = ctx.createBuffer(1, Math.ceil(total * sr), sr);
+  const out = buf.getChannelData(0);
+  const rand = () => Math.random() * 2 - 1;
+
+  // One motor step: a click with a hair of grit, so the train sounds mechanical, not electronic.
+  const click = (at: number, amp: number) => {
+    const i0 = Math.floor(at * sr);
+    const len = Math.floor(sr * 0.00045);
+    for (let k = 0; k < len && i0 + k < out.length; k++) out[i0 + k] += amp * (k === 0 ? 1 : rand() * 0.5 * (1 - k / len));
+  };
+  const phases = [1, 0.55, 0.85, 0.45];
+
+  // A motor run from `from` to `to` (seconds) at about `hz` steps a second, spinning up over the first 25ms.
+  const run = (from: number, to: number, hz: number, amp: number) => {
+    let t = from;
+    let n = 0;
+    while (t < to) {
+      const spin = Math.min(1, 0.55 + ((t - from) / 0.025) * 0.45);
+      const fall = Math.min(1, (to - t) / 0.006);
+      click(t, amp * phases[n % 4] * fall * (0.9 + Math.random() * 0.2));
+      const wobble = 1 + 0.03 * Math.sin((t - from) * 2 * Math.PI * 9);
+      t += 1 / (hz * spin * wobble * (0.985 + Math.random() * 0.03));
+      n++;
+    }
+    // Paper friction under the run.
+    const a = Math.floor(from * sr), b = Math.min(out.length, Math.floor(to * sr));
+    for (let i = a; i < b; i++) out[i] += rand() * 0.035 * amp;
+  };
+
   const totalLine = Math.round(lines * 0.45);
   for (let i = 0; i < lines; i++) {
-    const at = t0 + i * per;
-    const gap = i === totalLine ? 0.012 : 0.03 + Math.random() * 0.04;
-    line(at, per - gap);
+    const at = i * per;
+    const blank = i !== totalLine && Math.random() < 0.25; // blank feed runs faster and smoother
+    const pause = i === totalLine ? 0.004 : Math.random() < 0.5 ? 0.012 + Math.random() * 0.02 : 0.003;
+    run(at, at + per - pause, blank ? 1450 : 1050 + Math.random() * 120, blank ? 0.7 : 1);
+  }
+  // The cutter motor whirs, then the blade.
+  run(cutAt - 0.09, cutAt, 620, 0.8);
+  click(cutAt, 3);
+  click(cutAt + 0.0012, -2);
+  for (let k = 0, i0 = Math.floor(cutAt * sr); k < sr * 0.03 && i0 + k < out.length; k++) {
+    out[i0 + k] += rand() * 0.9 * Math.exp(-k / (sr * 0.006));
   }
 
-  // The auto-cutter: a bright "ch" of noise, then a low "k" thunk.
-  const end = t0 + lines * per + 0.08;
-  const cut = ctx.createBufferSource();
-  cut.buffer = noise;
-  const high = ctx.createBiquadFilter();
-  high.type = "highpass";
-  high.frequency.value = 2000;
-  const cutGain = ctx.createGain();
-  cutGain.gain.setValueAtTime(0, end);
-  cutGain.gain.linearRampToValueAtTime(1, end + 0.002);
-  cutGain.gain.exponentialRampToValueAtTime(0.001, end + 0.03);
-  cut.connect(high).connect(cutGain).connect(bus);
-  cut.start(end, Math.random() * 0.8, 0.035);
+  // Level the motor (not the cutter's snap) to full scale, soft-clip the snap, then shape: the housing rings near
+  // 1.1kHz and 3kHz; cut the rumble and the fizz.
+  let peak = 0;
+  for (let i = 0, motorEnd = Math.floor((cutAt - 0.1) * sr); i < motorEnd; i++) peak = Math.max(peak, Math.abs(out[i]));
+  if (peak > 0) for (let i = 0; i < out.length; i++) out[i] = Math.tanh((out[i] / peak) * 1.2);
 
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const low = ctx.createBiquadFilter();
+  low.type = "highpass";
+  low.frequency.value = 350;
+  const top = ctx.createBiquadFilter();
+  top.type = "lowpass";
+  top.frequency.value = 7000;
+  const body = ctx.createBiquadFilter();
+  body.type = "peaking";
+  body.frequency.value = 1100;
+  body.Q.value = 2;
+  body.gain.value = 7;
+  const shell = ctx.createBiquadFilter();
+  shell.type = "peaking";
+  shell.frequency.value = 3000;
+  shell.Q.value = 3;
+  shell.gain.value = 9;
+  const bus = ctx.createDynamicsCompressor();
+  bus.threshold.value = -14;
+  bus.ratio.value = 6;
+  bus.attack.value = 0.002;
+  bus.release.value = 0.08;
+  const master = ctx.createGain();
+  master.gain.value = 0.5;
+  src.connect(low).connect(top).connect(body).connect(shell).connect(bus).connect(master).connect(dest);
+  src.start(t0);
+
+  // The low thunk as the blade bottoms out.
+  const end = t0 + cutAt;
   const thunk = ctx.createOscillator();
   thunk.type = "sine";
-  thunk.frequency.setValueAtTime(150, end + 0.028);
-  thunk.frequency.exponentialRampToValueAtTime(90, end + 0.05);
+  thunk.frequency.setValueAtTime(160, end + 0.004);
+  thunk.frequency.exponentialRampToValueAtTime(85, end + 0.04);
   const thunkGain = ctx.createGain();
-  thunkGain.gain.setValueAtTime(0, end + 0.028);
-  thunkGain.gain.linearRampToValueAtTime(1, end + 0.03);
+  thunkGain.gain.setValueAtTime(0, end + 0.004);
+  thunkGain.gain.linearRampToValueAtTime(0.5, end + 0.006);
   thunkGain.gain.exponentialRampToValueAtTime(0.001, end + 0.05);
-  thunk.connect(thunkGain).connect(bus);
-  thunk.start(end + 0.028);
+  thunk.connect(thunkGain).connect(master);
+  thunk.start(end + 0.004);
   thunk.stop(end + 0.06);
-  return end + 0.06;
+  return t0 + total;
 }
 // sound:end
 
