@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -18,15 +18,15 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Angel's one family, from the brand sheet. Self-hosted at build time, with the width axis for condensed display lines.
-const instrument = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], display: "swap", variable: "--font-instrument" });
+// Angel's one family (2026-12-08): Onest, self-hosted at build time.
+const onest = Onest({ subsets: ["latin"], display: "swap", variable: "--font-onest" });
 
-// The browser bar and the home-screen splash take the brand red, as the app icon does.
-export const viewport: Viewport = { themeColor: "#BB2426" };
+// The browser bar and the home-screen splash take Jazzberry Jam, as the app icon does.
+export const viewport: Viewport = { themeColor: "#AE1C52" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={instrument.variable}>
+    <html lang="en" className={onest.variable}>
       <body className="antialiased min-h-screen flex flex-col">
         <a href="#main" className="skip-link">Skip to content</a>
         <Header />

@@ -3,8 +3,9 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { TrackLink } from "@/components/Track";
+import { FlowerTitle } from "@/components/FlowerTitle";
 
-export const metadata: Metadata = pageMeta({ title: "Portrait Photography in Utah", description: "Portrait, senior, and couples photography in Utah. Eight years of Prime Collectives, run as my own small business from first message to delivered gallery.", path: "/photography" });
+export const metadata: Metadata = pageMeta({ title: "Portrait Photography in Utah", description: "Portrait, senior, and couples photography in Utah. Prime Collectives, my own small business from 2018 to 2026, from first message to delivered gallery.", path: "/photography" });
 
 const shots = [
   { src: "/images/photography/couple-veah-cade-sunset-proposal.jpg", alt: "Proposal on the rocks at sunset as a wave breaks behind the couple", ratio: "3/4" },
@@ -42,14 +43,14 @@ export default function Photography() {
     <>
       <section className="mx-auto max-w-[1440px] px-5 md:px-20 py-8 md:py-10 grid gap-6 xl:grid-cols-[1fr_420px] xl:items-end">
         <div className="flex flex-col gap-4">
-          <h1 className="text-[40px] sm:text-[56px] md:text-[88px] font-display font-semibold tracking-[-0.015em] leading-none">Photography</h1>
+          <h1 className="text-[40px] sm:text-[56px] md:text-[88px] font-display font-semibold tracking-[-0.015em] leading-none"><FlowerTitle text="Photography" /></h1>
         </div>
         <div className="flex gap-5 items-end">
           <div className="relative shrink-0 w-[112px] sm:w-[140px] aspect-[2/3] rounded-2xl overflow-hidden bg-mist">
             <Image src="/images/me/photographer.jpg" alt="Angel Phommachan sitting on pavement with a Nikon camera, laughing, snowy mountains behind her" fill preload sizes="140px" className="object-cover" />
           </div>
         <div className="flex flex-col gap-3">
-          <p className="text-[18px] leading-relaxed">Eight years of portraits, seniors, and couples, run as its own small business from the first message to the delivered gallery.</p>
+          <p className="text-[18px] leading-relaxed">Portraits, seniors, and couples from 2018 to 2026, run as my own small business from the first message to the delivered gallery.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-3">
             <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className="hit font-mono text-[13px] font-medium tracking-[0.02em] border-b-2 border-accent self-start hover:text-accent-deep">@primecollectives on Instagram ↗</a>
           </div>

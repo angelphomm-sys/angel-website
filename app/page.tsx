@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { og, person } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { BrandMark } from "@/components/Logo";
+import { FlowerTitle } from "@/components/FlowerTitle";
 
 const homeTitle = `${site.name} · ${site.role.toLowerCase()}`;
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ function Section({ title, aside, children, id, className = "" }: { title: string
   return (
     <section id={id} className={`pt-12 pb-10 flex flex-col gap-6 scroll-mt-20 ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2.5 text-h2 leading-none"><BrandMark variant="asterisk" className="h-[0.55em] text-red" />{title}</h2>
+        <h2 className="text-h2 leading-none"><FlowerTitle text={title} /></h2>
         {aside}
       </div>
       {children}

@@ -30,6 +30,10 @@ const nextConfig: NextConfig = {
       { source: "/blog/production-line-to-marketing", destination: "/about", permanent: true },
       { source: "/blog/prime-collectives", destination: "/photography", permanent: true },
       { source: "/blog/behind-the-strategy-ghia", destination: "/blog", permanent: true },
+      // Taken down 2026-12-08 (Angel).
+      { source: "/blog/behind-the-strategy-graza", destination: "/blog", permanent: true },
+      { source: "/blog/how-i-use-claude-for-marketing", destination: "/blog", permanent: true },
+      { source: "/blog/what-photography-taught-me-about-marketing", destination: "/blog", permanent: true },
       { source: "/case/hope-scholars-brochure", destination: "/case/hope-scholars", permanent: true },
       { source: "/case/hope-scholars-cards", destination: "/case/hope-scholars", permanent: true },
       { source: "/case/linkedin-banner-workshop", destination: "/case/hope-scholars", permanent: true },

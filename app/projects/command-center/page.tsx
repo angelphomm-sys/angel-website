@@ -24,8 +24,7 @@ export default function CommandCenterPage() {
       <header className="flex flex-col gap-4 max-w-[760px]">
         <span className="self-start rounded-full bg-red text-cream px-3 py-1 font-mono text-[12px] font-medium uppercase tracking-[0.08em]">In progress</span>
         <h1 className="text-[38px] md:text-[56px] font-display font-semibold tracking-[-0.02em] leading-[1.04] text-balance">Social command center</h1>
-        <p className="text-[19px] leading-relaxed">A tool I&rsquo;m building in Claude for social media managers. It keeps planning, client approvals, and results in one place, and it learns your brand so the ideas sound like you.</p>
-        <p className="text-[17px] leading-relaxed">I&rsquo;m testing it now. It goes up here when it&rsquo;s ready.</p>
+        <p className="text-[19px] leading-relaxed">A tool I&rsquo;m building in Claude for social media managers. It keeps planning, client approvals, and results in one place.</p>
       </header>
       <div className="relative w-full aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-mist">
         <Image src="/images/work/command-center-poster.jpg" alt="A first look at the social command center's home screen" fill sizes="(min-width: 1120px) 1040px, 100vw" className="object-cover object-left-top blur-[2px] scale-[1.02]" />

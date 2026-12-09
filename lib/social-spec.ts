@@ -39,12 +39,11 @@ export const specBrandColor: Record<SpecBrand, { bg: string; fg: string }> = {
   "Embracing Our Story": { bg: "#ec2e0e", fg: "#f6efe3" },
   Shyft: { bg: "#1f1f1f", fg: "#d6ef4c" },
   "Rock Born Studio": { bg: "#2b2724", fg: "#ffffff" },
-  "Prime Collectives": { bg: "#210f10", fg: "#ffffff" },
-  "Angel Phommachan": { bg: "#bb2426", fg: "#ffffff" },
+  "Prime Collectives": { bg: "#000000", fg: "#ffffff" },
+  "Angel Phommachan": { bg: "#AE1C52", fg: "#ffffff" },
 };
 
 const ghiaPost = { href: "/blog", label: "read the blog →" }; // the Ghia breakdown came off 2026-11-30
-const grazaPost = { href: "/blog/behind-the-strategy-graza", label: "read the Graza breakdown →" };
 const fishwifePost = { href: "/blog/fishwife-marketing-strategy", label: "read the Fishwife breakdown →" };
 
 export const socialSpecIntro = "Spec posts for the brands I break down on my blog, each planned from who follows the brand and made in its look. Not affiliated with any of them.";
@@ -145,7 +144,6 @@ export const socialSpecPosts: SocialSpecPost[] = [
       resonates: "It pushes back on a habit people know they have, and sizzling eggs are a sound and a picture people stop for.",
     },
     credit: "Photo: Scott Eckersley on Unsplash.",
-    post: grazaPost,
     figmaNode: "6:6",
   },
 ];

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { site } from "@/lib/site";
 import { TrackLink } from "./Track";
 import { BrandMark } from "./Logo";
+import { FooterInstagram } from "./FooterInstagram";
 
 // The close of every page: a red band in cream, the same pairing as the home hero, so the site opens and closes alike:
 // the ask, the ways in, and the stacked wordmark signing it off.
@@ -19,8 +19,7 @@ export function Footer() {
           </div>
           <div className="flex flex-wrap gap-x-6 -my-3 text-[15px] font-medium [&>a]:inline-flex [&>a]:items-center [&>a]:min-h-11">
             <a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
-            <a href={site.socials.instagram} target="_blank" rel="noopener noreferrer" className={link}>Instagram</a>
-            <Link href="/photography" className={link}>Photography</Link>
+            <FooterInstagram href={site.socials.instagram} className={link} />
             <TrackLink event="resume_download" href="/Angel_Phommachan_Resume.pdf" className={link}>Résumé (PDF)</TrackLink>
           </div>
         </div>

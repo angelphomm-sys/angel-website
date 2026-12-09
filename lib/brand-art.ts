@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 // faces, so the wordmark goes in as a picture: the traced SVG in public/brand, tinted, rasterized by sharp (ships with Next).
 
 // The four from the 2026-10-22 sheet. The older names (oxblood, blue, khaki, olive) alias the new ones so every card keeps resolving.
-export const brand = { red: "#BB2426", cream: "#FFFFFF", night: "#210F10", ice: "#C7DEE9", oxblood: "#BB2426", blue: "#C7DEE9", khaki: "#C7DEE9", olive: "#210F10" } as const;
+export const brand = { red: "#AE1C52", cream: "#FFFFFF", night: "#000000", ice: "#F7F7F7", oxblood: "#AE1C52", blue: "#F7F7F7", khaki: "#F7F7F7", olive: "#000000" } as const;
 
 const files = { monogram: "ap-monogram.svg", asterisk: "ap-asterisk.svg", horizontal: "ap-wordmark-horizontal.svg", stacked: "ap-wordmark-stacked.svg" } as const;
 

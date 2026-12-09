@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.seoDescription,
     start_url: "/",
     display: "browser",
-    theme_color: "#BB2426",
-    background_color: "#EEECE1",
+    theme_color: "#AE1C52",
+    background_color: "#F7F7F7",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { src: "/apple-icon", sizes: "180x180", type: "image/png" },

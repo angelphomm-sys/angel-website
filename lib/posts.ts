@@ -87,7 +87,6 @@ export const tractionOrder = [
   "bloom-nutrition-marketing-strategy", // 6 clicks, 234 impressions
   "fishwife-marketing-strategy", // 2 clicks, 50 impressions
   "utah-mammoth-name", // 149 impressions
-  "behind-the-strategy-graza", // 74 impressions
   "how-to-write-an-seo-content-brief", // 58 impressions
 ];
 
