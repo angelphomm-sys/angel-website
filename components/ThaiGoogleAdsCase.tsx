@@ -542,19 +542,9 @@ function scheduleReceiptSound(ctx: BaseAudioContext, dest: AudioNode, t0: number
 }
 // sound:end
 
-// A recorded receipt printer, when public/sounds/receipt-printer.mp3 exists. Until then (or if it fails to load),
-// the synthesized printer above plays instead.
-const PRINTER_MP3 = "/sounds/receipt-printer.mp3";
 let audioCtx: AudioContext | null = null;
 function playPrinterSound() {
-  try {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const a = new Audio(PRINTER_MP3);
-    a.volume = 0.6;
-    a.play().catch(() => playSynthPrinter());
-  } catch {
-    playSynthPrinter();
-  }
+  playSynthPrinter();
 }
 function playSynthPrinter() {
   try {
