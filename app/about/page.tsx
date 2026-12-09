@@ -32,25 +32,6 @@ function Section({ title, aside, children, id, tone = "plain" }: { title: string
   );
 }
 
-// A slow ticker of what I do, between the intro and the values: a visual break, not new information.
-function Ticker({ items }: { items: string[] }) {
-  const row = (hidden?: boolean) => (
-    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {items.map((t) => (
-        <span key={t} className="flex items-center whitespace-nowrap text-[28px] md:text-[40px] font-display font-semibold tracking-[-0.02em]">
-          {t}<span className="mx-6 md:mx-10 inline-block size-3 md:size-4 rounded-full bg-red" aria-hidden="true" />
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className="relative left-1/2 -ml-[50vw] w-screen bg-night text-cream overflow-hidden py-6 md:py-8 mt-6 -mb-8">
-      <p className="sr-only">{items.join(", ")}</p>
-      <div className="ticker flex w-max" aria-hidden="true">{row(true)}{row(true)}</div>
-    </div>
-  );
-}
-
 // Kept short on purpose (2026-11-29, Angel's call): the intro with two calls to action, then what I bring to a team.
 // Contact lives on /contact. Experience, certifications, and stack came off this page.
 // The résumé is back as a small preview that opens a full view with the PDF download (Angel, 2026-12-04).
@@ -65,12 +46,13 @@ const bring = [
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
-// My values (Angel, 2026-12-08): what she stands for, in general, in her own words. No links, on purpose.
-const commitments = [
-  { pillar: "Social impact", head: "Leave people better off.", line: "Marketing can move attention and money toward people who need it. I want my work to do that wherever it can." },
-  { pillar: "Curiosity", head: "Ask why before how.", line: "I want to understand what makes something work before I build on it, and I keep learning as the tools change." },
-  { pillar: "Community", head: "Build with the people you serve.", line: "The best ideas come from inside a community, not from a brand talking at it." },
-  { pillar: "Authenticity", head: "Say what's true.", line: "I share what I did, what I didn't, and what I'm still learning. Trust is built in the details." },
+// My values (Angel, 2026-12-08): general values for life and business, not marketing claims. The value is the
+// headline; one short line says what it means to her. No links, on purpose.
+const values = [
+  { name: "Social impact", line: "Good business leaves people better off than it found them." },
+  { name: "Curiosity", line: "Ask why before how, and keep learning after you have the answer." },
+  { name: "Community", line: "Build with people, not just for them." },
+  { name: "Authenticity", line: "Say what's true, including what you don't know yet." },
 ];
 
 export default function About() {
@@ -106,17 +88,13 @@ export default function About() {
         </div>
       </section>
 
-      <Ticker items={bring.map((b) => b.title)} />
-
-      {/* My values: a Jazzberry band, four columns, each a big number, a short promise, and one line. */}
+      {/* My values: a Jazzberry band. Each value is the headline; one short line says what it means. */}
       <Section title="My values" id="values" tone="jazz">
         <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
-          {commitments.map((c, i) => (
-            <li key={c.pillar} className="reveal flex flex-col gap-3" style={{ ["--i" as string]: i }}>
-              <span className="text-[56px] md:text-[72px] font-display font-semibold leading-none tracking-[-0.04em] tabular-nums text-cream/35">{String(i + 1).padStart(2, "0")}</span>
-              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] border-t border-cream/40 pt-3">{c.pillar}</span>
-              <h3 className="text-[26px] font-display font-semibold tracking-[-0.02em] leading-tight">{c.head}</h3>
-              <p className="text-[17px] leading-relaxed">{c.line}</p>
+          {values.map((v, i) => (
+            <li key={v.name} className="reveal flex flex-col gap-3 border-t border-cream/40 pt-5" style={{ ["--i" as string]: i }}>
+              <h3 className="text-[34px] md:text-[40px] font-display font-semibold tracking-[-0.03em] leading-[1.02]">{v.name}</h3>
+              <p className="text-[17px] leading-relaxed max-w-[300px]">{v.line}</p>
             </li>
           ))}
         </ul>

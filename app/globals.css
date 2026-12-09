@@ -162,14 +162,11 @@ h1.text-hero, h1.text-h1, h1.text-title, h2.text-h2 { letter-spacing: -0.03em; }
 /* The flower in a heading: Angel's asterisk stands in for the first "o" (W*rk), sitting from mid x-height to cap height. */
 .flower-o { height: 0.6em; vertical-align: 0.16em; margin-inline: 0.02em; }
 
-/* About page motion (2026-12-08). The ticker drifts; cards and values rise in as they scroll into view.
+/* About page motion (2026-12-08). Cards and values rise in as they scroll into view.
    Scroll-driven, so nothing waits on a script: where the browser can't do it, or motion is reduced, everything just sits in place. */
-@keyframes ticker { to { transform: translateX(-50%); } }
-.ticker { animation: ticker 40s linear infinite; }
 @supports (animation-timeline: view()) {
   .reveal { animation: rise-in linear both; animation-timeline: view(); animation-range: entry calc(var(--i, 0) * 6%) entry calc(45% + var(--i, 0) * 6%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticker { animation: none; }
   .reveal { animation: none; }
 }
