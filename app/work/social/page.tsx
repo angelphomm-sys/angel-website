@@ -4,7 +4,6 @@ import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { reels, carousels, hasLiveSocial } from "@/lib/social";
 import { PhoneVideo } from "@/components/PhoneVideo";
-import { FlowerTitle } from "@/components/FlowerTitle";
 
 export const metadata: Metadata = pageMeta({ title: "Social posts", description: "Short videos and posts Angel Phommachan made for Hope Scholars, UVU Athletics, and Prime Collectives, shown as they ran on the phone.", path: "/work/social" });
 
@@ -17,7 +16,7 @@ export default function SocialPage() {
     <div className="mx-auto max-w-[1440px] px-5 md:px-20 py-8 md:py-10 flex flex-col gap-10">
       <header className="flex flex-col gap-4">
         <div className="font-mono text-[12px] font-medium text-mid flex gap-2"><Link href="/work" className="hit hover:text-accent-deep">work</Link><span>/</span><span className="text-ink">social</span></div>
-        <h1 className="text-h1 font-display font-semibold tracking-[-0.015em] leading-none"><FlowerTitle text="Social" /></h1>
+        <h1 className="text-h1 font-display font-semibold tracking-[-0.015em] leading-none">Social</h1>
         <p className="text-[18px] leading-relaxed max-w-[620px]">Posts I shot, cut, and published. Each one plays the way it ran, on the phone.</p>
       </header>
 

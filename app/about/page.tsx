@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import { abs, pageMeta, person } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import Image from "next/image";
-import Link from "next/link";
 import { YouTube } from "@/components/Media";
 import { TrackLink } from "@/components/Track";
 import { Shelf } from "@/components/Shelf";
 import { Screen } from "@/components/Screen";
 import { shelf } from "@/lib/shelf";
 import { ResumeButton, ResumePreview } from "@/components/ResumePreview";
-import { FlowerTitle } from "@/components/FlowerTitle";
 
 export const metadata: Metadata = pageMeta({ title: "About Angel Phommachan · Digital Marketing Specialist in Utah", absolute: true, description: "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content.", path: "/about" });
 
@@ -18,7 +16,7 @@ function Section({ title, aside, children, id }: { title: string; aside?: React.
   return (
     <section id={id} className="pt-12 pb-8 flex flex-col gap-5 scroll-mt-20">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-h2 font-display font-semibold leading-none"><FlowerTitle text={title} /></h2>
+        <h2 className="text-h2 font-display font-semibold leading-none">{title}</h2>
         {aside}
       </div>
       {children}
@@ -40,12 +38,12 @@ const bring = [
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
-// What I stand for (Angel, 2026-12-08): her four values, each tied to one place it shows. Lines are drafts for her to edit.
-const values = [
-  { title: "Social impact", line: "I want my work to reach people who need it. I make the donor materials for a scholarship program for first-gen business students.", href: "/case/hope-scholars", label: "Hope Scholars" },
-  { title: "Curiosity", line: "I take brands apart to see why their marketing works, then write down what I find.", href: "/blog", label: "The blog" },
-  { title: "Community", line: "I like marketing that brings people into the same place, from game days to a free city-wide celebration.", href: "/case/embracing-our-story", label: "Embracing Our Story" },
-  { title: "Authenticity", line: "I say what I did, what I didn't, and where I came from.", href: "/blog/first-gen-and-figuring-it-out", label: "My first-gen story" },
+// My commitments (Angel, 2026-12-08): what she stands for, in general, in her own words. No links, on purpose.
+const commitments = [
+  { pillar: "Social impact", head: "Leave people better off.", line: "Marketing can move attention and money toward people who need it. I want my work to do that wherever it can." },
+  { pillar: "Curiosity", head: "Ask why before how.", line: "I want to understand what makes something work before I build on it, and I keep learning as the tools change." },
+  { pillar: "Community", head: "Build with the people you serve.", line: "The best ideas come from inside a community, not from a brand talking at it." },
+  { pillar: "Authenticity", head: "Say what's true.", line: "I share what I did, what I didn't, and what I'm still learning. Trust is built in the details." },
 ];
 
 export default function About() {
@@ -57,7 +55,7 @@ export default function About() {
       <section className="grid gap-8 lg:grid-cols-[1fr_400px] lg:gap-12 items-center py-6 md:py-8">
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
-            <h1 className="text-hero font-display font-semibold leading-[1.02] tracking-[-0.015em]"><FlowerTitle text="About me" /></h1>
+            <h1 className="text-hero font-display font-semibold leading-[1.02] tracking-[-0.015em]">About me</h1>
             <div className="flex flex-col gap-4 text-[18px] md:text-[19px] leading-relaxed max-w-[600px]">
               <p>I&rsquo;m Angel Phommachan, a digital marketing specialist in Utah working across search, email, social, and content.</p>
               <p>I&rsquo;m first generation, and I&rsquo;ll graduate with a B.S. in Digital Marketing from Utah Valley University in May 2027. I&rsquo;ve done marketing for a B2B supply chain company, an online rental marketplace, UVU Athletics, a scholarship program, and local businesses through a campus agency. From 2018 to 2026, I also ran my own portrait photography business.</p>
@@ -81,14 +79,14 @@ export default function About() {
         </div>
       </section>
 
-      {/* What I stand for: four values, each with one link to where it shows up in her work. */}
-      <Section title="What I stand for" id="values">
+      {/* My commitments: four pillars, each a short promise and one line. */}
+      <Section title="My commitments" id="commitments">
         <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
-          {values.map((v) => (
-            <li key={v.title} className="flex flex-col gap-2 border-t-2 border-red pt-4">
-              <h3 className="text-[21px] font-display font-semibold tracking-[-0.015em] leading-tight">{v.title}</h3>
-              <p className="text-[17px] leading-relaxed">{v.line}</p>
-              <Link href={v.href} className="hit self-start mt-1 text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep hover:border-accent-deep">{v.label} →</Link>
+          {commitments.map((c, i) => (
+            <li key={c.pillar} className="flex flex-col gap-2 border-t-2 border-red pt-4">
+              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-red"><span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span> · {c.pillar}</span>
+              <h3 className="text-[24px] font-display font-semibold tracking-[-0.02em] leading-tight">{c.head}</h3>
+              <p className="text-[17px] leading-relaxed">{c.line}</p>
             </li>
           ))}
         </ul>

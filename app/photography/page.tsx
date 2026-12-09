@@ -3,7 +3,6 @@ import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { TrackLink } from "@/components/Track";
-import { FlowerTitle } from "@/components/FlowerTitle";
 
 export const metadata: Metadata = pageMeta({ title: "Portrait Photography in Utah", description: "Portrait, senior, and couples photography in Utah. Prime Collectives, my own small business from 2018 to 2026, from first message to delivered gallery.", path: "/photography" });
 
@@ -43,7 +42,7 @@ export default function Photography() {
     <>
       <section className="mx-auto max-w-[1440px] px-5 md:px-20 py-8 md:py-10 grid gap-6 xl:grid-cols-[1fr_420px] xl:items-end">
         <div className="flex flex-col gap-4">
-          <h1 className="text-[40px] sm:text-[56px] md:text-[88px] font-display font-semibold tracking-[-0.015em] leading-none"><FlowerTitle text="Photography" /></h1>
+          <h1 className="text-[40px] sm:text-[56px] md:text-[88px] font-display font-semibold tracking-[-0.015em] leading-none">Photography</h1>
         </div>
         <div className="flex gap-5 items-end">
           <div className="relative shrink-0 w-[112px] sm:w-[140px] aspect-[2/3] rounded-2xl overflow-hidden bg-mist">

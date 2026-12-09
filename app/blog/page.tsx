@@ -3,7 +3,6 @@ import { abs, pageMeta } from "@/lib/seo";
 import { getPostsByTraction } from "@/lib/posts";
 import { PostCard } from "@/components/PostCard";
 import { JsonLd } from "@/components/JsonLd";
-import { FlowerTitle } from "@/components/FlowerTitle";
 
 const title = "Marketing Blog: Brand Strategy Breakdowns";
 const description = "I break down the marketing behind Graza, Fishwife, and Duolingo, rank the brand activations that drew crowds, and share the email tips I use.";
@@ -30,7 +29,7 @@ export default function Journal() {
   return (
     <div className="mx-auto max-w-[1440px] px-5 md:px-20 py-14 flex flex-col gap-8">
       <JsonLd data={collection} />
-      <div className="flex flex-col gap-3"><h1 className="text-h1 font-display font-semibold tracking-[-0.015em] leading-none"><FlowerTitle text="Blog" /></h1></div>
+      <div className="flex flex-col gap-3"><h1 className="text-h1 font-display font-semibold tracking-[-0.015em] leading-none">Blog</h1></div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{posts.map((p, i) => <PostCard key={p.slug} post={p} showMeta priority={i === 0} />)}</div>
       {posts.length === 0 && <p className="hand text-[20px] text-mid">nothing here yet.</p>}
     </div>

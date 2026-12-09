@@ -4,7 +4,6 @@ import { ProjectList } from "@/components/ProjectList";
 import { disciplines, type Discipline } from "@/lib/site";
 import { work } from "@/lib/work";
 import { ShippedPostsRow } from "@/components/ShippedPostsRow";
-import { FlowerTitle } from "@/components/FlowerTitle";
 
 export const metadata: Metadata = pageMeta({ title: "Marketing Portfolio: Campaigns, Email, and Content", absolute: true, description: "Work I planned and built, sorted by channel: Google Ads for a Thai restaurant, spec emails for a coffee shop, a Lao New Year concept, and a landing page.", path: "/work" });
 
@@ -21,7 +20,7 @@ export default function Work() {
   return (
     <div className="mx-auto max-w-[1440px] px-5 md:px-20 py-6 md:py-8 flex flex-col gap-5">
       <div className="flex flex-col gap-3">
-        <h1 className="text-h1 font-display font-semibold tracking-[-0.015em] leading-none"><FlowerTitle text="Work" /></h1>
+        <h1 className="text-h1 font-display font-semibold tracking-[-0.015em] leading-none">Work</h1>
       </div>
       {groups.filter(({ d }) => d !== "events").map(({ d, items }) => (
         <section key={d} id={d} className="pt-8 pb-6 flex flex-col gap-4 scroll-mt-20">
