@@ -59,7 +59,6 @@ export function HopeScholarsCase() {
       <header className="flex flex-col gap-4 max-w-[820px]">
         <p className="text-[12px] font-mono font-medium uppercase tracking-[0.08em]">Hope Scholars at UVU · Marketing and Brand Development Intern</p>
         <h1 className="text-[38px] md:text-[56px] font-display font-semibold tracking-[-0.015em] leading-[1.02] text-balance">Marketing for Hope Scholars</h1>
-        <p className="text-[19px] md:text-[21px] leading-relaxed">Hope Scholars is a donor-funded scholarship program for first-generation business students at UVU&rsquo;s Woodbury School of Business. As its Marketing and Brand Development Intern, I make the pieces that help it raise money, tell its students&rsquo; stories, and support its scholars.</p>
       </header>
 
       {pieces.map((p, i) => (

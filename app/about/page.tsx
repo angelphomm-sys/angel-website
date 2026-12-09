@@ -11,16 +11,43 @@ import { ResumeButton, ResumePreview } from "@/components/ResumePreview";
 
 export const metadata: Metadata = pageMeta({ title: "About Angel Phommachan · Digital Marketing Specialist in Utah", absolute: true, description: "Angel Phommachan is a first-generation digital marketing specialist in Utah who works across search, email, social, and content.", path: "/about" });
 
-// Mirrors the home page's local Section: the brand asterisk, the title, then the content.
-function Section({ title, aside, children, id }: { title: string; aside?: React.ReactNode; children: React.ReactNode; id?: string }) {
-  return (
-    <section id={id} className="pt-12 pb-8 flex flex-col gap-5 scroll-mt-20">
+// A section: the title, then the content. `tone` turns it into a full-width band (Jazzberry or black, white type)
+// so the page reads in blocks instead of one long column of text.
+type Tone = "plain" | "jazz" | "ink";
+function Section({ title, aside, children, id, tone = "plain" }: { title: string; aside?: React.ReactNode; children: React.ReactNode; id?: string; tone?: Tone }) {
+  const inner = (
+    <section id={id} className={`${tone === "plain" ? "pt-12 pb-8" : "py-14 md:py-20"} flex flex-col gap-6 scroll-mt-20`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-h2 font-display font-semibold leading-none">{title}</h2>
         {aside}
       </div>
       {children}
     </section>
+  );
+  if (tone === "plain") return inner;
+  return (
+    <div className={`relative left-1/2 -ml-[50vw] w-screen my-8 ${tone === "jazz" ? "bg-red" : "bg-night"} text-cream`}>
+      <div className="mx-auto max-w-[1440px] px-5 md:px-20">{inner}</div>
+    </div>
+  );
+}
+
+// A slow ticker of what I do, between the intro and the values: a visual break, not new information.
+function Ticker({ items }: { items: string[] }) {
+  const row = (hidden?: boolean) => (
+    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {items.map((t) => (
+        <span key={t} className="flex items-center whitespace-nowrap text-[28px] md:text-[40px] font-display font-semibold tracking-[-0.02em]">
+          {t}<span className="mx-6 md:mx-10 inline-block size-3 md:size-4 rounded-full bg-red" aria-hidden="true" />
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <div className="relative left-1/2 -ml-[50vw] w-screen bg-night text-cream overflow-hidden py-6 md:py-8 mt-6 -mb-8">
+      <p className="sr-only">{items.join(", ")}</p>
+      <div className="ticker flex w-max" aria-hidden="true">{row(true)}{row(true)}</div>
+    </div>
   );
 }
 
@@ -79,29 +106,30 @@ export default function About() {
         </div>
       </section>
 
-      {/* My values: four, each a short promise and one line. */}
-      <Section title="My values" id="values">
-        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
+      <Ticker items={bring.map((b) => b.title)} />
+
+      {/* My values: a Jazzberry band, four columns, each a big number, a short promise, and one line. */}
+      <Section title="My values" id="values" tone="jazz">
+        <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
           {commitments.map((c, i) => (
-            <li key={c.pillar} className="flex flex-col gap-2 border-t-2 border-red pt-4">
-              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-red"><span className="tabular-nums">{String(i + 1).padStart(2, "0")}</span> · {c.pillar}</span>
-              <h3 className="text-[24px] font-display font-semibold tracking-[-0.02em] leading-tight">{c.head}</h3>
+            <li key={c.pillar} className="reveal flex flex-col gap-3" style={{ ["--i" as string]: i }}>
+              <span className="text-[56px] md:text-[72px] font-display font-semibold leading-none tracking-[-0.04em] tabular-nums text-cream/35">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] border-t border-cream/40 pt-3">{c.pillar}</span>
+              <h3 className="text-[26px] font-display font-semibold tracking-[-0.02em] leading-tight">{c.head}</h3>
               <p className="text-[17px] leading-relaxed">{c.line}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      {/* What I bring: four numbered strengths, each backed by work on this site or the résumé. */}
+      {/* What I bring: six cards on the haze ground, each a number, a skill, and one line. */}
       <Section title="What I bring to a team">
-        <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2 list-none p-0 m-0">
+        <ol className="grid gap-4 md:gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0">
           {bring.map((b, i) => (
-            <li key={b.title} className="flex gap-4">
-              <span className="font-mono text-[14px] font-medium text-red pt-1.5 w-6 shrink-0 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-[21px] font-display font-semibold tracking-[-0.015em] leading-tight">{b.title}</h3>
-                <p className="text-[17px] leading-relaxed max-w-[480px]">{b.line}</p>
-              </div>
+            <li key={b.title} className="reveal group flex flex-col gap-3 rounded-2xl bg-card border border-line p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.08)]" style={{ ["--i" as string]: i % 3 }}>
+              <span className="text-[32px] font-display font-semibold leading-none tracking-[-0.03em] text-red tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="text-[21px] font-display font-semibold tracking-[-0.015em] leading-tight">{b.title}</h3>
+              <p className="text-[16px] leading-relaxed">{b.line}</p>
             </li>
           ))}
         </ol>
@@ -112,7 +140,7 @@ export default function About() {
       </Section>
 
       {/* Photography: moved off the main nav onto About (Angel, 2026-12-04). Four shots that open the full gallery. */}
-      <Section title="Photography" id="photography" aside={<TrackLink event="cta_about_photography" href="/photography" className="text-[15px] font-semibold border-b-2 border-accent hover:text-accent-deep">See the photos →</TrackLink>}>
+      <Section title="Photography" id="photography" tone="ink" aside={<TrackLink event="cta_about_photography" href="/photography" className="hit text-[15px] font-semibold border-b-2 border-red hover:border-cream">See the photos →</TrackLink>}>
         <p className="text-[17px] leading-relaxed max-w-[600px]">I ran my own portrait photography business, Prime Collectives, from 2018 to 2026.</p>
         <TrackLink event="cta_about_photography_grid" href="/photography" className="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="See my photography">
           {[
@@ -121,7 +149,7 @@ export default function About() {
             ["/images/photography/portrait-snowy-path.jpg", "Portrait on a snow-dusted path between bare trees"],
             ["/images/photography/senior-cowgirl-desert.jpg", "Senior in a cowboy hat and light blue sundress in red rock desert"],
           ].map(([src, alt]) => (
-            <span key={src} className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-mist">
+            <span key={src} className="reveal relative block aspect-[3/4] overflow-hidden rounded-xl bg-night">
               <Image src={src} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover hover:scale-[1.03] transition-transform duration-300" />
             </span>
           ))}
