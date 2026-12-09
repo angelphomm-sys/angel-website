@@ -38,7 +38,7 @@ const bring = [
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
-// My commitments (Angel, 2026-12-08): what she stands for, in general, in her own words. No links, on purpose.
+// My values (Angel, 2026-12-08): what she stands for, in general, in her own words. No links, on purpose.
 const commitments = [
   { pillar: "Social impact", head: "Leave people better off.", line: "Marketing can move attention and money toward people who need it. I want my work to do that wherever it can." },
   { pillar: "Curiosity", head: "Ask why before how.", line: "I want to understand what makes something work before I build on it, and I keep learning as the tools change." },
@@ -79,8 +79,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* My commitments: four pillars, each a short promise and one line. */}
-      <Section title="My commitments" id="commitments">
+      {/* My values: four, each a short promise and one line. */}
+      <Section title="My values" id="values">
         <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
           {commitments.map((c, i) => (
             <li key={c.pillar} className="flex flex-col gap-2 border-t-2 border-red pt-4">
