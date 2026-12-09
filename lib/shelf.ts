@@ -19,14 +19,12 @@ export const shelf: Book[] = [
   { title: "As a Man Thinketh", author: "James Allen", kind: "book", cover: "/images/books/as-a-man-thinketh.jpg", color: "#210F10",
     quote: "A man's mind may be likened to a garden…",
     lesson: "Pull the weeds early. What I let grow in my head ends up in my work.", why: "" },
-  // On my screen. Posters: Howl's and Interstellar are on file; Digger, Shawshank, and The Odyssey show as type-only posters until their images are added.
+  // On my screen: four films, posters via TMDB (public/images/screen/CREDITS.md). Digger came off 2026-12-08.
   { title: "Howl's Moving Castle", author: "film, 2004", kind: "film", cover: "/images/screen/howls-moving-castle.jpg", color: "#210F10",
     quote: "A heart's a heavy burden.", quoteBy: "Sophie", why: "" },
   { title: "Interstellar", author: "film, 2014", kind: "film", cover: "/images/screen/interstellar.jpg", color: "#210F10",
     quote: "We used to look up at the sky and wonder at our place in the stars.", quoteBy: "Cooper", why: "" },
-  { title: "The Shawshank Redemption", author: "film, 1994", kind: "film", color: "#210F10",
+  { title: "The Shawshank Redemption", author: "film, 1994", kind: "film", cover: "/images/screen/shawshank-redemption.jpg", color: "#210F10",
     quote: "Get busy living, or get busy dying.", quoteBy: "Andy", why: "" },
-  { title: "The Odyssey", author: "film, 2026", kind: "film", color: "#210F10",
-    quote: "What if I can't?", quoteBy: "Odysseus", why: "" },
-  { title: "Digger", author: "film, 2026", kind: "film", color: "#210F10", why: "" }, // quote pending: Angel's pick
+  { title: "The Odyssey", author: "film, 2026", kind: "film", cover: "/images/screen/the-odyssey.jpg", color: "#210F10", why: "" }, // no quote: Angel just likes the movie
 ];

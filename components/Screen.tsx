@@ -7,7 +7,7 @@ import type { Book } from "./Shelf";
 export function Screen({ picks }: { picks: Book[] }) {
   const items = picks.filter((p) => !p.title.trim().startsWith("["));
   return (
-    <div className="grid grid-cols-3 md:grid-cols-5 gap-x-3 md:gap-x-5 gap-y-8 max-w-[1100px]">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-8 max-w-[920px]">
       {items.map((p) => (
         <figure key={p.title} className="group m-0 flex flex-col gap-3 min-w-0">
           <div
