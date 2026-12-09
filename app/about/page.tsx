@@ -32,16 +32,11 @@ function Section({ title, aside, children, id, tone = "plain" }: { title: string
   );
 }
 
-// Kept short on purpose (2026-11-29, Angel's call): the intro with two calls to action, then what I bring to a team.
+// Kept short on purpose (2026-11-29, Angel's call): the intro with two calls to action, then my values. "What I bring to a team" came off 2026-12-08.
 // Contact lives on /contact. Experience, certifications, and stack came off this page.
 // The résumé is back as a small preview that opens a full view with the PDF download (Angel, 2026-12-04).
 
 // Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
-const bring = [
-  { step: "Plan", title: "SEO and social strategy", line: "I find what people are searching for and where they spend time, then plan content for search, Instagram, LinkedIn, and YouTube, for both B2B and consumer brands." },
-  { step: "Create", title: "Campaigns and content", line: "I take campaigns from concept to delivery, like game-day marketing for UVU Athletics. I shoot and edit the photos and video myself, after running a portrait business from 2018 to 2026." },
-  { step: "Measure", title: "Analysis and testing", line: "I run A/B tests on YouTube ads, read the campaign data, and use what I learn to sharpen the next plan." },
-];
 
 // My values (Angel, 2026-12-08): the value is the headline, then a short statement of what it means to her.
 // General, not marketing claims. Statements don't open with "I" (her call). Curiosity is about freedom.
@@ -96,26 +91,6 @@ export default function About() {
             </li>
           ))}
         </ul>
-      </Section>
-
-      {/* What I bring (2026-12-08): three connected cards, plan → create → measure, each feeding the next. Arrows sit
-          in the gaps: across on wide screens, down on phones. */}
-      <Section title="What I bring to a team">
-        <ol className="grid gap-12 lg:grid-cols-3 lg:gap-14 list-none p-0 m-0">
-          {bring.map((b, i) => (
-            <li key={b.title} className="reveal relative flex flex-col gap-3 rounded-2xl bg-card border border-line p-7" style={{ ["--i" as string]: i }}>
-              <span className="flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-full bg-red text-cream text-[15px] font-semibold tabular-nums">{i + 1}</span>
-                <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-red">{b.step}</span>
-              </span>
-              <h3 className="text-[24px] font-display font-semibold tracking-[-0.02em] leading-tight">{b.title}</h3>
-              <p className="text-[16px] leading-relaxed">{b.line}</p>
-              {i < bring.length - 1 && (
-                <span aria-hidden="true" className="absolute grid size-9 place-items-center rounded-full bg-red text-cream text-[18px] left-1/2 -bottom-[42px] -translate-x-1/2 rotate-90 lg:rotate-0 lg:left-auto lg:bottom-auto lg:top-1/2 lg:-right-[46px] lg:translate-x-0 lg:-translate-y-1/2">→</span>
-              )}
-            </li>
-          ))}
-        </ol>
       </Section>
 
       <Section title="My résumé" id="resume">
