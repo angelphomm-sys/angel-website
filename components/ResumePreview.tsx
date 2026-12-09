@@ -40,7 +40,7 @@ export function ResumePreview() {
       <dialog id={DIALOG_ID} aria-label="Angel Phommachan's résumé" onClick={(e) => { if (e.target === e.currentTarget) close(); }}
         className="m-auto w-[min(860px,calc(100%-24px))] max-h-[calc(100dvh-24px)] rounded-2xl p-0 bg-cream text-ink backdrop:bg-ink/60">
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 px-4 md:px-6 py-3 bg-cream border-b border-line">
-          <h2 className="text-[17px] font-semibold">My résumé</h2>
+          <h2 className="text-[17px] font-semibold">Résumé</h2>
           <div className="flex items-center gap-2">
             {download}
             <button type="button" onClick={close} className="rounded-full border-2 border-ink px-4 py-2 text-[15px] font-semibold hover:bg-ink hover:text-cream transition-colors">Close</button>

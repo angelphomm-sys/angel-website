@@ -82,7 +82,7 @@ export default function About() {
       </section>
 
       {/* My values: a Jazzberry band. Each value is the headline, then a short statement of what it means. */}
-      <Section title="My values" id="values" tone="jazz">
+      <Section title="Values" id="values" tone="jazz">
         <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
           {values.map((v, i) => (
             <li key={v.name} className="reveal flex flex-col gap-3 border-t border-cream/40 pt-5" style={{ ["--i" as string]: i }}>
@@ -93,7 +93,7 @@ export default function About() {
         </ul>
       </Section>
 
-      <Section title="My résumé" id="resume">
+      <Section title="Résumé" id="resume">
         <ResumePreview />
       </Section>
 
