@@ -46,13 +46,13 @@ const bring = [
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
-// My values (Angel, 2026-12-08): modeled on how Riot Games states its values (a short action phrase as the
-// headline, then two plain sentences of commitment), written as her own. General, not marketing claims. No links.
+// My values (Angel, 2026-12-08): the value is the headline, then a short statement of what it means to her.
+// General, not marketing claims. Statements don't open with "I" (her call). Curiosity is about freedom. No links.
 const values = [
-  { name: "Social impact", head: "Leave it better", line: "I measure good work by who it helps. Whatever the project, I want the people it touches to be better off when it’s done." },
-  { name: "Curiosity", head: "Stay curious", line: "I ask why before I decide how. I learn the people, the numbers, and the tools, and I keep learning after I have an answer." },
-  { name: "Community", head: "Build together", line: "I do my best work with people, not around them. I listen first, share the credit, and show up for the teams I’m part of." },
-  { name: "Authenticity", head: "Say what’s true", line: "I would rather be honest than impressive. I say what I know, what I don’t, and what went wrong, because trust is built in the details." },
+  { name: "Social impact", line: "Good work is measured by who it helps. Every project should leave the people it touches better off than it found them." },
+  { name: "Curiosity", line: "Curiosity is freedom. The freedom to ask why, to learn something new, and to change course when there’s a better way." },
+  { name: "Community", line: "The best work happens with people, not around them. Listening first, sharing credit, and showing up for the team matter as much as the result." },
+  { name: "Authenticity", line: "Honest beats impressive. Saying what you know, what you don’t, and what went wrong is how trust gets built." },
 ];
 
 export default function About() {
@@ -88,13 +88,12 @@ export default function About() {
         </div>
       </section>
 
-      {/* My values: a Jazzberry band. Each value: its name, a short action phrase as the headline, then what it means. */}
+      {/* My values: a Jazzberry band. Each value is the headline, then a short statement of what it means. */}
       <Section title="My values" id="values" tone="jazz">
         <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
           {values.map((v, i) => (
             <li key={v.name} className="reveal flex flex-col gap-3 border-t border-cream/40 pt-5" style={{ ["--i" as string]: i }}>
-              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-cream/75">{v.name}</span>
-              <h3 className="text-[34px] md:text-[40px] font-display font-semibold tracking-[-0.03em] leading-[1.02]">{v.head}</h3>
+              <h3 className="text-[34px] md:text-[40px] font-display font-semibold tracking-[-0.03em] leading-[1.02]">{v.name}</h3>
               <p className="text-[17px] leading-relaxed max-w-[300px]">{v.line}</p>
             </li>
           ))}
