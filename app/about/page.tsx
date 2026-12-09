@@ -38,12 +38,9 @@ function Section({ title, aside, children, id, tone = "plain" }: { title: string
 
 // Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
 const bring = [
-  { title: "SEO", line: "I find what people are searching for, plan content around it, and write and optimize blog posts so search engines and readers can find them." },
-  { title: "Social media strategy", line: "Strategy and content for Instagram, LinkedIn, and YouTube, for both B2B and consumer brands." },
-  { title: "Performance analysis and testing", line: "I run YouTube ad A/B tests, read the campaign data, and use what I learn to refine the creative." },
-  { title: "AI and building", line: "I build Claude skills, workflows, and tools: a blog writer and reviewer for my agency, this website, and a social command center in progress." },
-  { title: "Photo and video production", line: "I ran a portrait photography business from 2018 to 2026, so I can shoot and edit the photos and video a campaign needs." },
-  { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
+  { step: "Plan", title: "SEO and social strategy", line: "I find what people are searching for and where they spend time, then plan content for search, Instagram, LinkedIn, and YouTube, for both B2B and consumer brands." },
+  { step: "Create", title: "Campaigns and content", line: "I take campaigns from concept to delivery, like game-day marketing for UVU Athletics. I shoot and edit the photos and video myself, after running a portrait business from 2018 to 2026." },
+  { step: "Measure", title: "Analysis and testing", line: "I run A/B tests on YouTube ads, read the campaign data, and use what I learn to sharpen the next plan." },
 ];
 
 // My values (Angel, 2026-12-08): the value is the headline, then a short statement of what it means to her.
@@ -101,14 +98,21 @@ export default function About() {
         </ul>
       </Section>
 
-      {/* What I bring: six cards on the haze ground, each a number, a skill, and one line. */}
+      {/* What I bring (2026-12-08): three connected cards, plan → create → measure, each feeding the next. Arrows sit
+          in the gaps: across on wide screens, down on phones. */}
       <Section title="What I bring to a team">
-        <ol className="grid gap-4 md:gap-5 sm:grid-cols-2 lg:grid-cols-3 list-none p-0 m-0">
+        <ol className="grid gap-12 lg:grid-cols-3 lg:gap-14 list-none p-0 m-0">
           {bring.map((b, i) => (
-            <li key={b.title} className="reveal group flex flex-col gap-3 rounded-2xl bg-card border border-line p-6 transition-transform duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,0,0,0.08)]" style={{ ["--i" as string]: i % 3 }}>
-              <span className="text-[32px] font-display font-semibold leading-none tracking-[-0.03em] text-red tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="text-[21px] font-display font-semibold tracking-[-0.015em] leading-tight">{b.title}</h3>
+            <li key={b.title} className="reveal relative flex flex-col gap-3 rounded-2xl bg-card border border-line p-7" style={{ ["--i" as string]: i }}>
+              <span className="flex items-center gap-3">
+                <span className="grid size-9 place-items-center rounded-full bg-red text-cream text-[15px] font-semibold tabular-nums">{i + 1}</span>
+                <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-red">{b.step}</span>
+              </span>
+              <h3 className="text-[24px] font-display font-semibold tracking-[-0.02em] leading-tight">{b.title}</h3>
               <p className="text-[16px] leading-relaxed">{b.line}</p>
+              {i < bring.length - 1 && (
+                <span aria-hidden="true" className="absolute grid size-9 place-items-center rounded-full bg-red text-cream text-[18px] left-1/2 -bottom-[42px] -translate-x-1/2 rotate-90 lg:rotate-0 lg:left-auto lg:bottom-auto lg:top-1/2 lg:-right-[46px] lg:translate-x-0 lg:-translate-y-1/2">→</span>
+              )}
             </li>
           ))}
         </ol>
