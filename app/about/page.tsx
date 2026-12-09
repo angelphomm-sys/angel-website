@@ -47,12 +47,13 @@ const bring = [
 ];
 
 // My values (Angel, 2026-12-08): the value is the headline, then a short statement of what it means to her.
-// General, not marketing claims. Statements don't open with "I" (her call). Curiosity is about freedom. No links.
+// General, not marketing claims. Statements don't open with "I" (her call). Curiosity is about freedom.
+// Resilience replaced Authenticity (Angel, 2026-12-08). No links.
 const values = [
   { name: "Social impact", line: "Good work is measured by who it helps. Every project should leave the people it touches better off than it found them." },
   { name: "Curiosity", line: "Curiosity is freedom. The freedom to ask why, to learn something new, and to change course when there’s a better way." },
   { name: "Community", line: "The best work happens with people, not around them. Listening first, sharing credit, and showing up for the team matter as much as the result." },
-  { name: "Authenticity", line: "Honest beats impressive. Saying what you know, what you don’t, and what went wrong is how trust gets built." },
+  { name: "Resilience", line: "Setbacks are part of the work. What counts is getting back up, learning from what went wrong, and doing the next thing better." },
 ];
 
 export default function About() {
