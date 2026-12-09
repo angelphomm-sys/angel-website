@@ -110,6 +110,12 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 
 /* Books: 3D covers that turn toward you and open on hover */
 .bookshelf { perspective: 1400px; }
+/* The shelf (2026-12-08): each row is a 244px book bay, an 18px Venus plank, and a 92px label (354px in all).
+   The planks are one repeating background on the grid, so a short last row still gets a full-width plank. */
+.shelf-rows { background-image: repeating-linear-gradient(to bottom, transparent 0 244px, #b9aab4 244px 249px, #988592 249px 262px, rgba(0,0,0,0.16) 262px 264px, rgba(0,0,0,0.05) 264px 269px, transparent 269px 354px); }
+.shelf-cell { height: 354px; }
+.shelf-book { height: 244px; }
+.shelf-label { padding-top: 30px; }
 .book3d { position: relative; transform-style: preserve-3d; transform: rotateY(-20deg); transition: transform 300ms cubic-bezier(.2,.8,.2,1); }
 .book3d:hover, .book3d:focus-within, .book3d:focus { transform: rotateY(-6deg) translateY(-8px); outline: none; }
 .book3d .back { position: absolute; inset: 0; transform: translateZ(calc(var(--depth) * -1)); border-radius: 2px 6px 6px 2px; }

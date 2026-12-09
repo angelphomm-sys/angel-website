@@ -11,11 +11,15 @@ export function Shelf({ books: all, compact = false }: { books: Book[]; compact?
   const books = all.filter((b) => !b.title.trim().startsWith("["));
   const pending = all.filter((b) => b.title.trim().startsWith("["));
   const w = compact ? 124 : 150;
+  const cols = ["", "", "", "lg:grid-cols-3", "lg:grid-cols-4", "lg:grid-cols-5", "lg:grid-cols-6"][Math.min(books.length, 6)];
   return (
     <div className="bookshelf">
-      <div className={`grid grid-cols-2 ${books.length === 4 ? "md:grid-cols-4" : `min-[400px]:grid-cols-3 ${books.length > 3 ? "lg:grid-cols-6" : ""}`} items-end gap-x-4 gap-y-10 px-2 pt-6 pb-2`}>
-        {books.map((b, i) => (
-          <div key={b.title} className="floaty flex flex-col items-center gap-4 min-w-0" style={{ animationDelay: `${-i * 0.9}s` }}>
+      {/* A real shelf (2026-12-08): every cell is the same height, so the planks are one background on the grid that
+          repeats every row (globals.css .shelf-rows). A short last row still sits on a full-width plank. */}
+      <div className={`shelf-rows grid grid-cols-2 sm:grid-cols-3 ${cols}`}>
+        {books.map((b) => (
+          <div key={b.title} className="shelf-cell flex flex-col items-center min-w-0 px-2">
+            <div className="shelf-book flex w-full items-end justify-center">
             <div className="book3d" style={{ width: `min(${w}px, 100%)`, aspectRatio: "2 / 3", ["--depth" as string]: "14px" }} tabIndex={0} aria-label={`${b.title}${b.author ? ` by ${b.author}` : ""}. ${b.quote ? `Favorite quote: ${b.quote}${b.lesson ? `. ${b.lesson}` : ""}` : b.why}`}>
               <div className="back" style={{ background: b.color }} />
               <div className="spine" style={{ background: b.color }} />
@@ -45,8 +49,9 @@ export function Shelf({ books: all, compact = false }: { books: Book[]; compact?
                 {b.reading && <span className="ribbon absolute -top-1 right-4 w-2.5 h-12 bg-accent rounded-b-sm" aria-hidden="true" />}
               </div>
             </div>
-            <div className="flex flex-col items-center text-center max-w-[160px] min-w-0 [overflow-wrap:anywhere]">
-              <span className="text-[14px] font-bold leading-tight">{b.title}</span>
+            </div>
+            <div className="shelf-label flex flex-col items-center text-center max-w-[160px] min-w-0 [overflow-wrap:anywhere]">
+              <span className="text-[14px] font-bold leading-tight line-clamp-2">{b.title}</span>
               {b.author && <span className="text-[12px] text-mid">{b.author}</span>}
               {b.status && <span className="hand text-[12px] text-accent-deep">{b.status}</span>}
               {b.link && <a href={b.link.href} className="hit mt-1 font-mono text-[12px] border-b border-accent hover:text-accent-deep">{b.link.label} →</a>}
