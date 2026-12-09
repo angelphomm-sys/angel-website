@@ -39,13 +39,13 @@ function Section({ title, aside, children, id, tone = "plain" }: { title: string
 // Six skill areas employers list for digital marketing roles (analytics, AI, content, social), each tied to the résumé or a page on this site.
 
 // My values (Angel, 2026-12-08): the value is the headline, then a short statement of what it means to her.
-// General, not marketing claims. Statements don't open with "I" (her call). Curiosity is about freedom.
+// Personal beliefs for her personal brand, not business or marketing claims (Angel, 2026-12-08). Statements don't open with "I" (her call). Curiosity is about freedom.
 // Resilience replaced Authenticity (Angel, 2026-12-08). No links.
 const values = [
-  { name: "Social impact", line: "Business can lift people up. Every project should leave the people it touches better off than it found them." },
+  { name: "Social impact", line: "Everything we do ripples outward. Leave people, communities, and the world around you better than you found them." },
   { name: "Curiosity", line: "Curiosity is freedom. The freedom to ask why, to learn something new, and to see past the way things have always been done." },
   { name: "Community", line: "Creating spaces where people belong, and making sure no one has to figure it out alone." },
-  { name: "Resilience", line: "Setbacks are part of the work. What counts is getting back up, learning from what went wrong, and doing the next thing better." },
+  { name: "Resilience", line: "Setbacks are part of every path. What counts is getting back up, learning from it, and carrying that strength forward." },
 ];
 
 export default function About() {
