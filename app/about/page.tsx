@@ -44,7 +44,7 @@ function Section({ title, aside, children, id, tone = "plain" }: { title: string
 const values = [
   { name: "Social impact", line: "Everything we do ripples outward. Leave people, communities, and the world around you better than you found them." },
   { name: "Curiosity", line: "Curiosity is freedom. The freedom to ask why, to learn something new, and to see past the way things have always been done." },
-  { name: "Community", line: "Everyone has something to give. Community is what we build when we show up for each other." },
+  { name: "Community", line: "Connection changes people. Community is a place of acceptance, where caring shows up in what we do for each other." },
   { name: "Resilience", line: "Setbacks are part of every path. What counts is getting back up, learning from it, and carrying that strength forward." },
 ];
 
