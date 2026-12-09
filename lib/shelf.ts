@@ -6,12 +6,9 @@ import type { Book } from "@/components/Shelf";
 // `lesson` is what it taught her, in her voice (personal, not forced to marketing): drafts for her to edit.
 // Every `color` (the spine and back) is brand near-black, so the shelf reads as one set. `why` is the fallback when no quote is confirmed.
 export const shelf: Book[] = [
-  { title: "Atlas Shrugged", author: "Ayn Rand", kind: "book", status: "reading now", reading: true, cover: "/images/books/atlas-shrugged.jpg", color: "#210F10",
-    quote: "Who is John Galt?", quoteBy: "the book's first line",
-    lesson: "One question, repeated until everyone wants the answer. That's a hook.", why: "" },
-  { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", kind: "book", status: "reading now", reading: true, cover: "/images/books/thinking-fast-and-slow.jpg", color: "#210F10",
-    quote: "What you see is all there is.", quoteBy: "Kahneman's WYSIATI", why: "" },
-  { title: "Contagious", author: "Jonah Berger", kind: "book", status: "finished", cover: "/images/books/contagious.jpg", color: "#210F10",
+  { title: "Atlas Shrugged", author: "Ayn Rand", kind: "book", status: "reading now", reading: true, cover: "/images/books/atlas-shrugged.jpg", color: "#210F10", why: "" }, // no quote while reading (Angel, 2026-12-08)
+  { title: "Thinking, Fast and Slow", author: "Daniel Kahneman", kind: "book", status: "reading now", reading: true, cover: "/images/books/thinking-fast-and-slow.jpg", color: "#210F10", why: "" }, // no quote while reading
+  { title: "Contagious", author: "Jonah Berger", kind: "book", cover: "/images/books/contagious.jpg", color: "#210F10",
     quote: "Top of mind, tip of tongue.", quoteBy: "the triggers chapter", why: "" },
   { title: "Teaching to Transgress", author: "bell hooks", kind: "book", cover: "/images/books/teaching-to-transgress.jpg", color: "#210F10",
     quote: "The classroom remains the most radical space of possibility in the academy.",
