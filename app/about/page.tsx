@@ -46,13 +46,13 @@ const bring = [
   { title: "Campaign and event marketing", line: "I take campaigns from concept to delivery, including game-day marketing for UVU Athletics." },
 ];
 
-// My values (Angel, 2026-12-08): general values for life and business, not marketing claims. The value is the
-// headline; one short line says what it means to her. No links, on purpose.
+// My values (Angel, 2026-12-08): modeled on how Riot Games states its values (a short action phrase as the
+// headline, then two plain sentences of commitment), written as her own. General, not marketing claims. No links.
 const values = [
-  { name: "Social impact", line: "Good business leaves people better off than it found them." },
-  { name: "Curiosity", line: "Ask why before how, and keep learning after you have the answer." },
-  { name: "Community", line: "Build with people, not just for them." },
-  { name: "Authenticity", line: "Say what's true, including what you don't know yet." },
+  { name: "Social impact", head: "Leave it better", line: "I measure good work by who it helps. Whatever the project, I want the people it touches to be better off when it’s done." },
+  { name: "Curiosity", head: "Stay curious", line: "I ask why before I decide how. I learn the people, the numbers, and the tools, and I keep learning after I have an answer." },
+  { name: "Community", head: "Build together", line: "I do my best work with people, not around them. I listen first, share the credit, and show up for the teams I’m part of." },
+  { name: "Authenticity", head: "Say what’s true", line: "I would rather be honest than impressive. I say what I know, what I don’t, and what went wrong, because trust is built in the details." },
 ];
 
 export default function About() {
@@ -88,12 +88,13 @@ export default function About() {
         </div>
       </section>
 
-      {/* My values: a Jazzberry band. Each value is the headline; one short line says what it means. */}
+      {/* My values: a Jazzberry band. Each value: its name, a short action phrase as the headline, then what it means. */}
       <Section title="My values" id="values" tone="jazz">
         <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 list-none p-0 m-0">
           {values.map((v, i) => (
             <li key={v.name} className="reveal flex flex-col gap-3 border-t border-cream/40 pt-5" style={{ ["--i" as string]: i }}>
-              <h3 className="text-[34px] md:text-[40px] font-display font-semibold tracking-[-0.03em] leading-[1.02]">{v.name}</h3>
+              <span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-cream/75">{v.name}</span>
+              <h3 className="text-[34px] md:text-[40px] font-display font-semibold tracking-[-0.03em] leading-[1.02]">{v.head}</h3>
               <p className="text-[17px] leading-relaxed max-w-[300px]">{v.line}</p>
             </li>
           ))}
