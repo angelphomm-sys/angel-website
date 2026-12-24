@@ -36,9 +36,9 @@ const arrow = "hit text-[15px] font-semibold border-b-2 border-accent hover:text
 // Every line here comes from lib/site.ts, so About and the footer say the same thing the same way.
 export default function Home() {
   const posts = getPostsByTraction().filter((p) => !p.draft).slice(0, 3);
-  // Three cards, in Angel's order (2026-12-08): Google Ads, the command center (in progress), Kent's Camera Castle.
+  // Two cards: Google Ads, Kent's Camera Castle. The command center came off the site 2026-12-24 (Angel).
   // Everything else lives on /work.
-  const homeSlugs = ["thai-google-ads", "command-center", "kents-camera-castle-landing-page"];
+  const homeSlugs = ["thai-google-ads", "kents-camera-castle-landing-page"];
   const cards = homeSlugs.map((s) => work.find((w) => w.slug === s)).filter((w): w is (typeof work)[number] => !!w);
   return (
     <>
@@ -59,9 +59,9 @@ export default function Home() {
     </section>
 
     <div className="mx-auto max-w-[1440px] px-5 md:px-20">
-      {/* 2 work: three cards, each with where it came from and its one proof line. The full set lives on /work. */}
+      {/* 2 work: two cards, each with where it came from and its one proof line. The full set lives on /work. */}
       <Section title="Work" id="work" aside={<Link href="/work" className={arrow}>All the work →</Link>}>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid gap-8 sm:grid-cols-2 lg:gap-6">
           {cards.map((w) => <WorkCard key={w.slug} card={cardFor(w)} layout="stack" small />)}
         </div>
       </Section>
