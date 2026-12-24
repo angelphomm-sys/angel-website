@@ -38,10 +38,10 @@ function To({ href, className, children, hidden }: { href: string; className: st
 
 // Every card image fills a fixed-ratio window edge to edge (object-cover at the item's `focus`), with no
 // bars around it (Angel, 2026-12-04: no white space). Posters are made near 16:10 so the crop stays small. Ratios are set through --r because VideoTile takes the ratio inline.
-// row: 4/3 under md, 16/10 from md, capped at 240px and 360px tall. stack: 4/3 then 16/9, capped at 180px on lg (home's bento column).
+// row: 4/3 under md, 16/10 from md, capped at 240px and 360px tall. stack: 4/3 then 16/9, same caps (home's two-up row).
 const frames = {
   row: "w-full [--r:4/3] md:[--r:16/10] max-h-[240px] md:max-h-[360px]",
-  stack: "w-full [--r:4/3] md:[--r:16/9] max-h-[240px] md:max-h-[360px] lg:max-h-[160px]",
+  stack: "w-full [--r:4/3] md:[--r:16/9] max-h-[240px] md:max-h-[360px]",
 } as const;
 const focusCls = "[&_img]:[object-position:var(--focus,50%_50%)] [&_video]:[object-position:var(--focus,50%_50%)]";
 
